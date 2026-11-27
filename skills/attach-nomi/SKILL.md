@@ -24,11 +24,15 @@ the agent, and deploying.
 
 ## Locate the actual execution path
 
-Locate the nomi checkout/package and target application; read their applicable
-instructions. For this repository skill, the checkout is two directories above this
-folder. If distributed separately, locate the checkout explicitly; do not assume a
-user-specific path. Read `sdk/python/README.md` (including what each adapter records) for
-Python integrations, then only the relevant adapter documentation. For a TypeScript or
+Locate nomi's files and the target application; read their applicable instructions.
+nomi's files are, in this order: the folder `install.sh` keeps,
+`~/.local/share/nomi/current/` (or `current/` under `NOMI_DOWNLOAD_DIR`); a checkout of
+the nomi repository, which for a skill still inside one is two directories above this
+folder; for TypeScript, the installed package's own `node_modules/runnomi-sdk/README.md`.
+Use the first that exists and do not search the user's disk for others. With none of
+them, work from this skill's [routes](references/routes.md) and say so. Read
+`sdk/python/README.md` there (including what each adapter records) for Python
+integrations, then only the relevant adapter documentation. For a TypeScript or
 JavaScript application read `sdk/typescript/README.md`, then only its route's section
 in [routes](references/routes.md).
 
@@ -84,7 +88,7 @@ reconstructed as application machinery.
   or the same `name @ address` line in `requirements.txt` or the project's dependency
   list. Never `pip install nomi-sdk` alone: what the index holds under that name is
   not this release. A nomi download already on the machine holds the same wheel
-  (`~/.local/share/nomi/nomi-1.0.0-<os>-<arch>/`); tell the user that a path to it
+  (`~/.local/share/nomi/current/`); tell the user that a path to it
   works only on that machine.
 
 ### TypeScript and JavaScript applications
