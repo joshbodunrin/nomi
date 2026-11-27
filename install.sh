@@ -15,8 +15,9 @@
 #   sh install.sh                 # installs into ~/.local/bin
 #   sh install.sh /absolute/dir   # or any absolute folder
 #
-# The unpacked download (Python SDK wheel, skills, docs, licences) is kept in
-# ~/.local/share/nomi/<archive name>, or in NOMI_DOWNLOAD_DIR if you set it.
+# The unpacked download (skills, docs, Python SDK wheel, licences) is kept in
+# ~/.local/share/nomi/<archive name>, or in NOMI_DOWNLOAD_DIR if you set it, and
+# `current` beside it links to the newest one.
 set -eu
 umask 077
 
@@ -100,11 +101,16 @@ keep_root=${NOMI_DOWNLOAD_DIR:-"$HOME/.local/share/nomi"}
 mkdir -p "$keep_root"
 rm -rf "${keep_root:?}/$name"
 mv "$work/$name" "$keep_root/$name"
+# A fixed name for the newest download, so docs and the skills can point at one place.
+if [ -L "$keep_root/current" ] || [ ! -e "$keep_root/current" ]; then
+  rm -f "$keep_root/current"
+  ln -s "$name" "$keep_root/current"
+fi
 
 sh "$keep_root/$name/install.sh" "$destination"
 
 echo
-echo "The Python SDK wheel, the skills and the docs are in $keep_root/$name"
+echo "The skills, the docs and the Python SDK wheel are in $keep_root/current"
 case ":$PATH:" in
   *":$destination:"*) ;;
   *) echo "$destination is not on your PATH; add it, or run $destination/nomi" ;;

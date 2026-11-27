@@ -64,26 +64,40 @@ the SDK is optional; Mastra's route was tested with it.
 
 ## Install
 
-### Recommended: let your coding agent attach nomi
+### Quick start: let your coding agent attach nomi
 
-1. From a copy of this repository, install the program and start it:
+1. Install nomi and start it (macOS or Linux):
 
    ```sh
-   sh install.sh                  # installs nomi into ~/.local/bin
+   curl -fsSL https://raw.githubusercontent.com/joshbodunrin/nomi/main/install.sh | sh
+   export PATH="$HOME/.local/bin:$PATH"    # and add this line to your shell profile
    nomi init
    nomi configure -mode sdk -source my-agent -receiver-listen 127.0.0.1:4320
-   nomi start                     # leave this running
+   nomi start                              # leave this running
    ```
 
-2. Give your coding agent the skills, for example in Claude Code:
+   The installer copies `nomi` and `nomi-receiver` into `~/.local/bin` and keeps the
+   skills and docs in `~/.local/share/nomi/current`. It uses no `sudo` and changes no
+   shell files. To read it first, download
+   [`install.sh`](install.sh) and run `sh install.sh`.
+
+2. Give your coding agent the two skills and the read-only MCP server. In Claude Code:
 
    ```sh
-   mkdir -p ~/.claude/skills && cp -R skills/attach-nomi skills/debug-agent-with-nomi ~/.claude/skills/
+   mkdir -p ~/.claude/skills
+   cp -R ~/.local/share/nomi/current/skills/attach-nomi ~/.local/share/nomi/current/skills/debug-agent-with-nomi ~/.claude/skills/
+   claude mcp add nomi -s user -- "$HOME/.local/bin/nomi" mcp
    ```
 
-3. In your agent's repository, ask: "Use the attach-nomi skill to attach nomi to this
-   agent." It finds where your agent calls models and tools, adds the SDK there, and
+   [Get started](docs/getting-started.md) has the same for Codex and other coding agents.
+
+3. In your agent's repository, ask your coding agent: "Use the attach-nomi skill and add
+   nomi to this agent." It finds where your agent calls models and tools, installs the
+   SDK for your agent's language (Python or TypeScript, never both), adds it there, and
    asks you the few things only you can answer.
+
+4. Run your agent as usual. `nomi browser` opens the viewer, and you can ask your
+   coding agent: "How's my agent doing?"
 
 ### By hand
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1
+
+- `install.sh` works with BusyBox `wget` (Alpine without curl), and keeps a `current`
+  link to the newest download in `~/.local/share/nomi`.
+- The `attach-nomi` skill finds nomi's reference files in that folder, so it works when
+  copied into a coding agent's skills folder with no checkout of this repository. The
+  archive also holds the TypeScript SDK's readme.
+- A quick start in the README: one install line, the skills and the MCP server, then
+  one request to your coding agent.
+- Both SDKs are unchanged at 1.0.0.
+
 ## 1.0.0
 
 The first public release of nomi.
