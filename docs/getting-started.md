@@ -5,9 +5,10 @@ and tool call, with prompts, replies, tokens, retries, side effects, decisions a
 and the line of code that produced each one. It runs on a machine of yours, keeps your
 data where you put it, and works with any agent loop and any model provider.
 
-Then it lets the coding agent you already use (Claude Code, Codex, Cursor or another agent
-that supports MCP) read that evidence next to your code, so you can ask "why did this run fail?" and get an answer
-grounded in what happened.
+Then it lets the coding agent you already use (Claude Code, Codex, Cursor or any coding
+agent that can run a command) read that evidence next to your code, with the `nomi`
+command, so you can ask "why did this run fail?" and get an answer grounded in what
+happened. An MCP server is there too, if you prefer one; it is optional.
 
 Three steps, about ten minutes.
 
@@ -18,12 +19,23 @@ Install the `nomi` program (see [install](operating.md#install)), then:
 ```sh
 nomi init
 nomi configure -mode sdk -source my-agent -receiver-listen 127.0.0.1:4320
-nomi start                                   # leave this running
-nomi browser -home "$HOME/.nomi"  # opens the viewer
+nomi start                                   # runs until this terminal closes
 ```
 
+`nomi start` runs in the foreground until you close its terminal or press Ctrl-C. Leave
+that terminal open, or start it in the background so it keeps running after the
+terminal closes (until you log out or restart):
+
+```sh
+nohup nomi start > "$HOME/nomi-start.log" 2>&1 &
+```
+
+To stop a background nomi, `pkill -INT -f "nomi start"` (this stops every running `nomi start`). In another terminal,
+`nomi browser` opens the viewer.
+
 Everything lives in `~/.nomi` (use `-home` on any command to choose another
-folder). `nomi doctor` tells you whether it's healthy.
+folder). `nomi status` tells you whether it's healthy, and `nomi help` lists every
+command.
 
 ## 2. Connect your agent
 
@@ -136,68 +148,98 @@ the exporter's `OTEL_*` variables itself; the
 [SDK reference](../sdk/python/README.md#frameworks-that-write-opentelemetry-genai-spans)
 lists them.
 
-**Shortcut:** give your coding agent the `skills/attach-nomi` skill and ask it
-to "attach nomi to this agent". It finds the right places to hook in and asks
-you the few questions only you can answer.
+**Shortcut:** give your coding agent the `attach-nomi` skill (step 3 shows where to
+copy it) and ask it to "Use the attach-nomi skill and add nomi to this agent." It finds
+the right places to hook in and asks you the few questions only you can answer.
 
 ## 3. Let your coding agent debug with it
 
-nomi includes an MCP server with read-only tools (`list_agents`, `list_runs`, `list_failures`,
-`list_work_items`, `explain_run`, `get_step`, `compare_runs`, `compare_versions`, `usage_by_model`, `time_by_step`, `runs_by_day`, `list_producers`) and a debug skill that teaches
-your agent to keep what was observed, what your code declared and what is unknown apart.
-One server serves every agent in a home: the list tools take `project` and `agent`
-filters, every list result says which projects and agents it covers, and the debug skill
-picks your agent from your code and checks it against your checkout.
+The `debug-agent-with-nomi` skill teaches your coding agent to read runs with the
+`nomi` command (`nomi failures`, `nomi explain TRACE`, `nomi step TRACE STEP`,
+`nomi compare A B`, `nomi versions` and the rest; `nomi help` lists them) and to keep
+what was observed, what your code declared and what is unknown apart. One home serves
+every agent in it: the commands take `-project` and `-agent` filters, every list result
+says which projects and agents it covers, and the skill picks your agent from your code
+and checks it against your checkout.
 
-**Claude Code**
+Copy the two skills where your coding agent reads skills. The installer keeps them in
+`~/.local/share/nomi/current/skills/`.
+
+**Claude Code** (also read by Cursor 2.4 or later)
 
 ```sh
-claude mcp add nomi -s user -- nomi mcp
-mkdir -p ~/.claude/skills && cp -R skills/debug-agent-with-nomi ~/.claude/skills/
+mkdir -p ~/.claude/skills
+cp -R ~/.local/share/nomi/current/skills/attach-nomi ~/.local/share/nomi/current/skills/debug-agent-with-nomi ~/.claude/skills/
 ```
 
 **Codex**
 
 ```sh
-codex mcp add nomi -- nomi mcp
-mkdir -p ~/.codex/skills && cp -R skills/debug-agent-with-nomi ~/.codex/skills/
+mkdir -p ~/.codex/skills
+cp -R ~/.local/share/nomi/current/skills/attach-nomi ~/.local/share/nomi/current/skills/debug-agent-with-nomi ~/.codex/skills/
 ```
 
-**Cursor** (`~/.cursor/mcp.json` for every project, or `.cursor/mcp.json` in one project;
-if the file exists, add `nomi` to its `mcpServers`)
+**Another coding agent**: copy the two folders wherever it reads skills. It needs to be
+able to run the `nomi` command (at `~/.local/bin/nomi`).
 
-```json
-{"mcpServers": {"nomi": {"type": "stdio", "command": "nomi", "args": ["mcp"]}}}
-```
+nomi must be running (step 1). Open a new session in your agent's repository and ask:
 
-The skill needs Cursor 2.4 or later:
-
-```sh
-mkdir -p ~/.cursor/skills && cp -R skills/debug-agent-with-nomi ~/.cursor/skills/
-```
-
-Cursor also reads skills from `~/.claude/skills/`, so if the skills are already installed
-for Claude Code, nothing needs copying. If Cursor cannot start `nomi`, put its full path
-(from `which nomi`) in `command`. Check that the server is switched on under Customize in
-Cursor's sidebar. Depending on its run mode, Cursor may ask before calling nomi's tools;
-they only read.
-
-**Another coding agent that supports MCP**: register `nomi mcp` as a local (stdio)
-server, and add the `skills/debug-agent-with-nomi` folder wherever that agent reads
-skills.
-
-nomi must be running (step 1). If it runs on another machine, such as a server where
-your agent runs, use SSH as the command:
-
-```sh
-claude mcp add nomi -s user -- ssh you@server nomi mcp
-```
-
-Open a new session in your agent's repository and ask:
-
+- "How's my agent doing?"
 - "What went wrong in my agent's last few runs?"
 - "Why did run `<trace>` fail?" or "Why did the checker disagree yesterday?"
 - "What changed between these two runs?" (for example, before and after a commit)
+
+Prefer an MCP server? `nomi mcp` serves the same reads as read-only tools: see
+[below](#optional-the-mcp-server).
+
+## Optional: the MCP server
+
+`nomi mcp` gives the same reads as an MCP server, for those who prefer their coding agent
+to call tools instead of commands. Nothing in nomi needs it. Its tools only read the
+home, and each returns the JSON its command prints: `list_failures` (`nomi failures`),
+`list_runs` (`runs`), `explain_run` (`explain`), `get_step` (`step`), `compare_runs`
+(`compare`), `compare_versions` (`versions`), `list_work_items` (`work-items`),
+`list_agents` (`agents`), `list_producers` (`producers`), `usage_by_model` (`by-model`),
+`time_by_step` (`by-step`) and `runs_by_day` (`by-day`). A server reads one home
+(`~/.nomi`, or `-home DIR` after `mcp`) and names it in every result. It runs over
+stdio with no listener of its own, and nomi must be running.
+
+Register it with the full path `~/.local/bin/nomi`: a coding agent started from a
+desktop app may not have `~/.local/bin` on its PATH, and a server that cannot start
+often fails without a message.
+
+**Claude Code**, with the `claude` command:
+
+```sh
+claude mcp add nomi -s user -- "$HOME/.local/bin/nomi" mcp
+```
+
+With no `claude` command (for example, only the desktop app), add `.mcp.json` to the
+root of your agent's repository, with your home folder in place of `/Users/you` (the
+file takes no `~` or `$HOME`). If the file exists, add `nomi` to its `mcpServers`.
+Claude Code asks once whether to use a project's servers.
+
+```json
+{"mcpServers": {"nomi": {"type": "stdio", "command": "/Users/you/.local/bin/nomi", "args": ["mcp"]}}}
+```
+
+**Codex**
+
+```sh
+codex mcp add nomi -- "$HOME/.local/bin/nomi" mcp
+```
+
+**Cursor**: the same JSON in `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json`
+(one project). Check that the server is switched on under Customize in Cursor's sidebar.
+
+**Another coding agent**: register `nomi mcp` as a local (stdio) server, with the full
+path to `nomi`.
+
+If nomi runs on another machine, use SSH as the command
+(`claude mcp add nomi -s user -- ssh you@server nomi mcp`). If a server named `nomi` is
+already registered for another home, give this one a name of its own. To remove it:
+`claude mcp remove nomi -s user` or `codex mcp remove nomi`, or delete the entry from
+the JSON file.
 
 ## See cost and whether a change helped
 
@@ -231,8 +273,7 @@ Open a new session in your agent's repository and ask:
   ask your coding agent to "compare versions") shows failure and issue rates, tokens and
   cost per commit, flagging versions with too few runs to judge.
 - **One agent over time.** The viewer's agent page, and `nomi by-model`, `nomi by-step`
-  and `nomi by-day` with `-project` and `-agent` (the MCP tools `usage_by_model`,
-  `time_by_step` and `runs_by_day`), show the same three views: model calls, tokens and
+  and `nomi by-day` with `-project` and `-agent`, show the same three views: model calls, tokens and
   estimated cost by model; recorded step time by step (leaf steps only in the share, so
   nested steps aren't counted twice); and runs, failures, issues, tokens, cost and run
   durations by local day. Each takes `-since` and `-until` and says which runs it covers.
@@ -263,7 +304,4 @@ Open a new session in your agent's repository and ask:
 - [TypeScript SDK reference](../sdk/typescript/README.md)
 - [Operating nomi](operating.md): install, home layout, restart and recovery, upgrade
 - [Codex](codex.md): recording Codex runs and sessions
-- `nomi runs`, `failures`, `work-items`, `versions`, `by-model`, `by-step`, `by-day`,
-  `explain -trace ID` and
-  `compare -trace A -trace B` give the same evidence as the MCP tools, as JSON in your
-  terminal.
+- `nomi help`: every command

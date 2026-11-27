@@ -67,5 +67,9 @@ set where you launch the agent. A setting you made yourself is kept; if your app
 Claude Code's telemetry to another collector, `instrument` leaves it there and model
 calls are not recorded in nomi. Needs nomi-sdk 1.0.1 or later.
 
+An `ANTHROPIC_API_KEY` already set in your shell wins over the one in `.env`
+(`load_dotenv()` does not override variables that are set), so a stale key there shows
+up as "Invalid API key".
+
 Example: [examples/claude-agent-sdk](../../examples/claude-agent-sdk/).
 Full guide: https://runnomi.com/guides/claude-agent-sdk/

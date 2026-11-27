@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.0.3
+
+The `nomi` command is the way your coding agent reads runs, and the quick start is
+install nomi, copy the two skills, ask your coding agent. Program 1.0.3; both SDKs stay
+1.0.1 (no SDK code changed), at the same addresses.
+
+- `nomi help` (and `nomi` with no command or an unknown one) lists every command, with
+  one line for each read command and how to use them: start with `failures` or `runs`,
+  then `explain` one run, `step` for a step's full content, `compare` and `versions` for
+  what changed.
+- `nomi explain TRACE`, `nomi step TRACE STEP` and `nomi compare A B` take the IDs as
+  plain arguments as well as `-trace` and `-step`.
+- Every command reads `~/.nomi` when `-home` is not given: `nomi browser` alone opens
+  the viewer (at the address the home's viewer listens on), and `nomi status` shows the
+  home's health.
+- The read commands print the same JSON the matching MCP tool returns, including the
+  home it read.
+- `nomi -home DIR COMMAND` works as well as `nomi COMMAND -home DIR`, and `nomi init` on
+  an existing home says so.
+- `nomi configure` says what it set; `nomi start` says where it listens and that it
+  runs until its terminal closes; `nomi init` and the installer point at the docs in
+  `~/.local/share/nomi/current/docs/`.
+- The quick start no longer registers an MCP server. The MCP server is unchanged and
+  optional; [Get started](docs/getting-started.md#optional-the-mcp-server) says how to
+  register it in Claude Code (with or without the `claude` command), Codex, Cursor and
+  others.
+- The `debug-agent-with-nomi` skill uses the `nomi` command by default, with a table of
+  which command answers which question, and the MCP tools when a server is connected.
+- The `attach-nomi` skill registers no MCP server and writes no `.mcp.json`. It never
+  reads the values in the app's `.env` or other secrets files: it lists variable names
+  only and appends its settings. It runs the connection check itself, with the app's
+  `.env` loaded and not printed, and reports the result. Its hand-off: run your agent as
+  usual, then `nomi browser`, then ask "How's my agent doing?".
+- Examples: `.venv/` (and `.env`) in each Python example's `.gitignore`. The Claude
+  Agent SDK guide says that an API key already set in your shell wins over the one in
+  `.env`.
+
 ## 1.0.2
 
 After an attach, "run your agent as usual" records model calls on every route. Nothing

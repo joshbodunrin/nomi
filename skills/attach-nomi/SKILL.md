@@ -20,7 +20,27 @@ In scope, after the user's yes: writing the non-secret connection settings and
 running the SDK's connection check ([below](#where-the-agent-and-nomi-run)). Out of
 scope: provisioning receivers or homes, creating, reading or copying credentials,
 starting tunnels, proxies or services, changing anything on another machine, running
-the agent, and deploying.
+the agent, deploying, and registering an MCP server or writing `.mcp.json`.
+
+**Never read the values in the app's `.env` or any other secrets file** (`.env.*`
+except committed examples, `*.pem`, credential JSON, `secrets.*`). Do not open it with a
+file-reading tool, `cat`, `head`, `grep` for a value, or a masking pipe: a value read
+once is in your context and your transcript. To see what is set, list the variable
+names only:
+
+```sh
+sed -n 's/^[[:space:]]*\(export[[:space:]]\{1,\}\)\{0,1\}\([A-Za-z_][A-Za-z0-9_]*\)=.*/\2/p' .env
+```
+
+To add settings, append lines; never rewrite or edit the file in place:
+
+```sh
+[ -n "$(tail -c1 .env 2>/dev/null)" ] && echo >> .env
+printf '%s\n' 'NOMI_ENABLED=1' 'NOMI_ENDPOINT=http://127.0.0.1:4320' 'NOMI_TOKEN_FILE=/absolute/home/write-token' >> .env
+```
+
+If a name you would add is already listed, do not append it again: tell the user which
+name is there and that its value was not read.
 
 ## Locate the actual execution path
 
@@ -99,7 +119,7 @@ reconstructed as application machinery.
   (`~/.local/share/nomi/current/`); tell the user that a path to it
   works only on that machine.
 - **Versions.** The SDKs and the program are numbered apart: an SDK 1.0.x works with
-  a nomi 1.0.x, whatever the last number of each. SDK 1.0.1 beside nomi 1.0.2 is
+  a nomi 1.0.x, whatever the last number of each. SDK 1.0.1 beside nomi 1.0.3 is
   right, not a mistake; say so if the user asks.
 
 ### TypeScript and JavaScript applications
@@ -247,8 +267,7 @@ path are enough.
 `nomi agents -home <home>` (or `list_agents`). Choose a project name no other
 repository uses there: if the name is listed with a different repository, pick another
 and tell the user. Use that home's receiver, token and source as they are; nothing in
-the home changes for a new agent. Never assume which home a coding agent's registered
-MCP server reads: check its `-home` argument.
+the home changes for a new agent.
 
 **How long the home keeps runs.** Once the home is known, read its setting with
 `nomi doctor -home <home>` (`receiver.retention.days`; 0 keeps everything)
@@ -361,9 +380,25 @@ After the user's yes:
   `cp .env.example .env` silently removes nomi's settings. Say in the report that
   you did, and that copying the example over `.env` again needs the three values
   filled in.
-- **Run the connection check** with that environment: `python -m nomi.check` or
-  `npx nomi-check` (`--prefix` for another prefix), from the application's folder with
-  the SDK installed; `npx nomi-check` exists only in a package built with the check.
+- **Run the connection check yourself**, in the application's own environment: from
+  its folder, with its interpreter or `node_modules` (the SDK installed), and with its
+  `.env` loaded the way the app loads it, without printing it. The check itself does not
+  load `.env`. When the app loads `.env` with python-dotenv:
+
+  ```sh
+  .venv/bin/python -c 'import dotenv, runpy; dotenv.load_dotenv(); runpy.run_module("nomi.check", run_name="__main__", alter_sys=True)'
+  ```
+
+  Otherwise load it in a subshell whose own output is discarded:
+
+  ```sh
+  (set -a; . ./.env >/dev/null 2>&1; set +a; exec .venv/bin/python -m nomi.check)
+  (set -a; . ./.env >/dev/null 2>&1; set +a; exec npx nomi-check)
+  ```
+
+  `--prefix` for another prefix. Use the app's own interpreter path (`.venv/bin/python`
+  or whatever the app runs with). `npx nomi-check` exists only in a package built with
+  the check.
   If npx asks to install `nomi-check` from the registry, decline: nomi publishes
   nothing there, so the installed package is too old; build and pack it again. Report its lines as printed
   (reached, token, certificate, timing kind, durable folder, exit code), with no
@@ -388,9 +423,10 @@ user to rerun once it is set. Never ask for the CA, its path or the certificate;
 generate, install or work around one, and never switch checking off.
 
 Never run the agent and never deploy: attach nomi in code, write the settings, run the
-check and stop. For an agent on this machine the hand-off says to run the agent as
-usual, with no extra variable and no launch line (if you find yourself writing one,
-the attach is not finished: the route's SDK call sets it). For an agent that runs
+check, report its result, and stop. For an agent on this machine the hand-off says, in
+order: run your agent as usual (no extra variable and no launch line; if you find
+yourself writing one, the attach is not finished: the route's SDK call sets it); then
+`nomi browser` to see the run; then ask your coding agent "How's my agent doing?". For an agent that runs
 elsewhere it says, in order: the user rebuilds and redeploys; then
 runs the one-line check where the agent runs, in its environment (the skill's check
 ran here). Then, for both, what to look for after the first real run: the run appears in nomi,
@@ -525,25 +561,20 @@ they have no location and say why.
 
 What the user can look at after their first real run (the skill does not wait for
 one): `nomi agents -home <home>` lists this app's project and agent with its
-repository's root commit (not under unknown); `nomi explain -trace <id>` shows the
+repository's root commit (not under unknown); `nomi explain <trace>` shows the
 workflow, group, decisions (issues as "Issue caught") and deferred expected exceptions,
 with an empty or expected `unknowns` list; the agent's log has no `nomi:` warning other
 than the content notice (setup failed, token refused, events not delivered, an adapter
 off for an untested version); `nomi doctor` shows no `rejected_since_start` entries;
 after a first intentional wait, `nomi producers` shows its reason.
 
-Set up the debug path last, as part of the plan the user said yes to. One server serves every agent in
-a home: the debug skill picks this app's runs by project and agent. If the user's coding
-agent already has a server whose `-home` is this home, nothing needs registering; say
-so. Otherwise register `nomi mcp -home <home>` (tools including `list_agents`,
-`list_runs` and `explain_run`) with their coding agent (Claude Code, Codex, Cursor or another
-agent that supports MCP; see the quickstart) and add the `debug-agent-with-nomi` skill. Registering a tool
-changes their agent's configuration, so it is in the plan, and say exactly what you
-added. If a server named `nomi` is already registered for another home
-(often user-wide), register this one for this project only under a name of its own (for
-example `nomi-<home>`), not the same name: an override with the same name is
-not reliably used. Tell the user which server name reads this home, and the project and
-agent names its runs carry.
+The debug path needs nothing registered: the `debug-agent-with-nomi` skill reads runs
+with the `nomi` command, and one home serves every agent in it (the skill picks this
+app's runs by project and agent). If that skill is not where the user's coding agent
+loads skills (for Claude Code, `~/.claude/skills/debug-agent-with-nomi`), say so and give
+the quick start's copy line. Do not register an MCP server or write `.mcp.json`; if the
+user asks for one, point them to "Optional: the MCP server" in nomi's `docs/getting-started.md`. Tell the user the
+project and agent names this app's runs carry.
 
 Report modified boundaries, automatic/manual/unavailable coverage, tested versions,
 client injection requirements and disable instructions. Say what will not be recorded

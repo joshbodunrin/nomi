@@ -115,4 +115,4 @@ case ":$PATH:" in
   *":$destination:"*) ;;
   *) echo "$destination is not on your PATH; add it, or run $destination/nomi" ;;
 esac
-echo "Next: nomi init, then see docs/getting-started.md"
+echo "Next: nomi init, then see $keep_root/current/docs/getting-started.md"

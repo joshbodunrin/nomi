@@ -25,7 +25,8 @@ installed from this repository.
 ## What you install
 
 - **The `nomi` program**: the receiver your agent sends to, the store, a viewer in your
-  browser, a command line and a read-only MCP server for your coding agent.
+  browser, and the `nomi` command your coding agent reads runs with. It works with any
+  coding agent that can run a command; a read-only [MCP server](docs/getting-started.md#optional-the-mcp-server) is there too, optional.
 - **The Python SDK**: `nomi-sdk`, installed from the release's wheel, then `import nomi`. A few lines where your
   agent already calls models and tools.
 - **The TypeScript SDK**: `runnomi-sdk` 1.0.1 for Node.js, installed from the release's
@@ -47,14 +48,14 @@ flowchart TB
   subgraph program["The nomi program"]
     recv["Receiver<br/>listens on 127.0.0.1"] --> store[("Store<br/>one folder, ~/.nomi")]
     store --> viewer["Viewer"]
-    store --> cli["Command line"]
-    store --> mcp["MCP server<br/>read-only"]
+    store --> cli["nomi command"]
+    store -.-> mcp["MCP server<br/>read-only, optional"]
   end
   sdk --> recv
   fw -. "its own OpenTelemetry spans" .-> recv
   viewer --> browser["Your browser"]
-  cli --> terminal["Your terminal"]
-  mcp --> assistant["Your coding agent<br/>with the two skills"]
+  cli --> assistant["Your coding agent<br/>with the two skills"]
+  mcp -.-> assistant
 ```
 
 A framework that writes its own OpenTelemetry spans (Pydantic AI, Google ADK, the
@@ -73,31 +74,36 @@ the SDK is optional; Mastra's route was tested with it.
    export PATH="$HOME/.local/bin:$PATH"    # and add this line to your shell profile
    nomi init
    nomi configure -mode sdk -source my-agent -receiver-listen 127.0.0.1:4320
-   nomi start                              # leave this running
+   nomi start                              # runs until this terminal closes
    ```
+
+   `nomi start` runs in the foreground until you close its terminal or press Ctrl-C.
+   Leave that terminal open and use another one for the next steps, or start it in the
+   background so it keeps running after the terminal closes (until you log out or
+   restart): `nohup nomi start > "$HOME/nomi-start.log" 2>&1 &`.
 
    The installer copies `nomi` and `nomi-receiver` into `~/.local/bin` and keeps the
    skills and docs in `~/.local/share/nomi/current`. It uses no `sudo` and changes no
    shell files. To read it first, download
    [`install.sh`](install.sh) and run `sh install.sh`.
 
-2. Give your coding agent the two skills and the read-only MCP server. In Claude Code:
+2. Give your coding agent the two skills. In Claude Code:
 
    ```sh
    mkdir -p ~/.claude/skills
    cp -R ~/.local/share/nomi/current/skills/attach-nomi ~/.local/share/nomi/current/skills/debug-agent-with-nomi ~/.claude/skills/
-   claude mcp add nomi -s user -- "$HOME/.local/bin/nomi" mcp
    ```
 
-   [Get started](docs/getting-started.md) has the same for Codex and other coding agents.
+   [Get started](docs/getting-started.md#3-let-your-coding-agent-debug-with-it) has the
+   same for Codex and other coding agents.
 
 3. In your agent's repository, ask your coding agent: "Use the attach-nomi skill and add
    nomi to this agent." It finds where your agent calls models and tools, installs the
    SDK for your agent's language (Python or TypeScript, never both), adds it there, and
    asks you the few things only you can answer.
 
-4. Run your agent as usual. `nomi browser` opens the viewer, and you can ask your
-   coding agent: "How's my agent doing?"
+4. Run your agent as usual. Then `nomi browser` opens the viewer, and you can ask
+   your coding agent: "How's my agent doing?" It reads the runs with the `nomi` command.
 
 ### By hand
 
@@ -159,9 +165,9 @@ the SDK is optional; Mastra's route was tested with it.
    keep events on disk through a nomi outage or a restart, set `NOMI_SPOOL_DIR` and
    `NOMI_SOURCE` (both SDKs).
 
-4. **See a run.** Run your agent as usual, then `nomi browser -home "$HOME/.nomi"`
-   opens the viewer: your runs, work items and agents. To ask your coding agent about runs, register the MCP server
-   (`claude mcp add nomi -s user -- nomi mcp`) and add the `debug-agent-with-nomi` skill.
+4. **See a run.** Run your agent as usual, then `nomi browser` opens the viewer: your
+   runs, work items and agents. To ask your coding agent about runs, add the
+   `debug-agent-with-nomi` skill (step 2 of the quick start).
 
 [Get started](docs/getting-started.md) has every step.
 
@@ -219,8 +225,7 @@ above has one in [examples/typescript](examples/typescript/).
   your agent's behaviour changes from one commit to the next.
 - **Over time**: runs, failures, issues, tokens, cost and median run time day by day,
   and model calls, tokens and cost by model. The viewer's agent page shows them, and so
-  do `nomi by-model`, `nomi by-step` and `nomi by-day` and the MCP tools
-  `usage_by_model`, `time_by_step` and `runs_by_day`.
+  do `nomi by-model`, `nomi by-step` and `nomi by-day`.
 
 Every answer keeps three kinds of fact apart: **observed** (recorded as it happened),
 **declared** (stated by your code: decisions, issues, effects) and **unknown** (what a

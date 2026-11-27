@@ -1,2 +1,4 @@
+.venv/
 .claude-agent/
 .env
+__pycache__/

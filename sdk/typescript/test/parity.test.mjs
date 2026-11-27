@@ -43,6 +43,7 @@ export const NORMALISED = [
   ["provider_endpoint port", "each run has its own fixture model server on its own port"],
   ["where long text is cut", "a captured text's budget is what the event has left after its other metadata, whose size differs by a few bytes between the two (file name, function name, the digits of a duration), so retained_characters, start_characters, end_characters and the text at the cut can differ by a few characters; the first and last 300 characters and every other field are compared, the counts are checked to be within 16 of each other, and the cutting rule itself is compared exactly in content.test.mjs"],
   ["freshness and inventory revisions", "the home's own bookkeeping of when it built each run's summary"],
+  ["home", "each read names the home it read, and each language has its own home"],
   ["float formatting inside captured JSON text", "none occurs in the scenario; integers and strings are written identically"],
 ];
 
@@ -129,7 +130,7 @@ async function record(language, profile, app, folder) {
 
 const HEX = /^(?:[0-9a-f]{16}|[0-9a-f]{32}|[0-9a-f]{64})$/;
 const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
-const VOLATILE_KEYS = new Set(["freshness", "inventory_revision"]);
+const VOLATILE_KEYS = new Set(["freshness", "inventory_revision", "home"]);
 
 /** Apply NORMALISED to one side. */
 function normalise(original) {

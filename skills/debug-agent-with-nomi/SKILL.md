@@ -1,6 +1,6 @@
 ---
 name: debug-agent-with-nomi
-description: Debug an agent the user is building by reading what its runs actually did in nomi, alongside the agent's code at the commit that ran. Use when the user asks why an agent run failed, misbehaved, retried, cost too much, or changed after a commit, or asks what an agent "actually did". Needs a nomi home with recorded runs and either the nomi MCP server or the nomi CLI.
+description: Debug an agent the user is building by reading what its runs actually did in nomi, alongside the agent's code at the commit that ran. Use when the user asks why an agent run failed, misbehaved, retried, cost too much, or changed after a commit, or asks what an agent "actually did". Needs a nomi home with recorded runs and the nomi command (or a connected nomi MCP server).
 ---
 
 # Debug an agent with nomi
@@ -12,33 +12,41 @@ the code into an explanation the user can trust, and a fix when one is asked for
 
 ## Tools
 
-Prefer the MCP tools when they are connected (`list_agents`, `list_runs`, `list_failures`,
-`list_work_items`, `explain_run`, `get_step`, `compare_runs`, `compare_versions`, `usage_by_model`, `time_by_step`, `runs_by_day`, `list_producers`). Otherwise use the CLI, which returns the
-same JSON:
+Use the `nomi` command. It reads the home at `~/.nomi` unless you give `-home`, and every
+read command prints JSON. If `nomi` is not on PATH, try `~/.local/bin/nomi` (where the
+installer puts it). `nomi help` lists every command.
 
-```sh
-nomi agents -home "$NOMI_HOME"
-nomi failures -home "$NOMI_HOME" -project P -agent A -repository R
-nomi runs -home "$NOMI_HOME" -limit 20
-nomi explain -home "$NOMI_HOME" -trace TRACE
-nomi step -home "$NOMI_HOME" -trace TRACE -step STEP_ID
-nomi compare -home "$NOMI_HOME" -trace A -trace B
-nomi producers -home "$NOMI_HOME"
-nomi versions -home "$NOMI_HOME" -project P -agent A -since 2026-11-12T00:00:00Z
-nomi by-day -home "$NOMI_HOME" -project P -agent A    # also by-model, by-step
-```
+| Question | Command |
+|---|---|
+| What agents and projects does this home hold? | `nomi agents` |
+| Which recent runs had errors, caught issues, lost events or no end? | `nomi failures -project P -agent A` |
+| What ran recently? | `nomi runs -limit 20` |
+| What did one run do, step by step? | `nomi explain TRACE` |
+| What was a step's full prompt, reply or error? | `nomi step TRACE STEP_ID` |
+| What differs between two runs? | `nomi compare TRACE_A TRACE_B` |
+| Did a code change help, across many runs? | `nomi versions -project P -agent A` |
+| How is a ticket, pull request or conversation going? | `nomi work-items` |
+| Is an agent process alive, idle or silent? | `nomi producers` |
+| Cost, time and runs over time for one agent | `nomi by-model`, `nomi by-step`, `nomi by-day`, each with `-project P -agent A` |
 
-The list commands take the same `-project`, `-agent` and `-repository` filters.
+The list commands take `-project`, `-agent` and `-repository` filters, `-since` and
+`-until` (RFC3339) and `-limit`. Flags go before the IDs. Give `-home /absolute/path`
+when the user names another home.
 
-An MCP server reads one home, named in its instructions and in every result's `home`
-(servers before this change do not name it; their registered `-home` argument does). If
+If a nomi MCP server is already connected, its tools are the alternative and return the
+same JSON: `list_agents`, `list_failures`, `list_runs`, `explain_run`, `get_step`,
+`compare_runs`, `compare_versions`, `list_work_items`, `list_producers`,
+`usage_by_model`, `time_by_step`, `runs_by_day`. The rest of this skill names results by
+those tool names; each one is the command in the table above.
+
+An MCP server reads one home, named in its instructions and in every result's `home`. If
 the user names a home and the server reads a different one, say so before anything
-else. Then use the CLI with that `-home` if the home is on this machine, or stop and say
-which home the server reads. An `API unavailable` error names the home it tried: a
+else, then use the command with that `-home` if the home is on this machine, or stop and
+say which home the server reads. An `API unavailable` error names the home it tried: a
 different home being down says nothing about the one you were asked about.
 
 If neither works, say so and stop: do not reconstruct runs from logs or guesses. Both
-need nomi running; `nomi doctor -home ...` says whether it is.
+need nomi running; `nomi status` (or `nomi doctor`) says whether it is.
 
 ## Rules of evidence
 

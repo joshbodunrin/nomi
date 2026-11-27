@@ -24,7 +24,7 @@ One `Runner.run` with one function tool. `instrument` records the framework's mo
    `NOMI_ENDPOINT=http://127.0.0.1:4320` and `NOMI_TOKEN_FILE` set to the full path of
    `write-token` in your nomi home (`~/.nomi/write-token` by default).
 
-3. Run it, then open the run in the viewer (`nomi browser -home "$HOME/.nomi"`):
+3. Run it, then open the run in the viewer (`nomi browser`):
 
    ```sh
    .venv/bin/python agent.py

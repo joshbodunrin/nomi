@@ -29,7 +29,7 @@ Needs Node 22.13 or later, and a nomi home (see [get started](../../../docs/gett
    `NOMI_ENABLED=1`, `NOMI_ENDPOINT=http://127.0.0.1:4320` and `NOMI_TOKEN_FILE` set to
    the full path of `write-token` in your nomi home (`~/.nomi/write-token` by default).
 
-4. Run it, then open the run in the viewer (`nomi browser -home "$HOME/.nomi"`):
+4. Run it, then open the run in the viewer (`nomi browser`):
 
    ```sh
    node --env-file=.env agent.mjs
