@@ -3,7 +3,7 @@
 One call at startup reaches every chain, agent and graph in the process. Nothing changes
 where you invoke them, and your own callbacks and LangSmith keep working. Tested with
 langchain-core 1.1.2 to 1.8.4, and langgraph 1.0.2 to 1.2.24 and langchain 1.1.0 to 1.5.2
-when installed (`pip install "nomi-sdk[langchain] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl"`).
+when installed (`pip install "nomi-sdk[langchain] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/nomi_sdk-1.0.1-py3-none-any.whl"`).
 
 ## What is recorded
 

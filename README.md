@@ -28,7 +28,7 @@ installed from this repository.
   browser, a command line and a read-only MCP server for your coding agent.
 - **The Python SDK**: `nomi-sdk`, installed from the release's wheel, then `import nomi`. A few lines where your
   agent already calls models and tools.
-- **The TypeScript SDK**: `runnomi-sdk` 1.0.0 for Node.js, installed from the release's
+- **The TypeScript SDK**: `runnomi-sdk` 1.0.1 for Node.js, installed from the release's
   packed file ([install](sdk/typescript/README.md#install)). The same few lines, with adapters for five frameworks.
 - **Two skills** for your coding agent: [`attach-nomi`](skills/attach-nomi/) adds nomi
   to your agent's code, and [`debug-agent-with-nomi`](skills/debug-agent-with-nomi/)
@@ -112,7 +112,7 @@ the SDK is optional; Mastra's route was tested with it.
 3. **Add the SDK** to your agent's environment, and tell it where nomi is:
 
    ```sh
-   pip install "nomi-sdk @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl"   # or the same wheel from the download
+   pip install "nomi-sdk @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/nomi_sdk-1.0.1-py3-none-any.whl"   # or the same wheel from the download
    export NOMI_ENABLED=1
    export NOMI_ENDPOINT=http://127.0.0.1:4320
    export NOMI_TOKEN_FILE="$HOME/.nomi/write-token"
@@ -133,7 +133,7 @@ the SDK is optional; Mastra's route was tested with it.
    folder, with the same three variables:
 
    ```sh
-   cd /path/to/your/agent && npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz
+   cd /path/to/your/agent && npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz
    ```
 
    ```ts
@@ -180,7 +180,7 @@ Python:
 | Local Model | Model and tool calls through your own loop, OpenAI Agents, LangChain or Pydantic AI, run against Ollama; cost shows as unpriced, and the provider as the endpoint for an OpenAI-format client | [Guide](docs/guides/local-models.md) |
 | Codex | Turns, commands, file changes and tool calls, from `codex exec --json` or from session files | [Codex](docs/codex.md) |
 
-TypeScript (`runnomi-sdk` 1.0.0, [installed from the release's packed file](sdk/typescript/README.md#install)). Node 22 or later on every route; Mastra's own minimum is 22.13:
+TypeScript (`runnomi-sdk` 1.0.1, [installed from the release's packed file](sdk/typescript/README.md#install)). Node 22 or later on every route; Mastra's own minimum is 22.13:
 
 | Integration | What is recorded | Guide |
 | --- | --- | --- |

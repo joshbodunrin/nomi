@@ -33,7 +33,7 @@ The wheel is in the download, next to the program, and on the release page. It i
 on the Python package index: `pip install nomi-sdk` alone does not install it.
 
 ```sh
-pip install nomi_sdk-*.whl        # or: pip install "nomi-sdk @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl"
+pip install nomi_sdk-*.whl        # or: pip install "nomi-sdk @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/nomi_sdk-1.0.1-py3-none-any.whl"
 export MYAGENT_NOMI_ENABLED=1
 export MYAGENT_NOMI_ENDPOINT=http://127.0.0.1:4320
 export MYAGENT_NOMI_TOKEN_FILE="$HOME/.nomi/write-token"
@@ -70,13 +70,13 @@ with observer.observe("handle_ticket", workflow="support", group=ticket.id, step
 
 ### TypeScript and JavaScript
 
-The TypeScript SDK (`runnomi-sdk` 1.0.0, Node 22 or later, no runtime dependencies) is not
+The TypeScript SDK (`runnomi-sdk` 1.0.1, Node 22 or later, no runtime dependencies) is not
 on npm: install the packed file from the release page. Don't shorten the line to
 `npm install runnomi-sdk`.
 
 ```sh
 cd /path/to/your/agent
-npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz
+npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz
 export MYAGENT_NOMI_ENABLED=1
 export MYAGENT_NOMI_ENDPOINT=http://127.0.0.1:4320
 export MYAGENT_NOMI_TOKEN_FILE="$HOME/.nomi/write-token"

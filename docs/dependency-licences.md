@@ -29,7 +29,7 @@ The release archive copies each module's licence and notice files into `licenses
 Other modules listed in go.sum (for example hashicorp/golang-lru/v2 under MPL-2.0) are
 only test or tooling dependencies of those modules and are not compiled into the binary.
 
-## TypeScript SDK (`sdk/typescript`, `runnomi-sdk` 1.0.0)
+## TypeScript SDK (`sdk/typescript`, `runnomi-sdk` 1.0.1)
 
 Checked 2026-11-23 against `sdk/typescript/package.json`. The package has no runtime
 dependencies and nothing is vendored into it. `@opentelemetry/api` (>=1.4.0 <2,

@@ -4,8 +4,8 @@ For a TypeScript agent that calls a model provider's client itself. You mark the
 your loop already has, once each: the unit of work, each model call and each tool call.
 The helpers were tested with `@anthropic-ai/sdk` 1.12.0 and `openai` 6.49.0 and 7.62.0.
 
-`runnomi-sdk` 1.0.0 is not on npm: install the release's packed file
-(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz`). It needs Node 22
+`runnomi-sdk` 1.0.1 is not on npm: install the release's packed file
+(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz`). It needs Node 22
 or later; it has only been run on Node 22.13.
 
 ## What is recorded

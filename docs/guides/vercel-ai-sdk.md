@@ -31,8 +31,8 @@ version, and the run's outcome is not observed.
 
 ## Add it: spans plus the SDK
 
-`runnomi-sdk` 1.0.0 is not on npm: install the release's packed file
-(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz`).
+`runnomi-sdk` 1.0.1 is not on npm: install the release's packed file
+(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz`).
 
 ```ts
 import { OpenTelemetry } from "@ai-sdk/otel";

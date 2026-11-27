@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.0.2
+
+After an attach, "run your agent as usual" records model calls on every route. Nothing
+is set where the agent is launched.
+
+- Python SDK 1.0.1 and TypeScript SDK 1.0.1, Claude Agent SDK: `instrument(observer,
+  options)` now switches on the Claude Code program's own telemetry to this nomi, with
+  the endpoint and the write token the observer already holds. Before, model calls,
+  tokens, the prompt and the replies were recorded only when six variables were set
+  where the agent was launched. A setting your app made itself is kept, and nothing is
+  switched on when your app sends that telemetry somewhere else.
+- Python SDK 1.0.1, Pydantic AI and Google ADK: one call,
+  `nomi.integrations.pydantic_ai.instrument(observer)` or
+  `nomi.integrations.google_adk.instrument(observer)`, sets the framework's span
+  exporter up for this nomi (endpoint, token, a short export timeout, the commit; for
+  ADK, traces only). Your own tracer provider and settings are kept.
+- The write token is read from the token file by the SDK when the agent starts. It is
+  not written to a file, a log or the process environment, and printing the Claude
+  Agent SDK options does not show it.
+- nomi still never changes how the agent runs: with nomi off, down, hanging, answering
+  500 or refusing the token, the agent's output, exit code and requests to its model
+  provider are the same. The tests for this now run with nothing set at launch.
+- The `attach-nomi` skill sets these routes up itself and hands over no launch line.
+  It asks before installing the SDK, says where the receiver address is
+  (`sdk.listen` in the home's `config.json`), keeps `.env.example` in step with a
+  `.env` it writes (names only, no token), and says what it checks when an app has no
+  tests or type check.
+- SDK 1.0.x works with nomi 1.0.x: SDK 1.0.1 beside nomi 1.0.2 is right.
+- Install addresses in the docs, guides and examples point at the 1.0.2 release:
+  `nomi_sdk-1.0.1-py3-none-any.whl` and `runnomi-sdk-1.0.1.tgz`.
+
 ## 1.0.1
 
 - `install.sh` works with BusyBox `wget` (Alpine without curl), and keeps a `current`

@@ -1,7 +1,7 @@
 # OpenAI Agents SDK
 
 One call at startup records model calls, tool calls and handoffs from every
-`Runner.run`. Tested with openai-agents 0.20 to 0.25 and openai 2.45 to 3.57 (`pip install "nomi-sdk[openai-agents] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl"`).
+`Runner.run`. Tested with openai-agents 0.20 to 0.25 and openai 2.45 to 3.57 (`pip install "nomi-sdk[openai-agents] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/nomi_sdk-1.0.1-py3-none-any.whl"`).
 
 ## What is recorded
 

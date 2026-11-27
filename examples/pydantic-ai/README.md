@@ -1,6 +1,6 @@
 # Pydantic AI example
 
-A Pydantic AI agent with one tool. The framework's own OpenTelemetry spans go to nomi's receiver; the Python SDK adds the scope around the run and the decision. The order data is made up.
+A Pydantic AI agent with one tool. One call, `instrument(observer)`, sends the framework's own OpenTelemetry spans to nomi's receiver; the Python SDK also adds the scope around the run and the decision. The order data is made up.
 
 ## Run it
 

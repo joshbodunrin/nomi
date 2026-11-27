@@ -2,9 +2,8 @@
 // calls one in-process tool. Run it with `node --env-file=.env agent.mjs`.
 //
 // Model calls, the prompt and the reply are recorded from the Claude Code program's own
-// telemetry (instrument switches the prompt and reply export on); the tool call is
+// telemetry, which instrument() switches on and points at nomi; the tool call is
 // recorded by nomi's adapter in this process. Both land in one run.
-import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,25 +28,13 @@ const lookupOrder = observeTool(
 );
 
 /** The Claude Code program's environment. In this SDK `env` replaces the inherited
- * one, so it starts from this process's. Its telemetry goes to nomi's receiver when
- * NOMI_ENABLED=1. */
+ * one, so it starts from this process's. Nothing is set for telemetry: with nomi on,
+ * instrument() below sends the program's own telemetry to nomi. */
 function claudeCodeEnv() {
-  const env = { ...process.env, CLAUDE_CONFIG_DIR: join(HERE, ".claude-agent") };
-  if (process.env.NOMI_ENABLED === "1") {
-    const token = readFileSync(process.env.NOMI_TOKEN_FILE, "utf8").trim();
-    Object.assign(env, {
-      CLAUDE_CODE_ENABLE_TELEMETRY: "1",
-      CLAUDE_CODE_ENHANCED_TELEMETRY_BETA: "1",
-      OTEL_TRACES_EXPORTER: "otlp",
-      OTEL_EXPORTER_OTLP_PROTOCOL: "http/protobuf",
-      OTEL_EXPORTER_OTLP_ENDPOINT: process.env.NOMI_ENDPOINT,
-      // Claude Code needs a literal space here, not %20.
-      OTEL_EXPORTER_OTLP_HEADERS: `Authorization=Bearer ${token}`,
-    });
-  }
-  return env;
+  return { ...process.env, CLAUDE_CONFIG_DIR: join(HERE, ".claude-agent") };
 }
 
+// instrument() adds nomi's tool hooks and switches on Claude Code's telemetry to nomi.
 const options = instrument(observer, {
   model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
   systemPrompt: "Answer questions about orders. Look the order up first.",

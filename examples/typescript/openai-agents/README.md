@@ -20,7 +20,7 @@ Needs Node 22 or later, and a nomi home (see [get started](../../../docs/getting
 
    ```sh
    npm install
-   npm install --no-save https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz
+   npm install --no-save https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz
    cp .env.example .env
    ```
 

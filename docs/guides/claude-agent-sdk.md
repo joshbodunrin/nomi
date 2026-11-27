@@ -4,7 +4,7 @@ The SDK starts the Claude Code program as a separate process. Model calls, the t
 prompt and the replies are read from that program's own log events, and its traces add
 detail when they arrive; nomi's adapter records the tool calls in your process. All of
 it lands in one run, joined by IDs. Tested with claude-agent-sdk 0.2.140 to 0.2.187 and mcp 2.0 to 2.3
-(`pip install "nomi-sdk[claude-agent-sdk] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl"`). This page is the Python SDK; for
+(`pip install "nomi-sdk[claude-agent-sdk] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/nomi_sdk-1.0.1-py3-none-any.whl"`). This page is the Python SDK; for
 TypeScript see [Claude Agent SDK for TypeScript](claude-agent-sdk-typescript.md).
 
 ## What is recorded
@@ -61,8 +61,11 @@ with observer.observe("support_turn", workflow="support", group=conversation.id)
         ...
 ```
 
-Claude Code's tracing is switched on through `ClaudeAgentOptions.env`: see the example
-for the settings, including the token header, which needs a literal space.
+That is all: `instrument` also switches on Claude Code's own telemetry and points it at
+this nomi, with the endpoint and the token the observer already holds, so nothing is
+set where you launch the agent. A setting you made yourself is kept; if your app sends
+Claude Code's telemetry to another collector, `instrument` leaves it there and model
+calls are not recorded in nomi. Needs nomi-sdk 1.0.1 or later.
 
 Example: [examples/claude-agent-sdk](../../examples/claude-agent-sdk/).
 Full guide: https://runnomi.com/guides/claude-agent-sdk/

@@ -153,7 +153,7 @@ turn's trace; the turns were still whole. `claude_agent_sdk_support()` is the pr
 
 Installing the integration extra can change an application's Agents/OpenAI packages.
 For an existing application, first review
-`python -m pip install --dry-run "nomi-sdk[openai-agents] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl"` and use its own lockfile.
+`python -m pip install --dry-run "nomi-sdk[openai-agents] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/nomi_sdk-1.0.1-py3-none-any.whl"` and use its own lockfile.
 Core installation does not require Agents. Read-only preflight imports no
 framework/provider client:
 
@@ -649,7 +649,7 @@ runs back uses the separate read credential.
 ## Configuration from a nomi home
 
 The release archive contains the wheel, and the release page has it on its own
-(`https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl`). Install it into your application's Python
+(`https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/nomi_sdk-1.0.1-py3-none-any.whl`). Install it into your application's Python
 3.10+ environment (tested on 3.13.1):
 
 ```sh

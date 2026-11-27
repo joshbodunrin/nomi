@@ -6,8 +6,8 @@ effects. Tested with `@mastra/core` 1.85.0 and `@mastra/otel-exporter` 1.6.0 and
 (range `>=1.85,<1.86` with `>=1.6,<1.7`: one minor version, on purpose, because what
 Mastra's spans say changes between releases), on Node 22.13, Mastra's own minimum.
 
-`runnomi-sdk` 1.0.0 is not on npm: install the release's packed file
-(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz`).
+`runnomi-sdk` 1.0.1 is not on npm: install the release's packed file
+(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz`).
 Beside `@mastra/core` install `@mastra/observability` and `@mastra/otel-exporter`. No
 OTLP exporter package is needed: `OtelExporter` hands its spans to nomi's own sender.
 

@@ -7,8 +7,8 @@ changes where you invoke them, and your own callbacks keep working. Tested with
 installed, on Node 22.13. The SDK needs Node 22 or later (so do `@langchain/openai` 1.8.5
 and `openai` 7).
 
-`runnomi-sdk` 1.0.0 is not on npm: install the release's packed file
-(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz`).
+`runnomi-sdk` 1.0.1 is not on npm: install the release's packed file
+(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz`).
 
 ## What is recorded
 

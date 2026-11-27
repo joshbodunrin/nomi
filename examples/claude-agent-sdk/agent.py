@@ -2,7 +2,7 @@
 in-process tool. Run it with `python agent.py`.
 
 Model calls, the prompt and the reply are recorded from the Claude Code program's own
-telemetry (instrument switches the prompt and reply export on); the tool call is
+telemetry, which instrument() switches on and points at nomi; the tool call is
 recorded by nomi's adapter in this process. Both land in one run."""
 
 import asyncio
@@ -26,29 +26,13 @@ async def lookup_order(args):
     return {"content": [{"type": "text", "text": json.dumps(order)}]}
 
 
-def claude_code_env():
-    """Settings for the Claude Code program the SDK starts. Its traces go to nomi's
-    receiver when NOMI_ENABLED=1."""
-    env = {"CLAUDE_CONFIG_DIR": str(Path(__file__).resolve().parent / ".claude-agent")}
-    if os.environ.get("NOMI_ENABLED") == "1":
-        token = Path(os.environ["NOMI_TOKEN_FILE"]).read_text().strip()
-        env.update(
-            CLAUDE_CODE_ENABLE_TELEMETRY="1",
-            CLAUDE_CODE_ENHANCED_TELEMETRY_BETA="1",
-            OTEL_TRACES_EXPORTER="otlp",
-            OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf",
-            OTEL_EXPORTER_OTLP_ENDPOINT=os.environ["NOMI_ENDPOINT"],
-            # Claude Code needs a literal space here, not %20.
-            OTEL_EXPORTER_OTLP_HEADERS=f"Authorization=Bearer {token}",
-        )
-    return env
-
-
 async def main():
     load_dotenv()
     # Reads NOMI_ENABLED, NOMI_ENDPOINT and NOMI_TOKEN_FILE. Off, it does nothing.
     observer = Observer.from_env("example-claude-agent-sdk", project="nomi-examples", agent="claude-agent-sdk")
 
+    # instrument() adds nomi's tool hooks and, with nomi on, starts the Claude Code
+    # program with its own telemetry sent to nomi. Nothing else is set anywhere.
     options = instrument(observer, ClaudeAgentOptions(
         model=os.environ.get("ANTHROPIC_MODEL") or "claude-sonnet-5-5",
         system_prompt="Answer questions about orders. Look the order up first.",
@@ -58,7 +42,8 @@ async def main():
         permission_mode="dontAsk",
         setting_sources=[],
         max_turns=4,
-        env=claude_code_env(),
+        # This example keeps Claude Code's own files in this folder.
+        env={"CLAUDE_CONFIG_DIR": str(Path(__file__).resolve().parent / ".claude-agent")},
     ))
     answer = None
     with observer.observe("answer_customer", workflow="support", group="conversation-1"):

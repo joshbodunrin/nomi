@@ -1,6 +1,6 @@
 # nomi TypeScript SDK
 
-`runnomi-sdk` 1.0.0 for Node.js 22 and later. Records what your agent does and sends it
+`runnomi-sdk` 1.0.1 for Node.js 22 and later. Records what your agent does and sends it
 to a nomi home: scopes, model calls, tool calls, decisions, effects and the code
 version, with the same wire format, limits and guarantees as the
 [Python SDK](../python/README.md). No runtime dependencies. Works from ES modules
@@ -37,7 +37,7 @@ application (don't shorten the line to `npm install runnomi-sdk`):
 
 ```sh
 cd /path/to/your/agent
-npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz
+npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz
 ```
 
 npm records that address in `package.json` and the lockfile, so another machine or CI
@@ -49,13 +49,13 @@ To build it from a checkout instead (`dist/` is not in the repository):
 cd sdk/typescript
 npm ci --ignore-scripts             # the build's own tools; needs the network once
 npm run build                       # writes dist/
-npm pack                            # writes runnomi-sdk-1.0.0.tgz in this folder
+npm pack                            # writes runnomi-sdk-1.0.1.tgz in this folder
 cd /path/to/your/agent
-npm install /absolute/path/to/sdk/typescript/runnomi-sdk-1.0.0.tgz
+npm install /absolute/path/to/sdk/typescript/runnomi-sdk-1.0.1.tgz
 ```
 
 Installed that way, npm copies the package into the application's `node_modules` and adds
-`"runnomi-sdk": "file:<relative path>/runnomi-sdk-1.0.0.tgz"` to its `package.json` and
+`"runnomi-sdk": "file:<relative path>/runnomi-sdk-1.0.1.tgz"` to its `package.json` and
 lockfile, so another machine or CI needs the file at the same relative place (keeping
 a copy of the `.tgz` inside the application's repository is one way). After a change
 to the SDK, including pulling a newer checkout: build, pack and install again. A

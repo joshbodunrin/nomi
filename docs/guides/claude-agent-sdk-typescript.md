@@ -7,8 +7,8 @@ it lands in one run, joined by IDs. Tested with `@anthropic-ai/claude-agent-sdk`
 0.3.327, 0.3.330 and 0.3.331 (range `>=0.3.327,<0.3.332`) and the Claude Code each
 brings, on Node 22.13. Node 22 or later is required.
 
-`runnomi-sdk` 1.0.0 is not on npm: install the release's packed file
-(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz`).
+`runnomi-sdk` 1.0.1 is not on npm: install the release's packed file
+(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz`).
 
 ## What is recorded
 
@@ -55,7 +55,7 @@ const observer = Observer.fromEnv("my-agent", { project: "my-repo", agent: "my-a
 const lookupOrder = observeTool(observer, tool("lookup_order", "Look up an order.", schema, handler));
 const options = instrument(observer, {
   mcpServers: { shop: createSdkMcpServer({ name: "shop", tools: [lookupOrder] }) },
-  env: claudeCodeEnv,      // see below
+  env: { ...process.env }, // if you set env at all: see below
   // ...the rest of your options
 });
 
@@ -64,13 +64,13 @@ await observer.observe("support_turn", { workflow: "support", group: conversatio
 });
 ```
 
-Switch on Claude Code's telemetry in the environment the program starts with:
-`CLAUDE_CODE_ENABLE_TELEMETRY=1`, `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1`,
-`OTEL_TRACES_EXPORTER=otlp`, `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
-`OTEL_EXPORTER_OTLP_ENDPOINT` set to the receiver, and
-`OTEL_EXPORTER_OTLP_HEADERS=Authorization=Bearer <token>`, with a literal space, not
-`%20`. In this SDK `options.env` replaces the program's environment rather than adding
-to it, so start it from `process.env`; `instrument` adds the log and content settings.
+That is all: `instrument` also switches on Claude Code's own telemetry and points it at
+this nomi, with the endpoint and the token the observer already holds, so nothing is
+set where you launch the agent (runnomi-sdk 1.0.1 or later). A setting you made
+yourself is kept; if your app sends Claude Code's telemetry to another collector,
+`instrument` leaves it there and model calls are not recorded in nomi. In this SDK
+`options.env` replaces the program's environment rather than adding to it, so if you
+set `env`, start it from `process.env`.
 
 Events are held in memory only (durable delivery is not in this version). Nothing was
 run against the real Anthropic API, where Claude Code's tracing can start a turn before

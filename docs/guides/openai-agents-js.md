@@ -5,8 +5,8 @@ One call at startup records model calls, tool calls and handoffs from every
 `openai` 7.62.0 (range `>=7.2,<8`), on Node 22.13. `openai` 7 needs Node 22, so this
 route does too.
 
-`runnomi-sdk` 1.0.0 is not on npm: install the release's packed file
-(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz`).
+`runnomi-sdk` 1.0.1 is not on npm: install the release's packed file
+(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz`).
 
 ## What is recorded
 

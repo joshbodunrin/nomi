@@ -16,7 +16,7 @@ the full guide or notes. Most have a runnable example in [examples](../../exampl
 
 ## TypeScript
 
-The TypeScript SDK (`runnomi-sdk` 1.0.0) is not on npm: it is installed from the release's
+The TypeScript SDK (`runnomi-sdk` 1.0.1) is not on npm: it is installed from the release's
 packed file ([install](../../sdk/typescript/README.md#install)). Every route needs Node 22 or
 later (Mastra 22.13).
 
