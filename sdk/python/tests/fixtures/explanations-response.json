@@ -1,0 +1,16 @@
+{
+  "id": "resp_fixture_explanations",
+  "object": "response",
+  "created_at": 1793556000,
+  "model": "fixture-model",
+  "status": "completed",
+  "parallel_tool_calls": false,
+  "tools": [],
+  "tool_choice": "auto",
+  "output": [
+    {"type":"message","id":"msg_commentary","role":"assistant","status":"completed","phase":"commentary","content":[{"type":"output_text","text":"I am checking the local fixture.","annotations":[]}]},
+    {"type":"reasoning","id":"rs_summary","summary":[{"type":"summary_text","text":"The supplied fixture has two matching entries."}],"encrypted_content":"fixture-opaque-not-a-summary"},
+    {"type":"message","id":"msg_answer","role":"assistant","status":"completed","content":[{"type":"output_text","text":"There are two entries.","annotations":[]}]}
+  ],
+  "usage":{"input_tokens":3,"output_tokens":4,"total_tokens":7,"input_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},"output_tokens_details":{"reasoning_tokens":1}}
+}

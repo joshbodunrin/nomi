@@ -1,0 +1,13 @@
+{
+  "name": "nomi-example-custom-loop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A hand-written agent loop on the Anthropic API, recorded by nomi. runnomi-sdk is installed from the release's packed file: see README.md.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.12.0"
+  }
+}

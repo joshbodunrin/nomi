@@ -1,0 +1,2067 @@
+{
+  "model": {
+    "result": {
+      "outcome": "fixture-answer",
+      "tool_calls": [],
+      "model_calls": 1
+    },
+    "callbacks": [
+      [
+        "id-1",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "id": "fixture-message",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "fixture-answer",
+                    "type": "output_text"
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "requests": 0,
+                "total_tokens": 3
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-9",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ]
+    ]
+  },
+  "tool": {
+    "result": {
+      "outcome": "fixture-answer",
+      "tool_calls": [
+        "work"
+      ],
+      "model_calls": 2
+    },
+    "callbacks": [
+      [
+        "id-1",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "arguments": "{}",
+                "call_id": "fixture-call",
+                "name": "work",
+                "type": "function_call",
+                "id": "fixture-item"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work",
+            "input": "{}",
+            "output": "fixture-tool-result"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-10",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 2,
+              "agent_name": "fixture-agent"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-11",
+          "trace_id": "id-2",
+          "parent_id": "id-10",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-11",
+          "trace_id": "id-2",
+          "parent_id": "id-10",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "id": "fixture-message",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "fixture-answer",
+                    "type": "output_text"
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-10",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 2,
+              "agent_name": "fixture-agent",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [
+              "work"
+            ],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow",
+              "usage": {
+                "input_tokens": 4,
+                "output_tokens": 2,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "requests": 0,
+                "total_tokens": 6
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-12",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ]
+    ]
+  },
+  "handled": {
+    "result": {
+      "outcome": "fixture-answer",
+      "tool_calls": [
+        "work"
+      ],
+      "model_calls": 2
+    },
+    "callbacks": [
+      [
+        "id-1",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "arguments": "{}",
+                "call_id": "fixture-call",
+                "name": "work",
+                "type": "function_call",
+                "id": "fixture-item"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work",
+            "input": "{}",
+            "output": "An error occurred while running the tool."
+          },
+          "error": {
+            "message": "Error running tool (non-fatal)",
+            "data": {
+              "tool_name": "work",
+              "error": "Tool execution failed. Error details are redacted."
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-10",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 2,
+              "agent_name": "fixture-agent"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-11",
+          "trace_id": "id-2",
+          "parent_id": "id-10",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-11",
+          "trace_id": "id-2",
+          "parent_id": "id-10",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "id": "fixture-message",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "fixture-answer",
+                    "type": "output_text"
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-10",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 2,
+              "agent_name": "fixture-agent",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [
+              "work"
+            ],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow",
+              "usage": {
+                "input_tokens": 4,
+                "output_tokens": 2,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "requests": 0,
+                "total_tokens": 6
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-12",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ]
+    ]
+  },
+  "propagated": {
+    "result": {
+      "outcome": "UserError",
+      "tool_calls": [
+        "work"
+      ],
+      "model_calls": 1
+    },
+    "callbacks": [
+      [
+        "id-1",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "arguments": "{}",
+                "call_id": "fixture-call",
+                "name": "work",
+                "type": "function_call",
+                "id": "fixture-item"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work",
+            "input": "{}"
+          },
+          "error": {
+            "message": "Error running tool",
+            "data": {
+              "tool_name": "work",
+              "error": "fixture-tool-error"
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [
+              "work"
+            ],
+            "output_type": "str"
+          },
+          "error": {
+            "message": "Error in agent run",
+            "data": {
+              "error": "Error running tool work: fixture-tool-error"
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "requests": 0,
+                "total_tokens": 3
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-10",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ]
+    ]
+  },
+  "cancel": {
+    "result": {
+      "outcome": "CancelledError",
+      "tool_calls": [
+        "work"
+      ],
+      "model_calls": 1
+    },
+    "callbacks": [
+      [
+        "id-1",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "arguments": "{}",
+                "call_id": "fixture-call",
+                "name": "work",
+                "type": "function_call",
+                "id": "fixture-item"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [
+              "work"
+            ],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "requests": 0,
+                "total_tokens": 3
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-10",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work",
+            "input": "{}"
+          }
+        }
+      ]
+    ]
+  },
+  "timeout": {
+    "result": {
+      "outcome": "TimeoutError",
+      "tool_calls": [
+        "work"
+      ],
+      "model_calls": 1
+    },
+    "callbacks": [
+      [
+        "id-1",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "arguments": "{}",
+                "call_id": "fixture-call",
+                "name": "work",
+                "type": "function_call",
+                "id": "fixture-item"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [
+              "work"
+            ],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "requests": 0,
+                "total_tokens": 3
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-10",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ]
+    ]
+  },
+  "nested": {
+    "result": {
+      "outcome": "fixture-answer",
+      "tool_calls": [
+        "work"
+      ],
+      "model_calls": 2
+    },
+    "callbacks": [
+      [
+        "id-1",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-7",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "arguments": "{}",
+                "call_id": "fixture-call",
+                "name": "work",
+                "type": "function_call",
+                "id": "fixture-item"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work"
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-10",
+          "trace_id": "id-2",
+          "parent_id": "id-9",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-11",
+          "trace_id": "id-2",
+          "parent_id": "id-10",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "inner",
+            "handoffs": [],
+            "tools": [],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-12",
+          "trace_id": "id-2",
+          "parent_id": "id-11",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "inner"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-13",
+          "trace_id": "id-2",
+          "parent_id": "id-12",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-13",
+          "trace_id": "id-2",
+          "parent_id": "id-12",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "id": "fixture-message",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "fixture-answer",
+                    "type": "output_text"
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-12",
+          "trace_id": "id-2",
+          "parent_id": "id-11",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "inner",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-11",
+          "trace_id": "id-2",
+          "parent_id": "id-10",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "inner",
+            "handoffs": [],
+            "tools": [],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-10",
+          "trace_id": "id-2",
+          "parent_id": "id-9",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "requests": 0,
+                "total_tokens": 3
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-9",
+          "trace_id": "id-2",
+          "parent_id": "id-6",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "function",
+            "name": "work",
+            "input": "{}",
+            "output": "fixture-answer"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-6",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 1,
+              "agent_name": "fixture-agent",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-14",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 2,
+              "agent_name": "fixture-agent"
+            }
+          }
+        }
+      ],
+      [
+        "id-3",
+        {
+          "object": "trace.span",
+          "id": "id-15",
+          "trace_id": "id-2",
+          "parent_id": "id-14",
+          "started_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "model": "deterministic-fake"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-15",
+          "trace_id": "id-2",
+          "parent_id": "id-14",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "generation",
+            "input": [
+              {
+                "role": "user",
+                "content": "fixture-input"
+              }
+            ],
+            "output": [
+              {
+                "id": "fixture-message",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "fixture-answer",
+                    "type": "output_text"
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message"
+              }
+            ],
+            "model": "deterministic-fake",
+            "usage": {
+              "input_tokens": 9007199254740993,
+              "output_tokens": 1
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-14",
+          "trace_id": "id-2",
+          "parent_id": "id-5",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "turn",
+            "data": {
+              "sdk_span_type": "turn",
+              "turn": 2,
+              "agent_name": "fixture-agent",
+              "usage": {
+                "input_tokens": 2,
+                "output_tokens": 1,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-5",
+          "trace_id": "id-2",
+          "parent_id": "id-4",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "agent",
+            "name": "fixture-agent",
+            "handoffs": [],
+            "tools": [
+              "work"
+            ],
+            "output_type": "str"
+          }
+        }
+      ],
+      [
+        "id-8",
+        {
+          "object": "trace.span",
+          "id": "id-4",
+          "trace_id": "id-2",
+          "started_at": "<timestamp>",
+          "ended_at": "<timestamp>",
+          "span_data": {
+            "type": "custom",
+            "name": "task",
+            "data": {
+              "sdk_span_type": "task",
+              "name": "Agent workflow",
+              "usage": {
+                "input_tokens": 4,
+                "output_tokens": 2,
+                "cached_input_tokens": 0,
+                "cache_write_input_tokens": 0,
+                "requests": 0,
+                "total_tokens": 6
+              }
+            }
+          }
+        }
+      ],
+      [
+        "id-16",
+        {
+          "object": "trace",
+          "id": "id-2",
+          "workflow_name": "Agent workflow"
+        }
+      ]
+    ]
+  }
+}

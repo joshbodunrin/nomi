@@ -1,0 +1,18 @@
+{
+  "name": "nomi-example-vercel-ai-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A Vercel AI SDK agent, recorded from the AI SDK's own spans plus the nomi SDK. runnomi-sdk is installed from the release's packed file: see README.md.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.107",
+    "@ai-sdk/otel": "1.0.179",
+    "@opentelemetry/exporter-trace-otlp-proto": "0.301.2",
+    "@opentelemetry/sdk-node": "0.301.2",
+    "ai": "7.0.179",
+    "zod": "4.6.7"
+  }
+}

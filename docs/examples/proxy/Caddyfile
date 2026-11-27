@@ -1,0 +1,82 @@
+# Caddy in front of a nomi receiver, following the checklist in docs/operating.md
+# ("What your proxy in front of the receiver should enforce").
+#
+# Set before starting Caddy (Caddy reads {$NAME} from its environment):
+#   NOMI_SITE           the name and port agents use, e.g. nomi.example.internal:4443
+#   NOMI_TLS            "internal" (Caddy's own CA; give agents its root.crt) or
+#                       "/path/cert.pem /path/key.pem"
+#   NOMI_UPSTREAM       the receiver, e.g. 127.0.0.1:4320, host.docker.internal:4320, nomi:4320
+#   NOMI_UPSTREAM_HOST  the Host the receiver accepts: its own listen address
+#                       (127.0.0.1:4320) or a name listed with -receiver-accept-host
+#
+# Stock Caddy has no per-client connection limit (the checklist's "about 8
+# connections per client address"). Put one in front (a firewall, or nginx), or
+# accept that one client can hold the proxy's 16 upstream connections.
+{
+	# TLS only: no listener on :80 and no http->https redirect.
+	auto_https disable_redirects
+	skip_install_trust
+	admin off
+	servers {
+		# Headers of at most 8 KiB, which is what the receiver reads.
+		max_header_size 8KiB
+		# Client timeouts of about 10 s for headers and body.
+		timeouts {
+			read_header 10s
+			read_body 10s
+			write 30s
+			idle 2m
+		}
+		# log_credentials is left off, so access logs show Authorization as REDACTED.
+	}
+}
+
+{$NOMI_SITE} {
+	tls {$NOMI_TLS}
+
+	# Access log on stdout. Caddy redacts Authorization (and cookies) unless
+	# log_credentials is set, which it is not.
+	log {
+		output stdout
+		format json
+	}
+
+	# A request body limit of 32 MiB, the receiver's own limit.
+	request_body {
+		max_size 32MiB
+	}
+
+	route {
+		# Refuse Content-Encoding: the receiver does not decompress.
+		@encoded header Content-Encoding *
+		respond @encoded 415 {
+			close
+		}
+
+		# Forward only the five POST routes (the four write routes and the connection
+		# check's, which stores nothing); answer anything else here.
+		@other {
+			not {
+				method POST
+				path /v1/traces /v1/logs /inspector/v1/lifecycle /inspector/v1/lifecycle/batch /inspector/v1/check
+			}
+		}
+		respond @other 404
+
+		# Origin is passed through untouched (never added), so the receiver still
+		# refuses browser requests with 403. No caching: Caddy caches nothing here.
+		reverse_proxy {$NOMI_UPSTREAM} {
+			# A Host the receiver accepts.
+			header_up Host {$NOMI_UPSTREAM_HOST}
+			# Buffer each request body (up to the 32 MiB cap) before passing it on.
+			request_buffers 32MiB
+			transport http {
+				dial_timeout 5s
+				# Wait at least 15 s for the receiver's answer.
+				response_header_timeout 15s
+				# At most 16 upstream connections, so the proxy never uses all 32.
+				max_conns_per_host 16
+			}
+		}
+	}
+}

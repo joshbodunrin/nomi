@@ -1,0 +1,17 @@
+{
+  "name": "nomi-example-mastra",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A Mastra agent, recorded from Mastra's own spans plus the nomi SDK. runnomi-sdk is installed from the release's packed file: see README.md.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.107",
+    "@mastra/core": "1.85.0",
+    "@mastra/observability": "1.24.2",
+    "@mastra/otel-exporter": "1.6.1",
+    "zod": "4.6.7"
+  }
+}

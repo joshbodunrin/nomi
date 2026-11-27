@@ -1,0 +1,81 @@
+{
+  "name": "runnomi-sdk",
+  "version": "1.0.0",
+  "description": "Records what an AI agent's runs did and sends it to a local nomi home.",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/cjs/index.js",
+  "bin": {
+    "nomi-check": "./dist/cjs/check.js"
+  },
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.mts",
+        "default": "./dist/esm/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./compatibility": {
+      "import": {
+        "types": "./dist/esm/compatibility.d.mts",
+        "default": "./dist/esm/compatibility.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/compatibility.d.ts",
+        "default": "./dist/cjs/compatibility.js"
+      }
+    },
+    "./integrations/*": {
+      "import": {
+        "types": "./dist/esm/integrations/*.d.mts",
+        "default": "./dist/esm/integrations/*.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/integrations/*.d.ts",
+        "default": "./dist/cjs/integrations/*.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p test/types/tsconfig.json",
+    "test": "npm run build && npm run typecheck && node scripts/test.mjs",
+    "test:timing": "npm run build && NOMI_TIMING=1 node scripts/test.mjs test/never-affects.test.mjs",
+    "test:adapter": "node scripts/test-adapter.mjs"
+  },
+  "peerDependencies": {
+    "@opentelemetry/api": ">=1.4.0 <2"
+  },
+  "peerDependenciesMeta": {
+    "@opentelemetry/api": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.12.0",
+    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/context-async-hooks": "2.12.0",
+    "@opentelemetry/sdk-trace-base": "2.12.0",
+    "@types/node": "20.19.43",
+    "esbuild": "0.28.2",
+    "openai": "6.49.0",
+    "openai-v7": "npm:openai@7.62.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

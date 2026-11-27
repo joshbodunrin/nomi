@@ -1,0 +1,6 @@
+nomi-sdk @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl
+pydantic-ai-slim[anthropic]==2.69.0
+anthropic==2.9.0
+opentelemetry-sdk==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.45.2
+python-dotenv==1.2.4

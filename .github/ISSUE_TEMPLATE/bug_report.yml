@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in nomi, the Python SDK or a skill doesn't work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please don't paste real prompts, replies, keys or tokens:
+        recorded runs can hold them. For a security problem, follow SECURITY.md instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest steps or code that show the problem.
+  - type: input
+    id: nomi-version
+    attributes:
+      label: nomi version
+      description: Output of `nomi version`.
+  - type: input
+    id: sdk-version
+    attributes:
+      label: Python SDK version
+      description: Output of `pip show nomi-sdk`, if the SDK is involved.
+  - type: input
+    id: integration
+    attributes:
+      label: Integration
+      description: Your own loop, OpenAI Agents SDK, LangChain, Claude Agent SDK, Pydantic AI or Codex, with its version.
+  - type: input
+    id: system
+    attributes:
+      label: OS, CPU and Python version
+      description: For example macOS 15 on arm64, Python 3.12.
+  - type: textarea
+    id: doctor
+    attributes:
+      label: nomi doctor
+      description: Output of `nomi doctor`, if nomi itself is involved. It never prints a credential.
+      render: json

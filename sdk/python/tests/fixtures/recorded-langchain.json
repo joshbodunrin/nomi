@@ -1,0 +1,5568 @@
+{
+ "tests": {
+  "test_a_tool_call_the_framework_rejected_is_a_failed_tool_step": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "the framework answered this tool call with an error without running any tool",
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "delete_all_orders",
+     "rejected_by_framework": "the framework answered this tool call with an error without running any tool",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "the framework answered this tool call with an error without running any tool",
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "Error: delete_all_orders is not a valid tool, try one of [lookup_order, refund]."
+       },
+       "type": "tool_call_rejected"
+      },
+      "name": "delete_all_orders",
+      "rejected_by_framework": "the framework answered this tool call with an error without running any tool",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"delete_all_orders\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"delete_all_orders\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"Error: delete_all_orders is not a valid tool, try one of [lookup_order, refund].\",\"tool_call_id\":\"toolu_0_0\",\"name\":\"delete_all_orders\",\"status\":\"error\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"delete_all_orders\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"delete_all_orders\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_adapter_failures_never_reach_the_run": [],
+  "test_async_and_astream": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "lookup_order",
+      "line": 30
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "lookup_order",
+       "line": 30
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "lookup_order",
+      "line": 30
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "lookup_order",
+       "line": 30
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "refund",
+      "line": 36
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "refund",
+       "line": 36
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64.0}"
+      },
+      "name": "refund",
+      "output": {
+       "state": "captured",
+       "text": "processor rejected A-1"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "refund",
+      "line": 36
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "refund",
+       "line": 36
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64.0}"
+      },
+      "name": "refund",
+      "output": {
+       "state": "captured",
+       "text": "processor rejected A-1"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null},{\"id\":\"toolu_0_1\",\"input\":{\"order_id\":\"A-1\",\"amount\":64.0},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"total\\\": 64.0}\",\"tool_call_id\":\"toolu_0_0\",\"name\":\"lookup_order\",\"status\":\"success\"},{\"role\":\"tool\",\"content\":\"processor rejected A-1\",\"tool_call_id\":\"toolu_0_1\",\"name\":\"refund\",\"status\":\"error\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null},{\"id\":\"toolu_0_1\",\"input\":{\"order_id\":\"A-1\",\"amount\":64.0},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_2_0\",\"input\":{},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null,\"index\":0,\"partial_json\":\"{\\\"order_id\\\": \\\"A-1\\\"}\"},{\"id\":\"toolu_2_1\",\"input\":{},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null,\"index\":1,\"partial_json\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"amount\\\": 64.0}\"}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_2_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_2_1\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"total\\\": 64.0}\",\"tool_call_id\":\"toolu_2_0\",\"name\":\"lookup_order\",\"status\":\"success\"},{\"role\":\"tool\",\"content\":\"processor rejected A-1\",\"tool_call_id\":\"toolu_2_1\",\"name\":\"refund\",\"status\":\"error\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"text\":\"Done.\",\"type\":\"text\",\"index\":0}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 103,
+       "output_tokens": 13,
+       "total_tokens": 116
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 103,
+      "output_tokens": 13,
+      "total_tokens": 116
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_2_0\",\"input\":{},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null,\"index\":0,\"partial_json\":\"{\\\"order_id\\\": \\\"A-1\\\"}\"},{\"id\":\"toolu_2_1\",\"input\":{},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null,\"index\":1,\"partial_json\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"amount\\\": 64.0}\"}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_2_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_2_1\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 102,
+       "output_tokens": 12,
+       "total_tokens": 114
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 102,
+      "output_tokens": 12,
+      "total_tokens": 114
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_beside_langsmith": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "lookup_order",
+      "line": 30
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "lookup_order",
+       "line": 30
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "refund",
+      "line": 36
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "refund",
+       "line": 36
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64.0}"
+      },
+      "name": "refund",
+      "output": {
+       "state": "captured",
+       "text": "processor rejected A-1"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null},{\"id\":\"toolu_0_1\",\"input\":{\"order_id\":\"A-1\",\"amount\":64.0},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"total\\\": 64.0}\",\"tool_call_id\":\"toolu_0_0\",\"name\":\"lookup_order\",\"status\":\"success\"},{\"role\":\"tool\",\"content\":\"processor rejected A-1\",\"tool_call_id\":\"toolu_0_1\",\"name\":\"refund\",\"status\":\"error\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null},{\"id\":\"toolu_0_1\",\"input\":{\"order_id\":\"A-1\",\"amount\":64.0},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_graph_structure_and_steps": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "lookup_order",
+      "line": 30
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "lookup_order",
+       "line": 30
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "refund",
+      "line": 36
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "refund",
+       "line": 36
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64.0}"
+      },
+      "name": "refund",
+      "output": {
+       "state": "captured",
+       "text": "processor rejected A-1"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null},{\"id\":\"toolu_0_1\",\"input\":{\"order_id\":\"A-1\",\"amount\":64.0},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"total\\\": 64.0}\",\"tool_call_id\":\"toolu_0_0\",\"name\":\"lookup_order\",\"status\":\"success\"},{\"role\":\"tool\",\"content\":\"processor rejected A-1\",\"tool_call_id\":\"toolu_0_1\",\"name\":\"refund\",\"status\":\"error\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null},{\"id\":\"toolu_0_1\",\"input\":{\"order_id\":\"A-1\",\"amount\":64.0},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_instrument_is_idempotent": [],
+  "test_manual_calls_inside_a_tool_nest_under_it[stream]": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "_manual_tool.<locals>.charge",
+      "line": 269
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "charge",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "_manual_tool.<locals>.charge",
+       "line": 269
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "charge",
+      "output": {
+       "state": "captured",
+       "text": "{\"ok\": true}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "charge",
+      "line": 273
+     },
+     "content_policy": "opt_in",
+     "framework": "manual/1",
+     "logical_action": {
+      "action_id": "charge:A-1",
+      "attempt_id": "1",
+      "result": "completed",
+      "role": "execution"
+     },
+     "name": "http.post",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      }
+     },
+     "tool": "http.post",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "charge",
+      "line": 273
+     },
+     "content_policy": "opt_in",
+     "framework": "manual/1",
+     "logical_action": {
+      "action_id": "charge:A-1",
+      "attempt_id": "2",
+      "result": "completed",
+      "role": "execution"
+     },
+     "name": "http.post",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      }
+     },
+     "tool": "http.post",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "test_manual_calls_inside_a_tool_nest_under_it",
+      "line": 307
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "session": {
+      "namespace": "shop",
+      "session_id": "c-1",
+      "turn_id": ""
+     },
+     "type": "manual",
+     "workflow_name": "shop"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "test_manual_calls_inside_a_tool_nest_under_it",
+      "line": 313
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "after",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "type": "manual"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{},\"name\":\"charge\",\"type\":\"tool_use\",\"toolset_name\":null,\"index\":0,\"partial_json\":\"{\\\"order_id\\\": \\\"A-1\\\"}\"}],\"tool_calls\":[{\"name\":\"charge\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"ok\\\": true}\",\"tool_call_id\":\"toolu_0_0\",\"name\":\"charge\",\"status\":\"success\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"text\":\"Done.\",\"type\":\"text\",\"index\":0}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{},\"name\":\"charge\",\"type\":\"tool_use\",\"toolset_name\":null,\"index\":0,\"partial_json\":\"{\\\"order_id\\\": \\\"A-1\\\"}\"}],\"tool_calls\":[{\"name\":\"charge\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   }
+  ],
+  "test_manual_calls_inside_a_tool_nest_under_it[sync]": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "_manual_tool.<locals>.charge",
+      "line": 269
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "charge",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "_manual_tool.<locals>.charge",
+       "line": 269
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "charge",
+      "output": {
+       "state": "captured",
+       "text": "{\"ok\": true}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "charge",
+      "line": 273
+     },
+     "content_policy": "opt_in",
+     "framework": "manual/1",
+     "logical_action": {
+      "action_id": "charge:A-1",
+      "attempt_id": "1",
+      "result": "completed",
+      "role": "execution"
+     },
+     "name": "http.post",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      }
+     },
+     "tool": "http.post",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "charge",
+      "line": 273
+     },
+     "content_policy": "opt_in",
+     "framework": "manual/1",
+     "logical_action": {
+      "action_id": "charge:A-1",
+      "attempt_id": "2",
+      "result": "completed",
+      "role": "execution"
+     },
+     "name": "http.post",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      }
+     },
+     "tool": "http.post",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "test_manual_calls_inside_a_tool_nest_under_it",
+      "line": 307
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "session": {
+      "namespace": "shop",
+      "session_id": "c-1",
+      "turn_id": ""
+     },
+     "type": "manual",
+     "workflow_name": "shop"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "test_manual_calls_inside_a_tool_nest_under_it",
+      "line": 313
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "after",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "type": "manual"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"charge\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"charge\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"ok\\\": true}\",\"tool_call_id\":\"toolu_0_0\",\"name\":\"charge\",\"status\":\"success\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"charge\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"charge\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   }
+  ],
+  "test_manual_calls_inside_an_async_tool_nest_under_it": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "_manual_tool.<locals>.acharge",
+      "line": 277
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "acharge",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "_manual_tool.<locals>.acharge",
+       "line": 277
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-2\"}"
+      },
+      "name": "acharge",
+      "output": {
+       "state": "captured",
+       "text": "{\"ok\": true}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "acharge",
+      "line": 281
+     },
+     "content_policy": "opt_in",
+     "framework": "manual/1",
+     "logical_action": {
+      "action_id": "charge:A-2",
+      "attempt_id": "1",
+      "result": "completed",
+      "role": "execution"
+     },
+     "name": "http.post",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-2\"}"
+      }
+     },
+     "tool": "http.post",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "acharge",
+      "line": 281
+     },
+     "content_policy": "opt_in",
+     "framework": "manual/1",
+     "logical_action": {
+      "action_id": "charge:A-2",
+      "attempt_id": "2",
+      "result": "completed",
+      "role": "execution"
+     },
+     "name": "http.post",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-2\"}"
+      }
+     },
+     "tool": "http.post",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "test_manual_calls_inside_an_async_tool_nest_under_it",
+      "line": 324
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "session": {
+      "namespace": "shop",
+      "session_id": "c-1",
+      "turn_id": ""
+     },
+     "type": "manual",
+     "workflow_name": "shop"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "test_manual_calls_inside_an_async_tool_nest_under_it",
+      "line": 326
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "after",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "type": "manual"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-2\"},\"name\":\"acharge\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"acharge\",\"args\":{\"order_id\":\"A-2\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"ok\\\": true}\",\"tool_call_id\":\"toolu_0_0\",\"name\":\"acharge\",\"status\":\"success\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-2\"},\"name\":\"acharge\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"acharge\",\"args\":{\"order_id\":\"A-2\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   }
+  ],
+  "test_model_and_tool_calls_are_observed": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "lookup_order",
+      "line": 30
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "lookup_order",
+       "line": 30
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "refund",
+      "line": 36
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "refund",
+       "line": 36
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64.0}"
+      },
+      "name": "refund",
+      "output": {
+       "state": "captured",
+       "text": "processor rejected A-1"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"system\",\"content\":\"Help.\"},{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null},{\"id\":\"toolu_0_1\",\"input\":{\"order_id\":\"A-1\",\"amount\":64.0},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"total\\\": 64.0}\",\"tool_call_id\":\"toolu_0_0\",\"name\":\"lookup_order\",\"status\":\"success\"},{\"role\":\"tool\",\"content\":\"processor rejected A-1\",\"tool_call_id\":\"toolu_0_1\",\"name\":\"refund\",\"status\":\"error\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"system\",\"content\":\"Help.\"},{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null},{\"id\":\"toolu_0_1\",\"input\":{\"order_id\":\"A-1\",\"amount\":64.0},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_model_retries": [
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"hi\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"ok\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"hi\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"ok\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 103,
+       "output_tokens": 13,
+       "total_tokens": 116
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 103,
+      "output_tokens": 13,
+      "total_tokens": 116
+     },
+     "usage_state": "reported"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts": 1,
+     "provider_attempts_basis": "client_retry_count_header",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "Error code: 500 - {'error': {'message': 'fixture failure', 'type': 'server_error'}}"
+       },
+       "type": "langchain_anthropic.chat_models.AnthropicAPIError"
+      },
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"hi\"}]"
+      },
+      "name": "ChatAnthropic",
+      "provider": "anthropic",
+      "provider_attempts": 1,
+      "provider_attempts_basis": "client_retry_count_header",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "run_type": "llm",
+      "type": "response"
+     },
+     "type": "response"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "ChatAnthropic",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "ChatAnthropic",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_node_retry_interrupt_and_resume": [
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "deferred": {
+      "type": "langgraph.errors.GraphInterrupt"
+     },
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "approve:<id>",
+     "name": "approve",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "deferred": {
+       "type": "langgraph.errors.GraphInterrupt"
+      },
+      "graph_step": 2,
+      "graph_task": "approve:<id>",
+      "name": "approve",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "approve",
+      "type": "chain"
+     },
+     "step": "approve",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "flaky:<id>",
+     "name": "flaky",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "transient"
+       },
+       "type": "ConnectionError"
+      },
+      "graph_step": 1,
+      "graph_task": "flaky:<id>",
+      "name": "flaky",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "flaky",
+      "type": "chain"
+     },
+     "step": "flaky",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "flaky:<id>",
+     "name": "flaky",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "flaky:<id>",
+      "name": "flaky",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "flaky",
+      "type": "chain"
+     },
+     "step": "flaky",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "approve:<id>",
+     "name": "approve",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "approve:<id>",
+      "name": "approve",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "approve",
+      "type": "chain"
+     },
+     "step": "approve",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_ollama_done_reason_is_the_stop_reason": [
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "GenericFakeChatModel",
+     "provider": "genericfakechatmodel",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"hi\"}]"
+      },
+      "name": "GenericFakeChatModel",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider": "genericfakechatmodel",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "run_type": "llm",
+      "status": "stop",
+      "type": "response",
+      "usage_state": "missing"
+     },
+     "status": "stop",
+     "type": "response",
+     "usage_state": "missing"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_openai_chat_model": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "lookup_order",
+      "line": 30
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "lookup_order",
+       "line": 30
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "refund",
+      "line": 36
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "refund",
+       "line": 36
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64.0}"
+      },
+      "name": "refund",
+      "output": {
+       "state": "captured",
+       "text": "processor rejected A-1"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatOpenAI",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "gpt-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":\"\",\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"call_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"call_0_1\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"total\\\": 64.0}\",\"tool_call_id\":\"call_0_0\",\"name\":\"lookup_order\",\"status\":\"success\"},{\"role\":\"tool\",\"content\":\"processor rejected A-1\",\"tool_call_id\":\"call_0_1\",\"name\":\"refund\",\"status\":\"error\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatOpenAI",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "gpt-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "stop",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "stop",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatOpenAI",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "gpt-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatOpenAI",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"\",\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"call_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"call_0_1\",\"type\":\"tool_call\"}]}"
+      },
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "gpt-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "tool_calls",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_calls",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_reasoning_where_the_chat_model_passes_it_on": [
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "GenericFakeChatModel",
+     "provider": "genericfakechatmodel",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"hi\"}]"
+      },
+      "name": "GenericFakeChatModel",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Four.\"}"
+      },
+      "provider": "genericfakechatmodel",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "reasoning": {
+       "state": "captured",
+       "text": "2 plus 2 is 4."
+      },
+      "run_type": "llm",
+      "status": "stop",
+      "type": "response",
+      "usage_state": "missing"
+     },
+     "status": "stop",
+     "type": "response",
+     "usage_state": "missing"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_reply_without_finish_content_or_tool_call": [
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "GenericFakeChatModel",
+     "provider": "genericfakechatmodel",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "reply_ended_without": [
+      "finish_reason",
+      "content",
+      "tool_calls",
+      "usage"
+     ],
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"hi\"}]"
+      },
+      "name": "GenericFakeChatModel",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"\"}"
+      },
+      "provider": "genericfakechatmodel",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "reply_ended_without": [
+       "finish_reason",
+       "content",
+       "tool_calls",
+       "usage"
+      ],
+      "run_type": "llm",
+      "type": "response",
+      "usage_state": "missing"
+     },
+     "type": "response",
+     "usage_state": "missing"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_runs_from_app_threads_are_recorded": [
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"x\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"a\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"y\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"b\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_runs_inside_a_scope_join_it": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "lookup_order",
+      "line": 30
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "lookup_order",
+       "line": 30
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "refund",
+      "line": 36
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "refund",
+       "line": 36
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64.0}"
+      },
+      "name": "refund",
+      "output": {
+       "state": "captured",
+       "text": "processor rejected A-1"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "test_runs_inside_a_scope_join_it",
+      "line": 257
+     },
+     "content_policy": "metadata_only",
+     "decisions": [
+      "refund_declined"
+     ],
+     "framework": "manual/1",
+     "name": "support_turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "session": {
+      "namespace": "support",
+      "session_id": "conv-1",
+      "turn_id": ""
+     },
+     "step": "reply",
+     "type": "manual",
+     "workflow_name": "support"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null},{\"id\":\"toolu_0_1\",\"input\":{\"order_id\":\"A-1\",\"amount\":64.0},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"total\\\": 64.0}\",\"tool_call_id\":\"toolu_0_0\",\"name\":\"lookup_order\",\"status\":\"success\"},{\"role\":\"tool\",\"content\":\"processor rejected A-1\",\"tool_call_id\":\"toolu_0_1\",\"name\":\"refund\",\"status\":\"error\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null},{\"id\":\"toolu_0_1\",\"input\":{\"order_id\":\"A-1\",\"amount\":64.0},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   }
+  ],
+  "test_streaming": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "lookup_order",
+      "line": 30
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "lookup_order",
+       "line": 30
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "lookup_order",
+      "line": 30
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "lookup_order",
+       "line": 30
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "refund",
+      "line": 36
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "refund",
+       "line": 36
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64.0}"
+      },
+      "name": "refund",
+      "output": {
+       "state": "captured",
+       "text": "processor rejected A-1"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "refund",
+      "line": 36
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "refund",
+       "line": 36
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64.0}"
+      },
+      "name": "refund",
+      "output": {
+       "state": "captured",
+       "text": "processor rejected A-1"
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 3,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 3,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null,\"index\":0,\"partial_json\":\"{\\\"order_id\\\": \\\"A-1\\\"}\"},{\"id\":\"toolu_0_1\",\"input\":{},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null,\"index\":1,\"partial_json\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"amount\\\": 64.0}\"}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"total\\\": 64.0}\",\"tool_call_id\":\"toolu_0_0\",\"name\":\"lookup_order\",\"status\":\"success\"},{\"role\":\"tool\",\"content\":\"processor rejected A-1\",\"tool_call_id\":\"toolu_0_1\",\"name\":\"refund\",\"status\":\"error\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"text\":\"Done.\",\"type\":\"text\",\"index\":0}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "run_type": "llm",
+      "status": "end_turn",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "output_tokens": 11,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "end_turn",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "output_tokens": 11,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{},\"name\":\"lookup_order\",\"type\":\"tool_use\",\"toolset_name\":null,\"index\":0,\"partial_json\":\"{\\\"order_id\\\": \\\"A-1\\\"}\"},{\"id\":\"toolu_0_1\",\"input\":{},\"name\":\"refund\",\"type\":\"tool_use\",\"toolset_name\":null,\"index\":1,\"partial_json\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"amount\\\": 64.0}\"}],\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"toolu_0_1\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatOpenAI",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "gpt-5",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"},{\"role\":\"ai\",\"content\":\"\",\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"call_2_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"call_2_1\",\"type\":\"tool_call\"}]},{\"role\":\"tool\",\"content\":\"{\\\"order_id\\\": \\\"A-1\\\", \\\"total\\\": 64.0}\",\"tool_call_id\":\"call_2_0\",\"name\":\"lookup_order\",\"status\":\"success\"},{\"role\":\"tool\",\"content\":\"processor rejected A-1\",\"tool_call_id\":\"call_2_1\",\"name\":\"refund\",\"status\":\"error\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatOpenAI",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"Done.\"}"
+      },
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "gpt-5",
+      "run_type": "llm",
+      "status": "stop",
+      "type": "response",
+      "usage_state": "missing"
+     },
+     "status": "stop",
+     "type": "response",
+     "usage_state": "missing"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatOpenAI",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "gpt-5",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatOpenAI",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":\"\",\"tool_calls\":[{\"name\":\"lookup_order\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"call_2_0\",\"type\":\"tool_call\"},{\"name\":\"refund\",\"args\":{\"order_id\":\"A-1\",\"amount\":64.0},\"id\":\"call_2_1\",\"type\":\"tool_call\"}]}"
+      },
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "gpt-5",
+      "run_type": "llm",
+      "status": "tool_calls",
+      "type": "response",
+      "usage_state": "missing"
+     },
+     "status": "tool_calls",
+     "type": "response",
+     "usage_state": "missing"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_unhandled_tool_error": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_langchain.py",
+      "function": "broken",
+      "line": 45
+     },
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "broken",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "tool",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_langchain.py",
+       "function": "broken",
+       "line": 45
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "backoffice down for A-1"
+       },
+       "type": "RuntimeError"
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "name": "broken",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "tool",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "callback",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "callback",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 1,
+     "graph_task": "model:<id>",
+     "name": "model",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "graph_step": 1,
+      "graph_task": "model:<id>",
+      "name": "model",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "model",
+      "type": "chain"
+     },
+     "step": "model",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "graph_step": 2,
+     "graph_task": "tools:<id>",
+     "name": "tools",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "backoffice down for A-1"
+       },
+       "type": "RuntimeError"
+      },
+      "graph_step": 2,
+      "graph_task": "tools:<id>",
+      "name": "tools",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "step": "tools",
+      "type": "chain"
+     },
+     "step": "tools",
+     "type": "chain"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "model": "fixture-model-2026-01-01",
+     "name": "ChatAnthropic",
+     "provider": "anthropic",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "chat_model",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "claude-sonnet-5-5",
+     "response_id": "<id>",
+     "run_type": "llm",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "[{\"role\":\"human\",\"content\":\"refund A-1\"}]"
+      },
+      "model": "fixture-model-2026-01-01",
+      "name": "ChatAnthropic",
+      "output": {
+       "state": "captured",
+       "text": "{\"role\":\"ai\",\"content\":[{\"id\":\"toolu_0_0\",\"input\":{\"order_id\":\"A-1\"},\"name\":\"broken\",\"type\":\"tool_use\",\"toolset_name\":null}],\"tool_calls\":[{\"name\":\"broken\",\"args\":{\"order_id\":\"A-1\"},\"id\":\"toolu_0_0\",\"type\":\"tool_call\"}]}"
+      },
+      "provider": "anthropic",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "chat_model",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "claude-sonnet-5-5",
+      "response_id": "<id>",
+      "run_type": "llm",
+      "status": "tool_use",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "output_tokens": 10,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "tool_use",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "output_tokens": 10,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "langchain/1",
+     "name": "LangGraph",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "run_type": "chain",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "backoffice down for A-1"
+       },
+       "type": "RuntimeError"
+      },
+      "name": "LangGraph",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "run_type": "chain",
+      "type": "chain"
+     },
+     "type": "chain"
+    },
+    "root": true,
+    "status": 2
+   }
+  ]
+ },
+ "versions": {
+  "anthropic": "2.9.0",
+  "claude-agent-sdk": "0.2.187",
+  "langchain": "1.5.0",
+  "langchain-anthropic": "1.7.10",
+  "langchain-core": "1.8.1",
+  "langchain-openai": "1.8.0",
+  "langgraph": "1.2.22",
+  "mcp": "2.3.0",
+  "openai": "3.51.0",
+  "openai-agents": "0.24.0",
+  "pydantic": "2.14.3"
+ }
+}

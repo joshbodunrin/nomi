@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "nomi-sdk"
+dynamic = ["version"]
+authors = [{ name = "bodi" }]
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+dependencies = ["opentelemetry-proto>=1.38.0,<1.46"]
+[project.optional-dependencies]
+openai-agents = ["openai-agents>=0.20,<0.26", "openai>=2.45,<4"]
+langchain = ["langchain-core>=1.1.2,<1.9"]
+claude-agent-sdk = ["claude-agent-sdk>=0.2.140,<0.2.188", "mcp>=2.0,<2.4"]
+test = ["pytest", "pytest-asyncio", "ruff", "mypy", "httpx", "opentelemetry-sdk", "opentelemetry-exporter-otlp-proto-http"]
+[tool.setuptools.dynamic]
+version = {attr = "nomi._version.__version__"}
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true
+[tool.ruff]
+target-version = "py310"
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.setuptools.packages.find]
+include = ["nomi*"]
+
+[tool.setuptools.package-data]
+nomi = ["NOTICES.txt"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["nomi"]

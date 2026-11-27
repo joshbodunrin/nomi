@@ -1,0 +1,6 @@
+nomi
+Copyright 2026 Joshua Bodunrin
+
+The binary (collector, store, viewer, CLI and MCP server) is licensed under the
+Elastic License 2.0 (LICENSE). The Python SDK (sdk/python) and the skills (skills)
+are licensed under the Apache License 2.0. See LICENSING.md.

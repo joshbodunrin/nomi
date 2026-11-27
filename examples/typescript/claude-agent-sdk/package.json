@@ -1,0 +1,14 @@
+{
+  "name": "nomi-example-claude-agent-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A Claude Agent SDK for TypeScript agent, recorded by nomi. runnomi-sdk is installed from the release's packed file: see README.md.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.330",
+    "zod": "4.6.7"
+  }
+}

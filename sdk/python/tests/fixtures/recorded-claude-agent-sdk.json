@@ -1,0 +1,686 @@
+{
+ "tests": {
+  "test_failures_inside_the_adapter_never_reach_the_agent": [],
+  "test_manual_calls_inside_a_tool_nest_under_it": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "charge",
+      "line": 249
+     },
+     "content_policy": "opt_in",
+     "framework": "manual/1",
+     "logical_action": {
+      "action_id": "charge:A-1",
+      "attempt_id": "1",
+      "result": "completed",
+      "role": "execution"
+     },
+     "name": "http.post",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      }
+     },
+     "tool": "http.post",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "charge",
+      "line": 249
+     },
+     "content_policy": "opt_in",
+     "framework": "manual/1",
+     "logical_action": {
+      "action_id": "charge:A-1",
+      "attempt_id": "2",
+      "result": "completed",
+      "role": "execution"
+     },
+     "name": "http.post",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      }
+     },
+     "tool": "http.post",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "test_manual_calls_inside_a_tool_nest_under_it",
+      "line": 256
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "type": "manual"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "test_manual_calls_inside_a_tool_nest_under_it",
+      "line": 258
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "after",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "type": "manual"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "test_manual_calls_inside_a_tool_nest_under_it.<locals>.charge",
+      "line": 246
+     },
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "mcp_server": "desk",
+     "name": "charge",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_claude_agent_sdk.py",
+       "function": "test_manual_calls_inside_a_tool_nest_under_it.<locals>.charge",
+       "line": 246
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "mcp_server": "desk",
+      "name": "charge",
+      "output": {
+       "state": "captured",
+       "text": "ok"
+      },
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "mcp__desk__charge",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "mcp__desk__charge",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   }
+  ],
+  "test_model_calls_are_left_to_claude_codes_spans": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "issue_refund",
+      "line": 47
+     },
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "mcp_server": "desk",
+     "name": "issue_refund",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_claude_agent_sdk.py",
+       "function": "issue_refund",
+       "line": 47
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       },
+       "type": "tool_error"
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64}"
+      },
+      "mcp_server": "desk",
+      "name": "issue_refund",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "mcp__desk__issue_refund",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "mcp__desk__issue_refund",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "lookup_order",
+      "line": 42
+     },
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "mcp_server": "desk",
+     "name": "lookup_order",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_claude_agent_sdk.py",
+       "function": "lookup_order",
+       "line": 42
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "mcp_server": "desk",
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "mcp__desk__lookup_order",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "mcp__desk__lookup_order",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "test_model_calls_are_left_to_claude_codes_spans",
+      "line": 225
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "session": {
+      "namespace": "support",
+      "session_id": "conv-1",
+      "turn_id": ""
+     },
+     "type": "manual",
+     "workflow_name": "support"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_subagent_tool_calls_carry_its_identity": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "lookup_order",
+      "line": 42
+     },
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "mcp_server": "desk",
+     "name": "lookup_order",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_claude_agent_sdk.py",
+       "function": "lookup_order",
+       "line": 42
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "mcp_server": "desk",
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "subagent_id": "<id>",
+      "subagent_type": "checker",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "mcp__desk__lookup_order",
+      "type": "function"
+     },
+     "subagent_id": "<id>",
+     "subagent_type": "checker",
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "mcp__desk__lookup_order",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "test_subagent_tool_calls_carry_its_identity",
+      "line": 281
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "type": "manual"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool is not an in-process SDK MCP tool",
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "name": "Agent",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool is not an in-process SDK MCP tool",
+      "input": {
+       "state": "captured",
+       "text": "{\"description\":\"Check\",\"prompt\":\"Check A-1.\",\"subagent_type\":\"checker\"}"
+      },
+      "name": "Agent",
+      "output": {
+       "state": "captured",
+       "text": "<path>"
+      },
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "Agent",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "Agent",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   }
+  ],
+  "test_the_apps_output_cap_reaches_claude_codes_spans": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "issue_refund",
+      "line": 47
+     },
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "mcp_server": "desk",
+     "name": "issue_refund",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_claude_agent_sdk.py",
+       "function": "issue_refund",
+       "line": 47
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       },
+       "type": "tool_error"
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64}"
+      },
+      "mcp_server": "desk",
+      "name": "issue_refund",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "mcp__desk__issue_refund",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "mcp__desk__issue_refund",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "lookup_order",
+      "line": 42
+     },
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "mcp_server": "desk",
+     "name": "lookup_order",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_claude_agent_sdk.py",
+       "function": "lookup_order",
+       "line": 42
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "mcp_server": "desk",
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "mcp__desk__lookup_order",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "mcp__desk__lookup_order",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "test_the_apps_output_cap_reaches_claude_codes_spans",
+      "line": 323
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "type": "manual"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_tool_calls_are_observed_beside_the_apps_hooks": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "issue_refund",
+      "line": 47
+     },
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "mcp_server": "desk",
+     "name": "issue_refund",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_claude_agent_sdk.py",
+       "function": "issue_refund",
+       "line": 47
+      },
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       },
+       "type": "tool_error"
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\",\"amount\":64}"
+      },
+      "mcp_server": "desk",
+      "name": "issue_refund",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "mcp__desk__issue_refund",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "mcp__desk__issue_refund",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "lookup_order",
+      "line": 42
+     },
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "mcp_server": "desk",
+     "name": "lookup_order",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_claude_agent_sdk.py",
+       "function": "lookup_order",
+       "line": 42
+      },
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      },
+      "mcp_server": "desk",
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "{\"order_id\": \"A-1\", \"total\": 64.0}"
+      },
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "mcp__desk__lookup_order",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "mcp__desk__lookup_order",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_claude_agent_sdk.py",
+      "function": "test_tool_calls_are_observed_beside_the_apps_hooks",
+      "line": 199
+     },
+     "content_policy": "metadata_only",
+     "framework": "manual/1",
+     "name": "turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "session": {
+      "namespace": "support",
+      "session_id": "conv-1",
+      "turn_id": ""
+     },
+     "type": "manual",
+     "workflow_name": "support"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_tool_names_without_the_hooks_mcp_server": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool is not an in-process SDK MCP tool",
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "mcp_server": "desk",
+     "name": "lookup_order",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool is not an in-process SDK MCP tool",
+      "input": {
+       "state": "captured",
+       "text": "{}"
+      },
+      "mcp_server": "desk",
+      "name": "lookup_order",
+      "output": {
+       "state": "captured",
+       "text": "ok"
+      },
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "mcp__desk__lookup_order",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "mcp__desk__lookup_order",
+     "type": "function"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool is not an in-process SDK MCP tool",
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "mcp_server": "desk__admin",
+     "name": "refund",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool is not an in-process SDK MCP tool",
+      "input": {
+       "state": "captured",
+       "text": "{}"
+      },
+      "mcp_server": "desk__admin",
+      "name": "refund",
+      "output": {
+       "state": "captured",
+       "text": "ok"
+      },
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "mcp__desk__admin__refund",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "mcp__desk__admin__refund",
+     "type": "function"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool is not an in-process SDK MCP tool",
+     "content_policy": "opt_in",
+     "framework": "claude-agent-sdk/1",
+     "name": "Read",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool is not an in-process SDK MCP tool",
+      "input": {
+       "state": "captured",
+       "text": "{}"
+      },
+      "name": "Read",
+      "output": {
+       "state": "captured",
+       "text": "ok"
+      },
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "hook",
+      "tool_qualified_name": "Read",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "hook",
+     "tool_qualified_name": "Read",
+     "type": "function"
+    },
+    "root": true,
+    "status": 1
+   }
+  ],
+  "test_unsupported_releases_are_refused_in_strict_mode": []
+ },
+ "versions": {
+  "anthropic": "2.9.0",
+  "claude-agent-sdk": "0.2.184",
+  "langchain": "1.5.0",
+  "langchain-anthropic": "1.7.10",
+  "langchain-core": "1.8.1",
+  "langchain-openai": "1.8.0",
+  "langgraph": "1.2.22",
+  "mcp": "2.3.0",
+  "openai": "3.51.0",
+  "openai-agents": "0.24.0",
+  "pydantic": "2.14.3"
+ }
+}

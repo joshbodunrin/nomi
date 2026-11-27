@@ -1,0 +1,16 @@
+name: Question
+description: Ask how to do something with nomi.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What you are trying to do, and what you have tried. Check the docs folder and the guides first.
+    validations:
+      required: true
+  - type: input
+    id: integration
+    attributes:
+      label: Integration
+      description: Which framework or loop your agent uses, if it matters.

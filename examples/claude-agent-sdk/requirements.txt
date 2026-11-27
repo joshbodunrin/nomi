@@ -1,0 +1,4 @@
+nomi-sdk[claude-agent-sdk] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl
+claude-agent-sdk==0.2.184
+mcp==2.3.0
+python-dotenv==1.2.4

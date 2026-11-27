@@ -1,0 +1,15 @@
+{
+  "name": "nomi-example-openai-agents",
+  "version": "0.0.0",
+  "private": true,
+  "description": "An OpenAI Agents SDK for JavaScript agent, recorded by nomi. runnomi-sdk is installed from the release's packed file: see README.md.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@openai/agents": "0.22.0",
+    "openai": "7.62.0",
+    "zod": "4.6.7"
+  }
+}

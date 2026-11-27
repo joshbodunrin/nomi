@@ -1,0 +1,6 @@
+nomi-sdk[langchain] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl
+langchain==1.5.0
+langchain-core==1.8.1
+langgraph==1.2.22
+langchain-anthropic==1.7.10
+python-dotenv==1.2.4

@@ -1,0 +1,7 @@
+nomi Python SDK. Copyright 2026 Joshua Bodunrin.
+Licensed under the Apache License, Version 2.0 (LICENSE and NOTICE in the distribution).
+Runtime dependencies are installed separately, not copied into this wheel:
+- opentelemetry-proto 1.38.0: Apache License 2.0; https://github.com/open-telemetry/opentelemetry-python
+- protobuf: BSD 3-Clause; https://github.com/protocolbuffers/protobuf
+Optional framework dependencies and exact tested tuples are documented in README.md.
+Upstream wheels carry their respective licenses/notices. No signing is claimed.

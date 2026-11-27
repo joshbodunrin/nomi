@@ -1,0 +1,26 @@
+name: Integration request
+description: Ask for nomi to record a framework or provider it doesn't cover yet.
+labels: [integration]
+body:
+  - type: input
+    id: framework
+    attributes:
+      label: Framework or provider
+      description: Its name, language and the version you use.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What you want to see recorded
+      description: Model calls, tool calls, retries, something else? How do you run it today?
+    validations:
+      required: true
+  - type: dropdown
+    id: otel
+    attributes:
+      label: Does it write OpenTelemetry GenAI spans?
+      options:
+        - "Yes"
+        - "No"
+        - "Not sure"

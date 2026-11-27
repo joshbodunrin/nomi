@@ -1,0 +1,4849 @@
+{
+ "tests": {
+  "test_adapter_failures_never_reach_the_run": [],
+  "test_captured_content_is_redacted": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "input": "{\"order_id\": \"api_key=[redacted]\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "api_key=[redacted]",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "redactions": 2,
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 1
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 1
+      },
+      "input": [
+       {
+        "content": "my key is [redacted], refund A-1",
+        "role": "user"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "arguments": "{\"order_id\": \"api_key=[redacted]\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "redactions": 2,
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 10,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 1,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 1,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "my key is [redacted], refund A-1",
+        "role": "user"
+       },
+       {
+        "arguments": "{\"order_id\": \"api_key=[redacted]\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "call_id": "<id>",
+        "output": "{'order_id': 'api_key=[redacted]', 'total': 64.0}",
+        "type": "function_call_output"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "content": [
+         {
+          "annotations": [],
+          "text": "Done.",
+          "type": "output_text"
+         }
+        ],
+        "id": "<id>",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "redactions": 3,
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "support",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "support",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "lookup_order",
+       "refund"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 201,
+        "output_tokens": 21,
+        "requests": 2,
+        "total_tokens": 222
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": true,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 100,
+        "output_tokens": 10
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 101,
+        "output_tokens": 11
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ],
+  "test_chat_completions": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "A-1",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "error": {
+       "framework_message": "Error running tool (non-fatal)",
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+      "name": "refund",
+      "output": "failed: processor rejected A-1",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "GenerationSpanData.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "generation",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "fixture-model",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "GenerationSpanData.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "Help the customer.",
+        "role": "system"
+       },
+       {
+        "content": "refund A-1",
+        "role": "user"
+       }
+      ],
+      "output": [
+       {
+        "role": "assistant",
+        "tool_calls": [
+         {
+          "function": {
+           "arguments": "{\"order_id\": \"A-1\"}",
+           "name": "lookup_order"
+          },
+          "id": "<id>",
+          "type": "function"
+         },
+         {
+          "function": {
+           "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+           "name": "refund"
+          },
+          "id": "<id>",
+          "type": "function"
+         }
+        ]
+       }
+      ],
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "generation",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "fixture-model",
+      "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+       },
+       "output_tokens": 10,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "requests": 1,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "input_tokens_details": {
+       "cache_write_tokens": 0,
+       "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "requests": 1,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 1,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "GenerationSpanData.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "generation",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "fixture-model",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 1,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "GenerationSpanData.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "Help the customer.",
+        "role": "system"
+       },
+       {
+        "content": "refund A-1",
+        "role": "user"
+       },
+       {
+        "role": "assistant",
+        "tool_calls": [
+         {
+          "function": {
+           "arguments": "{\"order_id\": \"A-1\"}",
+           "name": "lookup_order"
+          },
+          "id": "<id>",
+          "type": "function"
+         },
+         {
+          "function": {
+           "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+           "name": "refund"
+          },
+          "id": "<id>",
+          "type": "function"
+         }
+        ]
+       },
+       {
+        "content": "{'order_id': 'A-1', 'total': 64.0}",
+        "role": "tool",
+        "tool_call_id": "<id>"
+       },
+       {
+        "content": "failed: processor rejected A-1",
+        "role": "tool",
+        "tool_call_id": "<id>"
+       }
+      ],
+      "output": [
+       {
+        "content": "Done.",
+        "role": "assistant"
+       }
+      ],
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "generation",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "fixture-model",
+      "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "requests": 1,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "input_tokens_details": {
+       "cache_write_tokens": 0,
+       "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "requests": 1,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "support",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "support",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "lookup_order",
+       "refund"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 201,
+        "output_tokens": 21,
+        "requests": 2,
+        "total_tokens": 222
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": true,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 100,
+        "output_tokens": 10
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 101,
+        "output_tokens": 11
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ],
+  "test_chat_completions_names_the_endpoint_not_openai": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "A-1",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "error": {
+       "framework_message": "Error running tool (non-fatal)",
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+      "name": "refund",
+      "output": "failed: processor rejected A-1",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "GenerationSpanData.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "generation",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "fixture-model",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "GenerationSpanData.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "Help the customer.",
+        "role": "system"
+       },
+       {
+        "content": "refund A-1",
+        "role": "user"
+       }
+      ],
+      "output": [
+       {
+        "role": "assistant",
+        "tool_calls": [
+         {
+          "function": {
+           "arguments": "{\"order_id\": \"A-1\"}",
+           "name": "lookup_order"
+          },
+          "id": "<id>",
+          "type": "function"
+         },
+         {
+          "function": {
+           "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+           "name": "refund"
+          },
+          "id": "<id>",
+          "type": "function"
+         }
+        ]
+       }
+      ],
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "generation",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "fixture-model",
+      "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+       },
+       "output_tokens": 10,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "requests": 1,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "input_tokens_details": {
+       "cache_write_tokens": 0,
+       "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "requests": 1,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 1,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "GenerationSpanData.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "generation",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "fixture-model",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 1,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "GenerationSpanData.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "Help the customer.",
+        "role": "system"
+       },
+       {
+        "content": "refund A-1",
+        "role": "user"
+       },
+       {
+        "role": "assistant",
+        "tool_calls": [
+         {
+          "function": {
+           "arguments": "{\"order_id\": \"A-1\"}",
+           "name": "lookup_order"
+          },
+          "id": "<id>",
+          "type": "function"
+         },
+         {
+          "function": {
+           "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+           "name": "refund"
+          },
+          "id": "<id>",
+          "type": "function"
+         }
+        ]
+       },
+       {
+        "content": "{'order_id': 'A-1', 'total': 64.0}",
+        "role": "tool",
+        "tool_call_id": "<id>"
+       },
+       {
+        "content": "failed: processor rejected A-1",
+        "role": "tool",
+        "tool_call_id": "<id>"
+       }
+      ],
+      "output": [
+       {
+        "content": "Done.",
+        "role": "assistant"
+       }
+      ],
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "generation",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "fixture-model",
+      "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "requests": 1,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "input_tokens_details": {
+       "cache_write_tokens": 0,
+       "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "requests": 1,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "support",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "support",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "lookup_order",
+       "refund"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 201,
+        "output_tokens": 21,
+        "requests": 2,
+        "total_tokens": 222
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": true,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 100,
+        "output_tokens": 10
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 101,
+        "output_tokens": 11
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ],
+  "test_chat_completions_stream_with_usage_is_reported": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "A-1",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id_basis": "unknown",
+      "type": "function"
+     },
+     "tool_call_id_basis": "unknown",
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "error": {
+       "framework_message": "Error running tool (non-fatal)",
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+      "name": "refund",
+      "output": "failed: processor rejected A-1",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id_basis": "unknown",
+      "type": "function"
+     },
+     "tool_call_id_basis": "unknown",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "GenerationSpanData.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 1
+     },
+     "field_limits": {
+      "source_data.input": {
+       "reason": "structure_budget",
+       "state": "omitted"
+      },
+      "source_data.output": {
+       "reason": "structure_budget",
+       "state": "omitted"
+      }
+     },
+     "framework": "openai-agents/2",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "generation",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "fixture-model",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "GenerationSpanData.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 1
+      },
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "generation",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "fixture-model",
+      "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+       },
+       "output_tokens": 10,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "requests": 1,
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "input_tokens_details": {
+       "cache_write_tokens": 0,
+       "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "requests": 1,
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "GenerationSpanData.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 1
+     },
+     "field_limits": {
+      "source_data.input": {
+       "reason": "structure_budget",
+       "state": "omitted"
+      },
+      "source_data.output": {
+       "reason": "structure_budget",
+       "state": "omitted"
+      }
+     },
+     "framework": "openai-agents/2",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "generation",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "fixture-model",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "GenerationSpanData.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 1
+      },
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "generation",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "fixture-model",
+      "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "requests": 1,
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "input_tokens_details": {
+       "cache_write_tokens": 0,
+       "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "requests": 1,
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "support",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "support",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "lookup_order",
+       "refund"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 201,
+        "output_tokens": 21,
+        "requests": 2,
+        "total_tokens": 222
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": true,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 100,
+        "output_tokens": 10
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 101,
+        "output_tokens": 11
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ],
+  "test_chat_completions_stream_without_usage_is_unknown": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "A-1",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id_basis": "unknown",
+      "type": "function"
+     },
+     "tool_call_id_basis": "unknown",
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "error": {
+       "framework_message": "Error running tool (non-fatal)",
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+      "name": "refund",
+      "output": "failed: processor rejected A-1",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id_basis": "unknown",
+      "type": "function"
+     },
+     "tool_call_id_basis": "unknown",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "GenerationSpanData.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 1
+     },
+     "field_limits": {
+      "source_data.input": {
+       "reason": "structure_budget",
+       "state": "omitted"
+      }
+     },
+     "framework": "openai-agents/2",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "generation",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "fixture-model",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "GenerationSpanData.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 1
+      },
+      "output": [
+       {
+        "id": "__fake_id__",
+        "model": "fixture-model",
+        "object": "response",
+        "output": [
+         {
+          "content": [
+           {
+            "annotations": [],
+            "logprobs": [],
+            "text": "Done.",
+            "type": "output_text"
+           }
+          ],
+          "id": "__fake_id__",
+          "provider_data": {
+           "model": "fixture-model",
+           "response_id": "<id>"
+          },
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+         }
+        ],
+        "parallel_tool_calls": false,
+        "tool_choice": "auto",
+        "tools": []
+       }
+      ],
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "generation",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "fixture-model",
+      "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+      "type": "response",
+      "usage_state": "missing"
+     },
+     "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+     "type": "response",
+     "usage_state": "missing"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "GenerationSpanData.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 1
+     },
+     "framework": "openai-agents/2",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_endpoint": "127.0.0.1:<port>",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "generation",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "request",
+     "requested_model": "fixture-model",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "GenerationSpanData.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 1
+      },
+      "input": [
+       {
+        "content": "Help the customer.",
+        "role": "system"
+       },
+       {
+        "content": "refund A-1",
+        "role": "user"
+       }
+      ],
+      "output": [
+       {
+        "id": "__fake_id__",
+        "model": "fixture-model",
+        "object": "response",
+        "output": [
+         {
+          "arguments": "{\"order_id\": \"A-1\"}",
+          "call_id": "<id>",
+          "id": "__fake_id__",
+          "name": "lookup_order",
+          "provider_data": {
+           "model": "fixture-model",
+           "response_id": "<id>"
+          },
+          "type": "function_call"
+         },
+         {
+          "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+          "call_id": "<id>",
+          "id": "__fake_id__",
+          "name": "refund",
+          "provider_data": {
+           "model": "fixture-model",
+           "response_id": "<id>"
+          },
+          "type": "function_call"
+         }
+        ],
+        "parallel_tool_calls": false,
+        "tool_choice": "auto",
+        "tools": []
+       }
+      ],
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_endpoint": "127.0.0.1:<port>",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "generation",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "request",
+      "requested_model": "fixture-model",
+      "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+      "type": "response",
+      "usage_state": "missing"
+     },
+     "stop_reason_unavailable": "not reported on this route: the Agents SDK's Chat Completions generation span carries no finish reason",
+     "type": "response",
+     "usage_state": "missing"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "support",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "support",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "lookup_order",
+       "refund"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "requests": 2,
+        "total_tokens": 0
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": true,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ],
+  "test_identical_calls_in_one_response_are_ambiguous": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "A-1",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id_basis": "ambiguous_model_response",
+      "tool_call_id_candidates": [
+       "<id>",
+       "<id>"
+      ],
+      "type": "function"
+     },
+     "tool_call_id_basis": "ambiguous_model_response",
+     "tool_call_id_candidates": [
+      "<id>",
+      "<id>"
+     ],
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "A-1",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id_basis": "ambiguous_model_response",
+      "tool_call_id_candidates": [
+       "<id>",
+       "<id>"
+      ],
+      "type": "function"
+     },
+     "tool_call_id_basis": "ambiguous_model_response",
+     "tool_call_id_candidates": [
+      "<id>",
+      "<id>"
+     ],
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 2
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 2
+      },
+      "input": [
+       {
+        "content": "twice",
+        "role": "user"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 10,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 1,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 1,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "twice",
+        "role": "user"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "call_id": "<id>",
+        "output": "{'order_id': 'A-1', 'total': 64.0}",
+        "type": "function_call_output"
+       },
+       {
+        "call_id": "<id>",
+        "output": "{'order_id': 'A-1', 'total': 64.0}",
+        "type": "function_call_output"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "content": [
+         {
+          "annotations": [],
+          "text": "ok",
+          "type": "output_text"
+         }
+        ],
+        "id": "<id>",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "support",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "support",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "lookup_order",
+       "refund"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 201,
+        "output_tokens": 21,
+        "requests": 2,
+        "total_tokens": 222
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": true,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 100,
+        "output_tokens": 10
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 101,
+        "output_tokens": 11
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ],
+  "test_manual_calls_inside_a_tool_nest_under_it": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_openai_agents.py",
+      "function": "charge",
+      "line": 214
+     },
+     "content_policy": "opt_in",
+     "framework": "manual/1",
+     "logical_action": {
+      "action_id": "charge:A-1",
+      "attempt_id": "1",
+      "result": "completed",
+      "role": "execution"
+     },
+     "name": "http.post",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      }
+     },
+     "tool": "http.post",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_openai_agents.py",
+      "function": "charge",
+      "line": 214
+     },
+     "content_policy": "opt_in",
+     "framework": "manual/1",
+     "logical_action": {
+      "action_id": "charge:A-1",
+      "attempt_id": "2",
+      "result": "completed",
+      "role": "execution"
+     },
+     "name": "http.post",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "input": {
+       "state": "captured",
+       "text": "{\"order_id\":\"A-1\"}"
+      }
+     },
+     "tool": "http.post",
+     "type": "function"
+    },
+    "root": false,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_openai_agents.py",
+      "function": "test_manual_calls_inside_a_tool_nest_under_it",
+      "line": 227
+     },
+     "content_policy": "metadata_only",
+     "decisions": [
+      "charged"
+     ],
+     "framework": "manual/1",
+     "name": "turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "session": {
+      "namespace": "shop",
+      "session_id": "c-1",
+      "turn_id": ""
+     },
+     "type": "manual",
+     "workflow_name": "shop"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_openai_agents.py",
+      "function": "test_manual_calls_inside_a_tool_nest_under_it.<locals>.charge",
+      "line": 210
+     },
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "charge",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_openai_agents.py",
+       "function": "test_manual_calls_inside_a_tool_nest_under_it.<locals>.charge",
+       "line": 210
+      },
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "charge",
+      "output": {
+       "ok": true
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "<id>",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "<id>",
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 1
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 1
+      },
+      "input": [
+       {
+        "content": "charge A-1",
+        "role": "user"
+       }
+      ],
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "charge",
+        "status": "completed",
+        "type": "function_call"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 10,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 1,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 1,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "charge A-1",
+        "role": "user"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "charge",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "call_id": "<id>",
+        "output": "{'ok': True}",
+        "type": "function_call_output"
+       }
+      ],
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "content": [
+         {
+          "annotations": [],
+          "text": "Done.",
+          "type": "output_text"
+         }
+        ],
+        "id": "<id>",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "shop",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "shop",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "charge"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 201,
+        "output_tokens": 21,
+        "requests": 2,
+        "total_tokens": 222
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "shop",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 100,
+        "output_tokens": 10
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "shop",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 101,
+        "output_tokens": 11
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ],
+  "test_model_and_tool_calls_are_observed": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "A-1",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "error": {
+       "framework_message": "Error running tool (non-fatal)",
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+      "name": "refund",
+      "output": "failed: processor rejected A-1",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 2
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 2
+      },
+      "input": [
+       {
+        "content": "refund A-1",
+        "role": "user"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "refund",
+        "status": "completed",
+        "type": "function_call"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 10,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 1,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 1,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "refund A-1",
+        "role": "user"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "refund",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "call_id": "<id>",
+        "output": "{'order_id': 'A-1', 'total': 64.0}",
+        "type": "function_call_output"
+       },
+       {
+        "call_id": "<id>",
+        "output": "failed: processor rejected A-1",
+        "type": "function_call_output"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "content": [
+         {
+          "annotations": [],
+          "text": "Done.",
+          "type": "output_text"
+         }
+        ],
+        "id": "<id>",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "support",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "support",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "lookup_order",
+       "refund"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 201,
+        "output_tokens": 21,
+        "requests": 2,
+        "total_tokens": 222
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": true,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 100,
+        "output_tokens": 10
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 101,
+        "output_tokens": 11
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ],
+  "test_run_hooks_give_exact_ids_and_code_location": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_openai_agents.py",
+      "function": "lookup_order",
+      "line": 27
+     },
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_openai_agents.py",
+       "function": "lookup_order",
+       "line": 27
+      },
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "A-1",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "<id>",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "<id>",
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_openai_agents.py",
+      "function": "refund",
+      "line": 33
+     },
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location": {
+       "file": "sdk/python/tests/test_openai_agents.py",
+       "function": "refund",
+       "line": 33
+      },
+      "error": {
+       "framework_message": "Error running tool (non-fatal)",
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+      "name": "refund",
+      "output": "failed: processor rejected A-1",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "<id>",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "<id>",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 2
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 2
+      },
+      "input": [
+       {
+        "content": "refund A-1",
+        "role": "user"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "refund",
+        "status": "completed",
+        "type": "function_call"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 10,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 1,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 1,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "refund A-1",
+        "role": "user"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "refund",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "call_id": "<id>",
+        "output": "{'order_id': 'A-1', 'total': 64.0}",
+        "type": "function_call_output"
+       },
+       {
+        "call_id": "<id>",
+        "output": "failed: processor rejected A-1",
+        "type": "function_call_output"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "content": [
+         {
+          "annotations": [],
+          "text": "Done.",
+          "type": "output_text"
+         }
+        ],
+        "id": "<id>",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "support",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "support",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "lookup_order",
+       "refund"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 201,
+        "output_tokens": 21,
+        "requests": 2,
+        "total_tokens": 222
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": true,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 100,
+        "output_tokens": 10
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 101,
+        "output_tokens": 11
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ],
+  "test_runner_inside_a_scope_joins_its_run": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location": {
+      "file": "sdk/python/tests/test_openai_agents.py",
+      "function": "test_runner_inside_a_scope_joins_its_run",
+      "line": 192
+     },
+     "content_policy": "metadata_only",
+     "decisions": [
+      "refund_approved"
+     ],
+     "framework": "manual/1",
+     "name": "support_turn",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "session": {
+      "namespace": "support",
+      "session_id": "conv-1",
+      "turn_id": ""
+     },
+     "step": "reply",
+     "type": "manual",
+     "workflow_name": "support"
+    },
+    "root": true,
+    "status": 1
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "A-1",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "error": {
+       "framework_message": "Error running tool (non-fatal)",
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+      "name": "refund",
+      "output": "failed: processor rejected A-1",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 2
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 2
+      },
+      "input": [
+       {
+        "content": "refund A-1",
+        "role": "user"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "refund",
+        "status": "completed",
+        "type": "function_call"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 100,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 10,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 110
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 100,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 10,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 110
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 1,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 1,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "refund A-1",
+        "role": "user"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "refund",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "call_id": "<id>",
+        "output": "{'order_id': 'A-1', 'total': 64.0}",
+        "type": "function_call_output"
+       },
+       {
+        "call_id": "<id>",
+        "output": "failed: processor rejected A-1",
+        "type": "function_call_output"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "content": [
+         {
+          "annotations": [],
+          "text": "Done.",
+          "type": "output_text"
+         }
+        ],
+        "id": "<id>",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "support",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "support",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "lookup_order",
+       "refund"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 201,
+        "output_tokens": 21,
+        "requests": 2,
+        "total_tokens": 222
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 100,
+        "output_tokens": 10
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 101,
+        "output_tokens": 11
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ],
+  "test_runner_retry_shows_the_failed_attempt": [
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "lookup_order",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "input": "{\"order_id\": \"A-1\"}",
+      "name": "lookup_order",
+      "output": {
+       "order_id": "A-1",
+       "total": 64.0
+      },
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "refund",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "code_location_unavailable": "tool function not reachable from tracing; pass run_hooks() to Runner.run",
+      "error": {
+       "framework_message": "Error running tool (non-fatal)",
+       "message": {
+        "state": "captured",
+        "text": "processor rejected A-1"
+       }
+      },
+      "input": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+      "name": "refund",
+      "output": "failed: processor rejected A-1",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tool_call_id": "<id>",
+      "tool_call_id_basis": "matched_model_response",
+      "type": "function"
+     },
+     "tool_call_id": "<id>",
+     "tool_call_id_basis": "matched_model_response",
+     "type": "function"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "absent_or_upstream_disabled",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "provider": "openai",
+     "provider_attempts": 1,
+     "provider_attempts_basis": "client_retry_count_header",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "error": {
+       "message": {
+        "state": "captured",
+        "text": "Error code: 500 - fixture failure"
+       },
+       "status_code": 500,
+       "type": "openai.InternalServerError"
+      },
+      "explanation_capture": {
+       "availability": "absent_or_upstream_disabled",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "provider": "openai",
+      "provider_attempts": 1,
+      "provider_attempts_basis": "client_retry_count_header",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "type": "response"
+     },
+     "type": "response"
+    },
+    "root": false,
+    "status": 2
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 0,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 2
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 0,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 2
+      },
+      "input": [
+       {
+        "content": "refund A-1",
+        "role": "user"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "refund",
+        "status": "completed",
+        "type": "function_call"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 101,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 11,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 112
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 101,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 11,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 112
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "explanation_capture": {
+      "availability": "observed",
+      "commentary": "requires_explicit_phase",
+      "emitted": 1,
+      "empty_reasoning_summaries": 0,
+      "native_causal_action_links": "unavailable",
+      "reasoning": "summary_text_only",
+      "scan_limited": false,
+      "surface": "ResponseSpanData.response.output",
+      "unsupported_blocks": 0,
+      "unsupported_items": 0
+     },
+     "framework": "openai-agents/2",
+     "model": "fixture-model-2026-01-01",
+     "provider": "openai",
+     "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_span_type": "response",
+     "provider_trace_id": "<id>",
+     "requested_max_output_tokens": 512,
+     "requested_max_output_tokens_source": "provider_response_echo",
+     "response_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "explanation_capture": {
+       "availability": "observed",
+       "commentary": "requires_explicit_phase",
+       "emitted": 1,
+       "empty_reasoning_summaries": 0,
+       "native_causal_action_links": "unavailable",
+       "reasoning": "summary_text_only",
+       "scan_limited": false,
+       "surface": "ResponseSpanData.response.output",
+       "unsupported_blocks": 0,
+       "unsupported_items": 0
+      },
+      "input": [
+       {
+        "content": "refund A-1",
+        "role": "user"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\"}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "lookup_order",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "arguments": "{\"order_id\": \"A-1\", \"amount\": 64.0}",
+        "call_id": "<id>",
+        "id": "<id>",
+        "name": "refund",
+        "status": "completed",
+        "type": "function_call"
+       },
+       {
+        "call_id": "<id>",
+        "output": "{'order_id': 'A-1', 'total': 64.0}",
+        "type": "function_call_output"
+       },
+       {
+        "call_id": "<id>",
+        "output": "failed: processor rejected A-1",
+        "type": "function_call_output"
+       }
+      ],
+      "instructions": "Help the customer.",
+      "model": "fixture-model-2026-01-01",
+      "output": [
+       {
+        "content": [
+         {
+          "annotations": [],
+          "text": "Done.",
+          "type": "output_text"
+         }
+        ],
+        "id": "<id>",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+       }
+      ],
+      "provider": "openai",
+      "provider_attempts_unavailable": "retries by the provider client are not reported on this route",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_span_type": "response",
+      "provider_trace_id": "<id>",
+      "requested_max_output_tokens": 512,
+      "requested_max_output_tokens_source": "provider_response_echo",
+      "response_id": "<id>",
+      "status": "completed",
+      "type": "response",
+      "usage": {
+       "input_tokens": 102,
+       "input_tokens_details": {
+        "cached_tokens": 0
+       },
+       "output_tokens": 12,
+       "output_tokens_details": {
+        "reasoning_tokens": 0
+       },
+       "total_tokens": 114
+      },
+      "usage_state": "reported"
+     },
+     "status": "completed",
+     "type": "response",
+     "usage": {
+      "input_tokens": 102,
+      "input_tokens_details": {
+       "cached_tokens": 0
+      },
+      "output_tokens": 12,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      },
+      "total_tokens": 114
+     },
+     "usage_state": "reported"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "support",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "handoffs": [],
+      "name": "support",
+      "output_type": "str",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "tools": [
+       "lookup_order",
+       "refund"
+      ],
+      "type": "agent"
+     },
+     "type": "agent"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "task",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "name": "Agent workflow",
+       "sdk_span_type": "task",
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 203,
+        "output_tokens": 23,
+        "requests": 3,
+        "total_tokens": 226
+       }
+      },
+      "name": "task",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": true,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 1,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 101,
+        "output_tokens": 11
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   },
+   {
+    "meta": {
+     "client_durable": false,
+     "content_policy": "opt_in",
+     "framework": "openai-agents/2",
+     "name": "turn",
+     "provider_parent_id": "<id>",
+     "provider_span_id": "<id>",
+     "provider_trace_id": "<id>",
+     "sampling": "no_inspector_sampling; upstream_unknown",
+     "source_data": {
+      "data": {
+       "agent_name": "support",
+       "sdk_span_type": "turn",
+       "turn": 2,
+       "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 102,
+        "output_tokens": 12
+       }
+      },
+      "name": "turn",
+      "provider_parent_id": "<id>",
+      "provider_span_id": "<id>",
+      "provider_trace_id": "<id>",
+      "type": "custom"
+     },
+     "type": "custom"
+    },
+    "root": false,
+    "status": 0
+   }
+  ]
+ },
+ "versions": {
+  "anthropic": "2.9.0",
+  "claude-agent-sdk": "0.2.187",
+  "langchain": "1.5.0",
+  "langchain-anthropic": "1.7.10",
+  "langchain-core": "1.8.1",
+  "langchain-openai": "1.8.0",
+  "langgraph": "1.2.22",
+  "mcp": "2.3.0",
+  "openai": "3.51.0",
+  "openai-agents": "0.24.0",
+  "pydantic": "2.14.3"
+ }
+}
