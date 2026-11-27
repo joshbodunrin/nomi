@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install nomi from this repository's release downloads.
 #
-# Tested against the 1.0.0, 1.0.1 and 1.0.2 releases on macOS amd64, Alpine and Debian amd64, and Debian
+# Tested against the 1.0.0, 1.0.1 and 1.0.2 releases (1.0.3: macOS amd64 only) on macOS amd64, Alpine and Debian amd64, and Debian
 # arm64 under emulation; with curl, and on Alpine with only BusyBox wget. NOMI_REPO and NOMI_VERSION can be set in the
 # environment to install another release.
 #
@@ -22,7 +22,7 @@ set -eu
 umask 077
 
 NOMI_REPO=${NOMI_REPO:-"https://github.com/joshbodunrin/nomi"}
-NOMI_VERSION=${NOMI_VERSION:-"1.0.2"}
+NOMI_VERSION=${NOMI_VERSION:-"1.0.3"}
 
 fail() {
   echo "nomi install: $*" >&2
