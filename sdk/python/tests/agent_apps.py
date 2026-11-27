@@ -1,13 +1,17 @@
 """Small agents, one per route, run as their own process by test_never_affects_agent.
 
-python agent_apps.py ROUTE   (manual | openai_agents | langchain | genai | adk)
+python agent_apps.py ROUTE   (manual | openai_agents | langchain | genai | genai_call |
+                             pydantic_ai | adk)
 
 The model is the fixture endpoint in APP_MODEL_URL (one tool call, then an answer).
 nomi is on when APP_INSPECTOR_ENABLED=1 (the usual {prefix}_ variables); the GenAI
 route also exports its own OpenTelemetry spans to OTEL_EXPORTER_OTLP_ENDPOINT, as an
-application using Pydantic AI does, whether or not nomi is on; the adk route is Google ADK
-itself (AnthropicLlm), its tracing from ADK's own setup, exporting to
-OTEL_EXPORTER_OTLP_TRACES_ENDPOINT. APP_FAULT breaks
+application that sets its exporter up by hand does, whether or not nomi is on. The
+genai_call route is the same app with nothing set at launch: nomi's one call
+(`export_spans`) sets the exporter up. The pydantic_ai route is Pydantic AI itself and
+the adk route Google ADK itself (AnthropicLlm), each set up by its one call
+(`nomi.integrations.pydantic_ai.instrument`, `nomi.integrations.google_adk.instrument`),
+again with no OTEL_* variable at launch. APP_FAULT breaks
 nomi itself: "enqueue" (the client cannot queue anything) or "handler" (an adapter
 handler raises past its own guard). APP_LINGER keeps the app working that many seconds
 after its turn, before it closes nomi (work that outlasts nomi's request timeout). The
@@ -109,18 +113,27 @@ def langchain(observer):
     return state["messages"][-1].content
 
 
-def genai(observer):
-    # A framework that writes OpenTelemetry GenAI spans with the standard exporter,
-    # set up as nomi's docs say; here the app's own tracing is on in every run.
+def genai(observer, by_call=False):
+    # A framework that writes OpenTelemetry GenAI spans with the standard exporter.
+    # By hand (the spans-only setup in nomi's docs): the app's own provider and
+    # exporter, read from OTEL_* at launch, on in every run. By nomi's one call
+    # (by_call): nothing at launch; the call makes the provider in every run and adds
+    # the exporter when nomi is on.
     import anthropic
     from opentelemetry import trace
     from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
     from opentelemetry.sdk.trace import TracerProvider
     from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
-    provider = TracerProvider()
-    provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
-    trace.set_tracer_provider(provider)
+    if by_call:
+        from nomi.integrations.genai_spans import export_spans
+
+        export_spans(observer)
+        provider = trace.get_tracer_provider()
+    else:
+        provider = TracerProvider()
+        provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+        trace.set_tracer_provider(provider)
     tracer = trace.get_tracer("framework")
     client = anthropic.Anthropic(api_key="fixture", base_url=URL, max_retries=0)
     messages = [{"role": "user", "content": "where is A-1?"}]
@@ -144,18 +157,40 @@ def genai(observer):
         provider.shutdown()
 
 
+def pydantic_ai(observer):
+    # Pydantic AI itself, set up by nomi's one call; nothing set at launch.
+    from opentelemetry import trace
+    from pydantic_ai import Agent
+    from pydantic_ai.models.anthropic import AnthropicModel
+    from pydantic_ai.providers.anthropic import AnthropicProvider
+
+    from nomi.integrations.pydantic_ai import instrument
+
+    instrument(observer)
+    model = AnthropicModel("claude-sonnet-5-5", provider=AnthropicProvider(api_key="fixture", base_url=URL))
+    agent = Agent(model, name="app", instructions="You answer order questions.", model_settings={"max_tokens": 64},
+                  tools=[lookup_order])
+    try:
+        with observer.observe("turn"):
+            return agent.run_sync("where is A-1?").output
+    finally:
+        provider = trace.get_tracer_provider()
+        if hasattr(provider, "shutdown"):
+            provider.shutdown()
+
+
 def adk(observer):
-    # Google ADK, its tracing switched on by ADK's own setup as nomi's docs say: the
-    # traces endpoint only, with the export timeout (both from the environment).
+    # Google ADK itself, set up by nomi's one call; nothing set at launch.
     os.environ.update(ANTHROPIC_BASE_URL=URL, ANTHROPIC_API_KEY="fixture")
     from google.adk.agents import LlmAgent
     from google.adk.models.anthropic_llm import AnthropicLlm
     from google.adk.runners import InMemoryRunner
-    from google.adk.telemetry.setup import maybe_set_otel_providers
     from google.genai import types
     from opentelemetry import trace
 
-    maybe_set_otel_providers()
+    from nomi.integrations.google_adk import instrument
+
+    instrument(observer)
     agent = LlmAgent(name="app", model=AnthropicLlm(model="claude-sonnet-5-5"), instruction="You answer order questions.",
                      tools=[lookup_order])
     runner = InMemoryRunner(agent=agent, app_name="app")
@@ -187,7 +222,8 @@ def main():
     break_nomi()
     observer = Observer.from_env("app", prefix="APP_INSPECTOR")
     try:
-        answer = {"manual": manual, "openai_agents": openai_agents, "langchain": langchain, "genai": genai, "adk": adk}[ROUTE](observer)
+        answer = {"manual": manual, "openai_agents": openai_agents, "langchain": langchain, "genai": genai,
+                  "genai_call": lambda o: genai(o, by_call=True), "pydantic_ai": pydantic_ai, "adk": adk}[ROUTE](observer)
         time.sleep(float(os.environ.get("APP_LINGER") or 0))
     finally:
         observer.close(timeout=5)

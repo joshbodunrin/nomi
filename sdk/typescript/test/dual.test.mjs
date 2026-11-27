@@ -43,7 +43,7 @@ test("a scope opened through one is the current scope through the other", async 
 test("the package declares both entry points, types for each, and Node 22", () => {
   const manifest = JSON.parse(readFileSync(join(SDK_ROOT, "package.json"), "utf8"));
   assert.equal(manifest.name, "runnomi-sdk");
-  assert.equal(manifest.version, "1.0.0");
+  assert.equal(manifest.version, "1.0.1");
   assert.equal(manifest.private, true);
   assert.equal(manifest.license, "Apache-2.0");
   assert.equal(manifest.engines.node, ">=22");
@@ -115,7 +115,7 @@ test("installed from a packed copy: only the built package, usable by import and
     sh(app, "install", "--ignore-scripts", "--no-audit", "--no-fund", "--offline", join(tmp.folder, packed.filename));
     writeFileSync(join(app, "a.mjs"), 'import { Observer, VERSION } from "runnomi-sdk"; import { support } from "runnomi-sdk/compatibility"; import { usageCounts } from "runnomi-sdk/integrations/providers"; console.log(VERSION, new Observer().observe("x", () => typeof support + typeof usageCounts));');
     writeFileSync(join(app, "b.cjs"), 'const { Observer, VERSION } = require("runnomi-sdk"); const { support } = require("runnomi-sdk/compatibility"); console.log(VERSION, new Observer().observe("x", () => typeof support));');
-    for (const [file, expected] of [["a.mjs", "1.0.0 functionfunction\n"], ["b.cjs", "1.0.0 function\n"]]) {
+    for (const [file, expected] of [["a.mjs", "1.0.1 functionfunction\n"], ["b.cjs", "1.0.1 function\n"]]) {
       const run = spawnSync(process.execPath, [file], { cwd: app, encoding: "utf8" });
       assert.equal(run.status, 0, run.stderr);
       assert.equal(run.stdout, expected);

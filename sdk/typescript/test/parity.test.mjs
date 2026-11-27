@@ -38,7 +38,7 @@ const skip = !(nomiProgram() && receiverProgram())
 export const NORMALISED = [
   ["IDs", "trace, span, parent, boot, explanation, operation, observation and receipt IDs are random or derived from random IDs; each is replaced by a placeholder numbered by first appearance, so equal structure (which scope is whose parent, which event belongs to which run) is still compared"],
   ["times", "event times, span start and end times, receipt times and every duration are clock readings"],
-  ["SDK version", "sdk_version, inspector.sdk_version and the OTLP scope version are each SDK's own: 1.0.0 (Python) and 1.0.0 (TypeScript)"],
+  ["SDK version", "sdk_version, inspector.sdk_version and the OTLP scope version are each SDK's own: 1.0.1 (Python) and 1.0.1 (TypeScript)"],
   ["code location file extension, line and function", "the two scripts are different files (scenario.py, scenario.mjs) with their calls on different lines; the function is the enclosing Python function, and in JavaScript the callback the call was made from"],
   ["provider_endpoint port", "each run has its own fixture model server on its own port"],
   ["where long text is cut", "a captured text's budget is what the event has left after its other metadata, whose size differs by a few bytes between the two (file name, function name, the digits of a duration), so retained_characters, start_characters, end_characters and the text at the cut can differ by a few characters; the first and last 300 characters and every other field are compared, the counts are checked to be within 16 of each other, and the cutting rule itself is compared exactly in content.test.mjs"],

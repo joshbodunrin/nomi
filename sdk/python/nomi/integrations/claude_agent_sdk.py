@@ -2,7 +2,8 @@
 
 The SDK starts the Claude Code program as a separate process. Model calls happen
 there and are recorded from that program's own OpenTelemetry export, which the
-collector reads (mapping `claude-code/1`); switch it on in `ClaudeAgentOptions.env`.
+collector reads (mapping `claude-code/1`). `instrument` switches that export on for
+this nomi (see `_with_export`); an app that set the export up itself keeps its values.
 Each model call and the turn's prompt come from Claude Code's log events
 (`api_request`, `user_prompt`, `assistant_response`), with its spans joined to them by
 request ID when they arrive: Claude Code's tracing is beta, and on a warm config folder
@@ -338,6 +339,75 @@ def exports_to(client, env):
         return False
 
 
+# What Claude Code needs at launch to export to an OTLP receiver. `instrument` sets them
+# for this nomi when the app set none of them to something else.
+TELEMETRY = "CLAUDE_CODE_ENABLE_TELEMETRY"
+ENDPOINT = "OTEL_EXPORTER_OTLP_ENDPOINT"
+HEADERS = "OTEL_EXPORTER_OTLP_HEADERS"
+EXPORT_SETTINGS = {
+    TELEMETRY: "1",
+    "CLAUDE_CODE_ENHANCED_TELEMETRY_BETA": "1",
+    "OTEL_TRACES_EXPORTER": "otlp",
+    "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+}
+
+
+class _Env(dict):
+    """The program's environment with the write token in it (the OTLP header). It is
+    a plain dict to the SDK; printed (an app logging its options), the token is not
+    shown."""
+
+    def __repr__(self):
+        shown = dict(self)
+        if HEADERS in shown:
+            shown[HEADERS] = "Authorization=Bearer <nomi write token>"
+        return repr(shown)
+
+    __str__ = __repr__
+
+
+def _receiver_url(client):
+    host = f"[{client.host}]" if ":" in client.host else client.host
+    return f"{client.scheme}://{host}:{client.port}"
+
+
+def _with_export(env, client):
+    """`options.env` plus what switches on Claude Code's own export to this nomi:
+    telemetry and its beta tracing, the OTLP traces exporter over HTTP protobuf, this
+    nomi's receiver as the endpoint and the write token the client already holds as
+    the header (with a literal space: Claude Code does not decode `%20`). The token is
+    only ever in the environment handed to the program; nothing is written or logged.
+
+    A value the app set, in `env` or the process environment, is kept. Nothing is
+    switched on when the app's settings would then not export to this nomi: telemetry
+    it turned off, an endpoint that is another receiver, another protocol, another
+    traces exporter, or headers of its own beside no endpoint (they would be sent
+    here, and nomi's token cannot be added without replacing them)."""
+    get = lambda k: env.get(k, os.environ.get(k))  # noqa: E731
+    unset = lambda k: get(k) in (None, "")  # noqa: E731
+    if not unset(TELEMETRY) and get(TELEMETRY) not in ("1", "true"):
+        return env
+    if not unset("OTEL_TRACES_EXPORTER") and get("OTEL_TRACES_EXPORTER") != "otlp":
+        return env
+    for key in ("OTEL_EXPORTER_OTLP_PROTOCOL", "OTEL_EXPORTER_OTLP_TRACES_PROTOCOL"):
+        if not unset(key) and get(key) != "http/protobuf":
+            return env
+    own_endpoint = not unset(ENDPOINT) or not unset("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT")
+    if own_endpoint and not exports_to(client, {k: get(k) for k in (ENDPOINT, "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT")}):
+        return env
+    if not own_endpoint and not unset(HEADERS):
+        return env
+    out = _Env(env)
+    for key, value in EXPORT_SETTINGS.items():
+        if unset(key):
+            out[key] = value
+    if not own_endpoint:
+        out[ENDPOINT] = _receiver_url(client)
+    if unset(HEADERS):
+        out[HEADERS] = "Authorization=Bearer " + client.token
+    return out
+
+
 def _with_content(env, client):
     """`options.env` plus the Claude Code log settings a run is built from, when the
     program sends its telemetry to this nomi: OTLP logs to this nomi (each model call
@@ -347,9 +417,9 @@ def _with_content(env, client):
     when the program's telemetry is off or its logs go elsewhere, so no event reaches
     another endpoint through nomi."""
     get = lambda k: env.get(k, os.environ.get(k))  # noqa: E731
-    if get("CLAUDE_CODE_ENABLE_TELEMETRY") not in ("1", "true"):
+    if get(TELEMETRY) not in ("1", "true"):
         return env
-    shared = get("OTEL_EXPORTER_OTLP_ENDPOINT")
+    shared = get(ENDPOINT)
 
     def ours(signal):
         own = get(f"OTEL_EXPORTER_OTLP_{signal.upper()}_ENDPOINT")
@@ -361,7 +431,7 @@ def _with_content(env, client):
         return env
     # Claude Code exports in batches; a turn whose process ends first loses them.
     client.batched_routes.add("claude_code")
-    out = dict(env)
+    out = type(env)(env)
     if get(SHUTDOWN_TIMEOUT) is None:
         # Claude Code waits up to 2 s at the end of every query() for its exporters;
         # a receiver that accepts and never answers cost 3.1 s a turn. Ours answers on
@@ -438,10 +508,13 @@ def _check():
 
 
 def instrument(target, options, *, strict=False):
-    """Return a copy of `options` that reports tool calls to an Observer (or client).
+    """Return a copy of `options` that reports tool calls to an Observer (or client)
+    and starts Claude Code with its own export to this nomi switched on, so model
+    calls are recorded with nothing set at launch.
 
     The app's hooks stay first and unchanged; nomi's are added after them. SDK
     MCP servers in `options.mcp_servers` have their tool calls wrapped in place (once).
+    Export settings the app set itself are kept (see `_with_export`).
     A disabled Observer returns `options` unchanged. When the installed
     claude-agent-sdk or mcp is outside the tested range it also returns `options`
     unchanged and warns once (the agent runs as usual); strict=True raises instead.
@@ -475,7 +548,7 @@ def instrument(target, options, *, strict=False):
                     client.count("callback_errors")
     try:
         env = _with_identity(_with_cap(dict(options.env or {})), getattr(client, "identity", None))
-        env = _with_content(env, client)
+        env = _with_content(_with_export(env, client), client)
     except Exception:
         client.count("callback_errors")
         env = options.env
@@ -512,7 +585,7 @@ def _traced(cls):
     def get(self):
         base = self.__dict__.get("env") or {}
         try:
-            env = {k: v for k, v in base.items() if k not in ("TRACEPARENT", "TRACESTATE")}
+            env = type(base)((k, v) for k, v in base.items() if k not in ("TRACEPARENT", "TRACESTATE"))
             current = _context.get()
             client = self.__dict__.get("_nomi_client")
             if current and current[0] is client and not otel_context.foreign():

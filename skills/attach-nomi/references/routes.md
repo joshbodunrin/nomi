@@ -3,7 +3,7 @@
 Recheck installed code and current capability documents; this is an initial routing
 map, not a promise that every language/framework combination is supported.
 
-The TypeScript SDK (`runnomi-sdk` 1.0.0, in `sdk/typescript`) is not on npm: it is installed
+The TypeScript SDK (`runnomi-sdk` 1.0.1, in `sdk/typescript`) is not on npm: it is installed
 from the release's packed file (SKILL.md, "TypeScript and JavaScript applications").
 Its adapters are imported as `runnomi-sdk/integrations/<name>`. Everything said about a
 TypeScript route below was tested on 2026-11-23 on one machine (Intel macOS, Node
@@ -15,15 +15,15 @@ operating system. Say so when you report.
 | Python custom runtime / direct provider API | Core Python SDK manual observations at shared boundaries | No automatic understanding of every provider response; explicitly map supported fields |
 | Python OpenAI Agents SDK Runner | `integrations.openai_agents.instrument(observer)` plus optional `run_hooks(observer, inner=...)` | Run `openai_agents_support()`; supported range openai-agents >=0.20,<0.26 with openai >=2.45,<4 |
 | Python LangChain / LangGraph (`create_agent`, `StateGraph`, LCEL chains, chat models, tools) | `integrations.langchain.instrument(observer)`, once | Run `langchain_support()`; supported range langchain-core >=1.1.2,<1.9, plus langgraph >=1.0.2,<1.3 and langchain >=1.1.0,<1.6 when installed |
-| Framework that writes OpenTelemetry GenAI spans (Pydantic AI, Google ADK, Vercel AI SDK) | The framework's own OTLP export to the home's receiver; in Python, optionally the core SDK for declarations (for Vercel with the TypeScript SDK, see its own row) | Each tested with a test app: pydantic-ai-slim 2.69.0, google-adk 2.15.0 (Gemini), ai 7.0.179 (Anthropic provider). GenAI conventions are still marked Development upstream |
+| Framework that writes OpenTelemetry GenAI spans (Pydantic AI, Google ADK, Vercel AI SDK) | The framework's own OTLP export to the home's receiver. Pydantic AI and ADK: the core SDK plus one call, `integrations.pydantic_ai.instrument(observer)` or `integrations.google_adk.instrument(observer)`, which sets the export up (nothing set at launch). Spans only, with no nomi code, when the user wants that (for Vercel with the TypeScript SDK, see its own row) | Each tested with a test app: pydantic-ai-slim 2.69.0, google-adk 2.15.0 (Gemini), ai 7.0.179 (Anthropic provider). GenAI conventions are still marked Development upstream |
 | Codex subprocess consuming JSON events | Existing Codex JSON observer | Check version mapping and ephemeral execution guidance in `docs/codex.md` |
 | Persisted local Codex sessions | Project attachment | Check `docs/codex.md`; not a solution for ephemeral/deleted histories |
-| Python Claude Agent SDK (`query`, `ClaudeSDKClient`, in-process SDK MCP tools) | Claude Code's own OTLP export (switched on in `ClaudeAgentOptions.env`): its log events for model calls and the prompt, its spans for detail; plus `integrations.claude_agent_sdk.instrument(observer, options)` for tool calls | Run `claude_agent_sdk_support()`; supported range claude-agent-sdk >=0.2.140,<0.2.188 with mcp >=2.0,<2.4. Claude Code's tracing is labelled beta. The TypeScript Agent SDK has its own row below |
+| Python Claude Agent SDK (`query`, `ClaudeSDKClient`, in-process SDK MCP tools) | `integrations.claude_agent_sdk.instrument(observer, options)`: it records tool calls and switches on Claude Code's own OTLP export to this nomi (nothing set at launch): the program's log events for model calls and the prompt, its spans for detail | Run `claude_agent_sdk_support()`; supported range claude-agent-sdk >=0.2.140,<0.2.188 with mcp >=2.0,<2.4. Claude Code's tracing is labelled beta. The TypeScript Agent SDK has its own row below |
 | TypeScript or JavaScript custom loop / direct provider client (`@anthropic-ai/sdk`, `openai`, any other) | Core TypeScript SDK (`runnomi-sdk`) manual observations at shared boundaries; see [custom TypeScript runtimes](custom-typescript.md) | No version gate. The package declares Node 22 or later; its tests ran on Node 22.13.0 only. Provider helpers tested with `@anthropic-ai/sdk` 1.12.0 and `openai` 6.49.0 and 7.62.0 |
-| TypeScript Vercel AI SDK (`ai` 7: `generateText`, `streamText`) | `integrations/vercel`: `instrument(observer)` and its `exporter(...)` on the app's OpenTelemetry `NodeSDK`, beside the AI SDK's own spans. Or spans only, with no nomi code | Run `vercelSupport()`; supported range ai >=7.0.0,<7.0.182 with @ai-sdk/otel >=1.0.0,<1.0.182. Node 22 or later (`ai` 7's own minimum) |
+| TypeScript Vercel AI SDK (`ai` 7: `generateText`, `streamText`) | `integrations/vercel`: `instrument(observer)` and its `exporter(...)` on the app's OpenTelemetry `NodeSDK`, beside the AI SDK's own spans (what this skill attaches; nothing set at launch). Spans only, with no nomi code, when the user wants that | Run `vercelSupport()`; supported range ai >=7.0.0,<7.0.182 with @ai-sdk/otel >=1.0.0,<1.0.182. Node 22 or later (`ai` 7's own minimum) |
 | TypeScript OpenAI Agents SDK (`@openai/agents` Runner, or top-level `run`) | `integrations/openai-agents`: `instrument(observer, agents)` plus optional `runHooks(observer, runner)` | Run `openaiAgentsSupport()`; supported range @openai/agents >=0.20,<0.23 with openai >=7.2,<8. Node 22 or later (`openai` 7's own minimum) |
 | TypeScript LangChain.js / LangGraph.js (`createAgent`, `StateGraph`, chains, chat models, tools) | `integrations/langchain`: `instrument(observer, context)`, once, before anything that starts runs | Run `langchainSupport()`; supported range @langchain/core >=1.1.49,<1.6, plus @langchain/langgraph >=1.2.9,<1.8 and langchain >=1.3.5,<1.7 when installed |
-| TypeScript Claude Agent SDK (`query`, in-process SDK MCP tools) | Claude Code's own OTLP export (switched on in the environment the program starts with) for model calls and the prompt; plus `integrations/claude-agent-sdk`: `instrument(observer, options)` for tool calls and `observeTool(observer, definition)` per in-process tool | Run `claudeAgentSdkSupport()`; supported range @anthropic-ai/claude-agent-sdk >=0.3.327,<0.3.332. Claude Code's tracing is labelled beta |
+| TypeScript Claude Agent SDK (`query`, in-process SDK MCP tools) | `integrations/claude-agent-sdk`: `instrument(observer, options)` records tool calls and switches on Claude Code's own OTLP export to this nomi (nothing set at launch) for model calls and the prompt; `observeTool(observer, definition)` per in-process tool | Run `claudeAgentSdkSupport()`; supported range @anthropic-ai/claude-agent-sdk >=0.3.327,<0.3.332. Claude Code's tracing is labelled beta |
 | TypeScript Mastra (`Agent.generate`, `Agent.stream`) | Mastra's own `OtelExporter` set up by `integrations/mastra`: `exporterConfig(observer)` (it puts nomi's own span exporter in `OtelExporter`), with `runOptions()` around each run's options and `within(context, fn)` inside tools | Run `mastraSupport()`; supported range @mastra/core >=1.85,<1.86 with @mastra/otel-exporter >=1.6,<1.7: one minor release of each. Node 22.13 or later (Mastra's own minimum) |
 | Other TypeScript framework | The TypeScript manual route at the boundaries the application owns, if it owns any; a framework that writes OpenTelemetry GenAI spans can export them (spans only) | No adapter: report the gap. Do not present a hand-written producer as a supported SDK or framework adapter |
 | Java, .NET, other language | Inspect for an actual client and qualified integration | Unsupported until implemented/qualified; a common wire protocol alone is insufficient |
@@ -42,8 +42,8 @@ group, never part of a named one.
 | TypeScript: Claude Agent SDK | as above for tool calls and scopes; `instrument(observer, options)` also adds it to `OTEL_RESOURCE_ATTRIBUTES` in the `env` it gives the Claude Code program | nothing more |
 | TypeScript: Vercel AI SDK with the SDK | the SDK scope's events; the AI SDK's spans inside the scope join that run | the two options; for AI SDK calls outside any scope, `resource: resourceFromAttributes(tracing.resourceAttributes())` on the `NodeSDK` |
 | TypeScript: Mastra | the SDK scope's events; a Mastra run whose options went through `runOptions()` inside the scope joins that run. `exporterConfig(observer)` also puts the identity in the exporter's resource attributes, for Mastra runs outside any scope | the two options |
-| GenAI spans plus the Python SDK | the SDK scope's events; the framework's spans inside the scope join that run | the two arguments; framework spans outside any scope need the resource attributes below |
-| GenAI spans only, any other exporter | resource attributes `nomi.project`, `nomi.agent` and `nomi.root_commits` (`;` between several roots) | `OTEL_RESOURCE_ATTRIBUTES=nomi.project=<project>,nomi.agent=<agent>,nomi.root_commits=<git rev-list --max-parents=0 HEAD>` at launch, beside `vcs.ref.head.revision`; tell the user, don't set it |
+| GenAI spans plus the Python SDK (Pydantic AI, ADK) | the SDK scope's events; the framework's spans inside the scope join that run. The route's `instrument(observer)` also puts the identity on the tracer provider it creates, for framework spans outside any scope | the two arguments; nothing more, unless the app has its own tracer provider: then spans outside any scope need the resource attributes below |
+| GenAI spans only, any other exporter | resource attributes `nomi.project`, `nomi.agent` and `nomi.root_commits` (`;` between several roots) | `OTEL_RESOURCE_ATTRIBUTES=nomi.project=<project>,nomi.agent=<agent>,nomi.root_commits=<git rev-list --max-parents=0 HEAD>` at launch, beside `vcs.ref.head.revision`; given to the user with the other launch lines |
 
 nomi also reads the same fields under the names `agent_inspector.project`,
 `agent_inspector.agent` and `agent_inspector.root_commits`, which the Claude Agent SDK
@@ -199,26 +199,36 @@ Attach, without replacing the app's hooks:
    outside a scope gives each turn's spans their own run, apart from the turn's scope
    (checked with 0.2.184). Connect inside the scope of the unit of work, or say that
    model calls and the scope's declarations land in separate runs.
-4. Switch on Claude Code's tracing in `ClaudeAgentOptions.env` or the process
-   environment. Transport belongs to the caller: tell the user what to set and where,
-   don't set it, and never write the token into the repository:
+4. Set nothing for Claude Code's telemetry: `instrument` switches it on (nomi-sdk
+   1.0.1 or later). In the `env` it gives the program it sets
    `CLAUDE_CODE_ENABLE_TELEMETRY=1`, `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1`,
    `OTEL_TRACES_EXPORTER=otlp`, `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
-   `OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:<receiver port>` and
-   `OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer <token>"` with a literal space:
-   Claude Code does not decode `%20`, and the receiver then rejects every export
-   (checked with claude-agent-sdk 0.2.184, Claude Code 2.1.327). Fill the token in where
-   the process is launched, for example `"Authorization=Bearer $(cat <home>/write-token)"`.
-   `env` is merged over the inherited environment, so either place works. Leave the
-   metrics exporter off (the receiver accepts traces and logs), and leave the
-   `console` exporter off (stdout is the SDK's message channel). Don't set
+   `OTEL_EXPORTER_OTLP_ENDPOINT` (the observer's `{prefix}_ENDPOINT`) and
+   `OTEL_EXPORTER_OTLP_HEADERS` with the write token the observer read from
+   `{prefix}_TOKEN_FILE` at startup (with a literal space after `Bearer`: Claude Code
+   does not decode `%20`; checked with claude-agent-sdk 0.2.184, Claude Code 2.1.327).
+   So the three settings every route has (`{prefix}_ENABLED`, `{prefix}_ENDPOINT`,
+   `{prefix}_TOKEN_FILE`) are all this route needs: write none of the six into `.env`,
+   a launch script or the code, hand the user no launch line, and never read the
+   token. After the attach, starting the agent the usual way records its model calls.
+   The token is in the program's environment only; printing the options does not
+   show it.
+   A value the app already set, in `env` or the process environment, is kept. When
+   the app's own settings would not export to this nomi (telemetry switched off, an
+   OTLP endpoint that is another collector, another protocol or traces exporter, or
+   its own `OTEL_EXPORTER_OTLP_HEADERS` with no endpoint), `instrument` switches
+   nothing on and the token goes nowhere: model calls are then unknown. Say so and
+   leave the app's settings; changing them is the user's call. An app that set the
+   six for this nomi itself (an attach made before 1.0.1) keeps working as it is.
+   Leave the metrics exporter off (the receiver accepts traces and logs), and leave
+   the `console` exporter off (stdout is the SDK's message channel). Don't set
    `OTEL_LOGS_EXPORTER` or the prompt and reply settings: when the endpoint is this nomi
    `instrument` sets `OTEL_LOGS_EXPORTER=otlp` (model calls are read from the log
    events), and with the dev profile also `OTEL_LOG_USER_PROMPTS=1` and
    `OTEL_LOG_ASSISTANT_RESPONSES=1`. A value the app set is kept; with the app's logs
    going elsewhere, nothing is set.
-   These settings come from the launch environment only: Claude Code ignores
-   exporter settings in a repository's `.claude/settings.json`.
+   Claude Code ignores exporter settings in a repository's `.claude/settings.json`,
+   so that file is not a place for them.
 5. Decisions, effects and logical actions as for any app. An `observer.tool(...)` made
    inside an SDK MCP tool nests under that tool's step. No
    `observer.anthropic`/`model_call` or `observer.tool` around model or agent tool calls
@@ -281,8 +291,8 @@ Unavailable, so say so rather than fill in:
   Code's default) or runs without the adapter. A setting above the model's own limit
   is lowered by Claude Code (500000 sent as 128000), so the recorded cap can be above
   the real one.
-- With telemetry off, or logs not sent to this nomi: every model call and its tokens
-  (unknown, not zero).
+- With telemetry switched off by the app, or its telemetry or logs sent to another
+  collector: every model call and its tokens (unknown, not zero).
 - With nomi up, Claude Code waits at most 500 ms for its own exporters at the end of
   each `query()` (`CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS`, which `instrument` sets when
   the app has not; Claude Code's default is 2 s). In the receiver's
@@ -318,25 +328,88 @@ app: Pydantic AI (pydantic-ai-slim 2.69.0, `AnthropicModel`), Google ADK (google
 2.15.0, `Gemini`; 2.14.1 with `AnthropicLlm` from captured spans) and the Vercel AI SDK
 (`ai` 7.0.179, `@ai-sdk/otel` 1.0.179, `@ai-sdk/anthropic`). Two shapes:
 
-- **Spans only**: no nomi code in the process. Any of the three.
-- **Spans plus the Python SDK** (Pydantic AI or ADK): the usual
-  `observe` scope and declarations; the framework's spans join the scope's run through
-  the OpenTelemetry context.
+- **Spans plus the SDK**: what this skill attaches. One call sets the framework's
+  export up for this nomi and nothing is set at launch; the usual `observe` scope and
+  declarations; the framework's spans join the scope's run through the OpenTelemetry
+  context. Pydantic AI and ADK below; the Vercel AI SDK in its own section:
+  [TypeScript Vercel AI SDK, with the SDK](#typescript-vercel-ai-sdk-with-the-sdk).
+- **Spans only**: no nomi code in the process. Any of the three. Documented for an
+  application whose owner wants no nomi SDK in it; choose it only when the user says
+  so (or, for Vercel, when the installed `ai` is outside the adapter's range and the
+  user wants model and tool calls recorded anyway). It cannot be set up without the
+  user: see [spans only](#spans-only-what-the-user-sets-at-launch).
 
-The Vercel AI SDK also has a shape with the TypeScript SDK, in its own section:
-[TypeScript Vercel AI SDK, with the SDK](#typescript-vercel-ai-sdk-with-the-sdk), which
-says when to choose which. What this section says about Vercel is the spans-only shape,
-which is unchanged and still valid.
+### Pydantic AI and Google ADK with the SDK: one call
 
-Point the framework at nomi. Transport belongs to the caller: tell the user what
-to set and where, don't set it, and never write the token into the repository.
+nomi-sdk 1.0.1 or later. Beside the framework the app needs `opentelemetry-sdk` and
+`opentelemetry-exporter-otlp-proto-http` (opentelemetry 1.38-1.45; ADK brings them,
+Pydantic AI apps often have them): review a dry-run install first and never downgrade
+the application's packages to fit.
+
+1. `Observer.from_env(..., project=, agent=)` once at the startup owner, as for any app.
+2. Right after it, before the framework runs:
+   - Pydantic AI: `from nomi.integrations.pydantic_ai import instrument` and
+     `instrument(observer)`. It switches on Pydantic AI's instrumentation for every
+     agent (`Agent.instrument_all`; prompts and replies included under the dev profile,
+     left out under `metadata`) and sets up the export.
+   - Google ADK: `from nomi.integrations.google_adk import instrument` and
+     `instrument(observer)`, at startup; with `adk web` or `adk api_server`, at the top
+     of the module that defines the agent. Under the dev profile it also sets
+     `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=SPAN_ONLY` for the process
+     when the app has not set it (ADK records no prompts, replies, tool arguments or
+     results without it).
+   The call gives the framework's OTLP span exporter this nomi's traces address
+   (`/v1/traces` only, so ADK starts no metrics or logs exporter), the write token the
+   observer read from `{prefix}_TOKEN_FILE` (handed to the exporter object only:
+   not put in the process environment, a file or a log), the observer's request
+   timeout as the export timeout (0.5 s on this machine, so nomi down or hanging costs
+   under a second), no compression, and, on the tracer provider it creates, the commit
+   (`vcs.ref.head.revision`) and the identity (`nomi.project`, `nomi.agent`,
+   `nomi.root_commits`) as resource attributes. So the three settings every route has
+   (`{prefix}_ENABLED`, `{prefix}_ENDPOINT`, `{prefix}_TOKEN_FILE`) are all this route
+   needs: write no `OTEL_*` variable anywhere and hand the user no launch line.
+3. `observer.observe(..., workflow=, group=, step=)` around each unit of work. A
+   framework run inside the scope joins its run; its work item is the declared group.
+4. Decisions, effects and logical actions as for any app. An `observer.tool(...)` made
+   inside a framework tool nests under that tool's span.
+5. No `observer.model_call`/`anthropic` or `observer.tool` around what the spans
+   already record (duplicate model or tool steps).
+
+What the app set is kept. An app with its own tracer provider keeps it, with its
+resource and exporters, and nomi's exporter is added to it (the commit and identity
+are then on the scope's run, not on the provider's resource). An app that already
+called `Agent.instrument_all(...)` keeps its settings, and its own ADK content setting
+stays. An app whose exporter already sends to this nomi (the variables under
+[spans only](#spans-only-what-the-user-sets-at-launch), from an attach made before
+1.0.1) gets no second exporter and keeps working as it is.
+
+The call sets up the tracer provider whether nomi is on or off. Once a framework's
+spans are recorded, provider clients (`anthropic`, `openai`) add a `traceparent`
+header to their requests; with the provider there in both states the agent's requests
+are the same with nomi on, off, down or hanging. With nomi off the spans are created
+and dropped: no exporter is added and nothing is sent. Tell the user this once: after
+the attach the agent's requests to its model provider carry a `traceparent` header.
+
+Also for both shapes:
+- Pydantic AI: pass `conversation_id=` to `run`/`run_sync` to group a conversation's
+  runs; otherwise each run gets its own random conversation ID.
+- Google ADK: the session ID is the conversation ID.
+- For an https nomi with a private CA the exporter reads
+  `OTEL_EXPORTER_OTLP_CERTIFICATE`, not `SSL_CERT_FILE`
+  ([where it runs](where-it-runs.md)); not tested with the one call.
+
+### Spans only: what the user sets at launch
+
+Only for an application that takes no nomi code. The framework's exporter reads
+standard `OTEL_*` variables and cannot read a token file, so the token has to be
+filled in where the process is launched: give the user these lines, never run them,
+never read the token and never write it into the repository.
 - Endpoint: `OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:<receiver port>` (the home's
   receiver; binary protobuf over HTTP to `/v1/traces`), or for Google ADK
   `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://127.0.0.1:<receiver port>/v1/traces` (see
   below). Leave `OTEL_EXPORTER_OTLP_COMPRESSION` unset; the receiver rejects compressed
   bodies.
-- Token: `OTEL_EXPORTER_OTLP_HEADERS=Authorization=Bearer%20<token>`. The exporters
-  can't read a token file, so it is filled in where the process is launched, for
+- Token: `OTEL_EXPORTER_OTLP_HEADERS=Authorization=Bearer%20<token>`, for
   example `"Authorization=Bearer%20$(cat <home>/write-token)"`.
 - Timeout: `OTEL_EXPORTER_OTLP_TRACES_TIMEOUT=0.5` for Python (Pydantic AI, ADK; the
   Python exporter reads seconds), `OTEL_EXPORTER_OTLP_TRACES_TIMEOUT=500` for Vercel (the
@@ -345,19 +418,15 @@ to set and where, don't set it, and never write the token into the repository.
   hanging; with it, under a second.
 - Commit: `OTEL_RESOURCE_ATTRIBUTES=vcs.ref.head.revision=<commit>`, set at launch
   (CI, a deploy, or `git rev-parse HEAD`). Without it a spans-only run has no code
-  version. With the SDK, the commit is recorded as for any app.
+  version.
 - Identity: in the same variable, `nomi.project=<project>`,
   `nomi.agent=<agent>` and `nomi.root_commits=<root commit>`
-  (see [identity](#identity-on-every-route)). Spans only, without them the runs are
-  unknown. With the SDK, the scope's run carries the identity; set them too if the
-  framework also runs outside any scope.
+  (see [identity](#identity-on-every-route)). Without them the runs are unknown.
 - Pydantic AI: no environment switch. At startup, `Agent.instrument_all()` and a
   standard tracer provider (`TracerProvider` with `BatchSpanProcessor(OTLPSpanExporter())`
   from `opentelemetry-sdk` and `opentelemetry-exporter-otlp-proto-http`), which reads
   the variables above. Content is on by default
-  (`InstrumentationSettings(include_content=False)` turns it off). Pass
-  `conversation_id=` to `run`/`run_sync` to group a conversation's runs; otherwise
-  each run gets its own random conversation ID.
+  (`InstrumentationSettings(include_content=False)` turns it off).
 - Google ADK: `google.adk.telemetry.setup.maybe_set_otel_providers()` at startup
   (`adk web` and `adk api_server` already call it) reads the variables above. Give it
   the traces endpoint only (`OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=…/v1/traces`, with the
@@ -366,8 +435,7 @@ to set and where, don't set it, and never write the token into the repository.
   line every run) and which, with nomi down or hanging, retry past the traces timeout:
   +11 s and +18 s on 5 conversations (google-adk 2.15.0, 2026-11-23). Content
   is off by default: `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=SPAN_ONLY`
-  records tool arguments and results, prompts and replies. The session ID is the
-  conversation ID.
+  records tool arguments and results, prompts and replies.
 - Vercel AI SDK: `registerTelemetry(new OpenTelemetry())` from `@ai-sdk/otel` plus an
   OpenTelemetry `NodeSDK` with `OTLPTraceExporter` from
   `@opentelemetry/exporter-trace-otlp-proto` (the JSON exporter is not accepted). Set
@@ -388,18 +456,6 @@ to set and where, don't set it, and never write the token into the repository.
   model call whenever a tracer provider exists. nomi shows it nested under the
   framework's model call and doesn't count it twice. `ANTHROPIC_OPEN_TELEMETRY=false`
   turns it off; leave it unless the user asks.
-- With the SDK: install it beside opentelemetry 1.38-1.45 and review a
-  dry-run install first; never downgrade the application's packages to fit.
-
-Attach with the SDK (no `instrument` call; the framework already traces):
-1. `Observer.from_env(...)` once at the startup owner, as for any app.
-2. `observer.observe(..., workflow=, group=, step=)` around each unit of work. A
-   framework run inside the scope joins its run; its work item is the declared group.
-3. Decisions, effects and logical actions as for any app. An `observer.tool(...)` made
-   inside a framework tool nests under that tool's span.
-4. No `observer.model_call`/`anthropic` or `observer.tool` around what the spans
-   already record (duplicate model or tool steps), and no extra tracer provider when
-   the app already has one.
 
 Automatic (observed, from the spans):
 - Model calls (`chat`, `generate_content`, `text_completion`): provider, requested and
@@ -460,7 +516,7 @@ itself. Read [custom TypeScript runtimes](custom-typescript.md) for the forms; t
 section is the support statement.
 
 No version gate: the core SDK wraps nothing and reads only what the application hands
-it. `runnomi-sdk` 1.0.0 declares Node 22 or later and has no runtime dependencies; its
+it. `runnomi-sdk` 1.0.1 declares Node 22 or later and has no runtime dependencies; its
 tests ran on Node 22.13.0 only (2026-11-23). The provider helpers were tested with
 `@anthropic-ai/sdk` 1.12.0 and `openai` 6.49.0 and 7.62.0;
 with another client or a stream, use `modelCall`.
@@ -523,15 +579,18 @@ and the application's OpenTelemetry `NodeSDK` exports the spans; the receiver re
 declarations to the same run and guards the exporter. Nothing in the AI SDK, a provider
 or a tool is wrapped or patched.
 
-Two shapes are valid. Choose:
+Two shapes are valid. When this skill attaches, it chooses spans plus the SDK: the
+exporter nomi constructs holds the endpoint, token and timeout, so nothing is set at
+launch.
 
 - **Spans plus the SDK** (this section) when nomi code may be added to the process. It
   is the only shape with decisions, issues, effects, the run's own outcome, code
   locations of scopes, the dirty tree, lost-event counts and a content profile, and its
   exporter cannot end the process with exit code 1.
-- **Spans only** ([above](#opentelemetry-genai-spans-pydantic-ai-google-adk-vercel-ai-sdk))
-  when no nomi code may be added, or the installed `ai` is outside the range below and
-  the user wants model and tool calls recorded anyway: it has no version gate (its
+- **Spans only** ([above](#spans-only-what-the-user-sets-at-launch))
+  only when the user says no nomi code may be added, or the installed `ai` is outside
+  the range below and the user wants model and tool calls recorded anyway. The user
+  then sets the `OTEL_*` variables at launch themselves: it has no version gate (its
   measurements above used `ai` 7.0.179) and needs the `.catch` on `sdk.shutdown()`. Don't set up both
   for the same spans.
 
@@ -843,24 +902,31 @@ Attach, without replacing the app's hooks:
    streaming input (one `query()` serving several turns) the program keeps the trace it
    started with: later turns' model calls land in the first turn's run (not tested with
    this SDK; the Python client behaves that way).
-5. Switch on Claude Code's telemetry in the environment the program starts with.
-   **In this SDK `options.env` replaces the program's environment; it is not merged
-   over the inherited one.** If the app sets `env`, the variables must be in that
-   object (an app that spreads `process.env` into it already passes them through); if
-   it sets none, the process environment is used. Transport belongs to the caller: tell
-   the user what to set and where, don't set it, and never write the token into the
-   repository: `CLAUDE_CODE_ENABLE_TELEMETRY=1`, `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1`,
+5. Set nothing for Claude Code's telemetry: `instrument` switches it on (runnomi-sdk
+   1.0.1 or later). In the `env` it gives the program it sets
+   `CLAUDE_CODE_ENABLE_TELEMETRY=1`, `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1`,
    `OTEL_TRACES_EXPORTER=otlp`, `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
-   `OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:<receiver port>` and
-   `OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer <token>"` with a literal space
-   (Claude Code does not decode `%20`, and the receiver then rejects every export),
-   filled in where the process is launched, for example
-   `"Authorization=Bearer $(cat <home>/write-token)"`. Leave the metrics exporter and
-   the `console` exporter off. Don't set `OTEL_LOGS_EXPORTER`, the prompt and reply
-   settings or the shutdown timeout: when the traces go to this nomi, `instrument` sets
-   `OTEL_LOGS_EXPORTER=otlp`, with the dev profile `OTEL_LOG_USER_PROMPTS=1` and
-   `OTEL_LOG_ASSISTANT_RESPONSES=1`, and `CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS=500`. A
-   value the app set is kept; with the app's logs going elsewhere, nothing is set.
+   `OTEL_EXPORTER_OTLP_ENDPOINT` (the observer's `{prefix}_ENDPOINT`) and
+   `OTEL_EXPORTER_OTLP_HEADERS` with the write token the observer read from
+   `{prefix}_TOKEN_FILE` at startup (a literal space after `Bearer`: Claude Code does
+   not decode `%20`). Write none of the six into `.env`, a launch script or the code,
+   hand the user no launch line, and never read the token. The token is in the
+   program's environment only; `console.log` and `JSON.stringify` of the options or
+   their `env` do not show it.
+   **In this SDK `options.env` replaces the program's environment; it is not merged
+   over the inherited one.** `instrument` reads the app's settings from that one
+   place: the app's `env` when it sets one, the process environment when it sets
+   none. A value the app set there is kept. When the app's own settings would not
+   export to this nomi (telemetry switched off, an OTLP endpoint that is another
+   collector, another protocol or traces exporter, or its own
+   `OTEL_EXPORTER_OTLP_HEADERS` with no endpoint), `instrument` switches nothing on
+   and the token goes nowhere: model calls are then unknown. Say so and leave the
+   app's settings. Leave the metrics exporter and the `console` exporter off. Don't
+   set `OTEL_LOGS_EXPORTER`, the prompt and reply settings or the shutdown timeout:
+   when the traces go to this nomi, `instrument` sets `OTEL_LOGS_EXPORTER=otlp`, with
+   the dev profile `OTEL_LOG_USER_PROMPTS=1` and `OTEL_LOG_ASSISTANT_RESPONSES=1`, and
+   `CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS=500`. A value the app set is kept; with the
+   app's logs going elsewhere, nothing is set.
 6. Decisions, effects and logical actions as for any app. No `observer.anthropic` /
    `modelCall` or `observer.tool` around the agent's own model or tool calls (duplicate
    steps); an `observer.tool(...)` around an HTTP attempt inside a tool is right.
@@ -901,8 +967,9 @@ Unavailable, so say so rather than fill in:
   step exists.
 - A tool that throws: two error steps (the adapter's and Claude Code's own span), and
   the run is a success, because Claude Code gives the error to the model.
-- With telemetry off, or logs not sent to this nomi: every model call and its tokens
-  (unknown, not zero). Tool calls are still recorded.
+- With telemetry switched off by the app, or its telemetry or logs sent to another
+  collector: every model call and its tokens (unknown, not zero). Tool calls are
+  still recorded.
 - With nomi up, Claude Code waits at most 500 ms for its own exporters at the end of
   each `query()` (`CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS`, which `instrument` sets when
   the app has not; Claude Code's default is 2 s). In the receiver's

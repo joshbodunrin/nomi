@@ -1,6 +1,6 @@
 {
   "name": "runnomi-sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Records what an AI agent's runs did and sends it to a local nomi home.",
   "license": "Apache-2.0",
   "private": true,

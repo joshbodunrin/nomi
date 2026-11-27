@@ -241,7 +241,7 @@ describe("code locations", { skip: skipGit }, () => {
       assert.equal(event.agent, "triage");
       assert.equal(event.agent_basis, "declared");
       assert.deepEqual(event.repository, { root_commits: [head], source: "git" });
-      assert.equal(event.sdk_version, "1.0.0");
+      assert.equal(event.sdk_version, "1.0.1");
     }
     await run("plain.cjs", { env: { APP_NOMI_PROJECT: "unknown" } });
     assert.ok(nomi.starts.every((e) => !("project" in e) && e.agent === "app" && e.agent_basis === "producer_name"));

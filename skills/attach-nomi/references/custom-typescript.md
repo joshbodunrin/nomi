@@ -6,8 +6,8 @@ itself. The SDK supplies `Observer.fromEnv` and provider-neutral helpers. The ex
 startup owner creates the observer and passes it through existing runtime/request
 objects. No new application instrumentation module or context subsystem is needed.
 
-`runnomi-sdk` 1.0.0 is installed from the release's packed file
-(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz`;
+`runnomi-sdk` 1.0.1 is installed from the release's packed file
+(`npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz`;
 SKILL.md, "TypeScript and JavaScript applications"); it is not on npm. Node 22 is its declared minimum; its tests ran on Node
 22.13.0 only.
 

@@ -38,13 +38,13 @@ pytest.importorskip("opentelemetry.exporter.otlp.proto.http")
 HERE = Path(__file__).resolve().parent
 SDK = HERE.parent
 STEPS = [{"calls": [("lookup_order", {"order_id": "A-1"})]}, {"text": "A-1 was delivered."}]
-ROUTES = ["manual", "openai_agents", "langchain", "genai"]
-try:  # Google ADK, where it is installed
-    import google.adk  # noqa: F401
-
-    ROUTES.append("adk")
-except ImportError:
-    pass
+ROUTES = ["manual", "openai_agents", "langchain", "genai", "genai_call"]
+for _module, _route in (("pydantic_ai", "pydantic_ai"), ("google.adk", "adk")):  # where installed
+    try:
+        __import__(_module)
+        ROUTES.append(_route)
+    except ImportError:
+        pass
 # Headers a framework adds itself when its own tracing is on (the GenAI route's app
 # traces in every run): their values carry trace IDs, which differ between any two runs.
 TRACE_HEADERS = {"traceparent", "tracestate", "baggage"}
@@ -89,7 +89,7 @@ def nomi_lines(route, on):
     return [line for line in lines if line not in off]
 
 
-def run(route, tmp_path, endpoint=None, token=None, fault="", otel=None, linger=0, tls_env=None):
+def run(route, tmp_path, endpoint=None, token=None, fault="", otel=None, linger=0, tls_env=None, app_env=None):
     """Run one agent; its answer, stderr lines, exit code, times and model requests."""
     env = {k: v for k, v in os.environ.items() if not k.startswith(("APP_", "OTEL_", "NOMI_", "ANTHROPIC_", "OPENAI_")) or k.startswith("NOMI_QUALIFY_")}
     if tls_env is not None:
@@ -105,17 +105,14 @@ def run(route, tmp_path, endpoint=None, token=None, fault="", otel=None, linger=
             token_file.write_text(token or "x" * 32)
             env.update(APP_INSPECTOR_ENABLED="1", APP_INSPECTOR_ENDPOINT=endpoint, APP_INSPECTOR_TOKEN_FILE=str(token_file),
                        APP_INSPECTOR_PROFILE="metadata", APP_FAULT=fault)
+        env.update(app_env or {})
         if route == "genai":
-            # The documented setup: the app's exporter sends to nomi (or, without nomi,
-            # to its own collector), with the export timeout nomi's docs give.
+            # The spans-only setup by hand: the app's exporter sends to nomi (or, without
+            # nomi, to its own collector), with the export timeout nomi's docs give.
             env.update(OTEL_EXPORTER_OTLP_ENDPOINT=endpoint or otel, OTEL_EXPORTER_OTLP_TRACES_TIMEOUT="0.5",
                        OTEL_EXPORTER_OTLP_HEADERS=f"Authorization=Bearer%20{token or 'x' * 32}")
-        if route == "adk":
-            # The documented ADK setup: the traces endpoint only (ADK starts metrics and
-            # logs exporters for the general one), the export timeout, content on.
-            env.update(OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=f"{endpoint or otel}/v1/traces", OTEL_EXPORTER_OTLP_TRACES_TIMEOUT="0.5",
-                       OTEL_EXPORTER_OTLP_HEADERS=f"Authorization=Bearer%20{token or 'x' * 32}",
-                       OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="SPAN_ONLY")
+        # genai_call, pydantic_ai and adk: no OTEL_* variable at all (removed above).
+        # nomi's one call in the app sets the exporter up from the observer.
         started = time.monotonic()
         p = subprocess.Popen([sys.executable, str(HERE / "agent_apps.py"), route], env=env, cwd=str(tmp_path),
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
@@ -197,6 +194,43 @@ def test_nomi_up(route, baseline, tmp_path):
     with nomi_in("up", tmp_path) as nomi:
         on = run(route, tmp_path, **nomi)
     same_agent(baseline[route], on, route)
+    assert not nomi_lines(route, on)
+
+
+CALL_ROUTES = [r for r in ROUTES if r in ("genai_call", "pydantic_ai", "adk")]
+
+
+@pytest.mark.parametrize("route", CALL_ROUTES)
+def test_one_call_sends_the_frameworks_spans(route, baseline, tmp_path):
+    """With no OTEL_* variable at launch, the route's one call sends the framework's
+    spans to this nomi with the write token, the commit on their resource."""
+    import base64
+
+    from opentelemetry.proto.collector.trace.v1.trace_service_pb2 import (
+        ExportTraceServiceRequest,
+    )
+
+    receiver = Receiver(tmp_path)
+    try:
+        on = run(route, tmp_path, endpoint=receiver.endpoint, token=receiver.token.read_text(),
+                 app_env={"APP_INSPECTOR_CODE_VERSION": "a" * 40})
+        same_agent(baseline[route], on, route)
+        names, revisions, signals = [], set(), set()
+        for r in receiver.inspect()["receipts"]:
+            signals.add(r["signal"])
+            if r["signal"] != "traces":
+                continue
+            request = ExportTraceServiceRequest()
+            request.ParseFromString(base64.b64decode(r["payload_base64"]))
+            for rs in request.resource_spans:
+                revisions |= {a.value.string_value for a in rs.resource.attributes if a.key == "vcs.ref.head.revision"}
+                names += [s.name for ss in rs.scope_spans for s in ss.spans]
+    finally:
+        receiver.stop()
+    assert any(n.startswith(("chat", "generate_content")) for n in names), names
+    assert any(n.startswith("execute_tool") for n in names), names
+    assert revisions == {"a" * 40}
+    assert "metrics" not in signals
     assert not nomi_lines(route, on)
 
 
@@ -295,9 +329,11 @@ def test_an_adapter_handler_raising_past_its_guard(route, baseline, tmp_path):
 ROUNDS = 5
 STATES = ["up", "hang"]
 LIMITS = {"elapsed": 0.55, "exit_time": 0.2}
-HANG_ELAPSED = {"manual": 0.45, "openai_agents": 0.35, "langchain": 0.45, "genai": 0.95, "adk": 0.95}
+HANG_ELAPSED = {"manual": 0.45, "openai_agents": 0.35, "langchain": 0.45, "genai": 0.95, "genai_call": 0.95,
+                "pydantic_ai": 0.95, "adk": 0.95}
 LINGER = 1.5  # seconds, beyond the client's 1 s request timeout
-AFTER_TIMEOUT_ELAPSED = {"manual": 0.3, "openai_agents": 0.3, "langchain": 0.3, "genai": 0.65, "adk": 0.65}
+AFTER_TIMEOUT_ELAPSED = {"manual": 0.3, "openai_agents": 0.3, "langchain": 0.3, "genai": 0.65, "genai_call": 0.65,
+                         "pydantic_ai": 0.65, "adk": 0.65}
 
 
 @pytest.mark.timing

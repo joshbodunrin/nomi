@@ -1,8 +1,9 @@
 # Where the agent and nomi run
 
 The settings for each place. The guide for users is `docs/where-nomi-runs.md`. `{prefix}` is the application's prefix
-(`NOMI` by default). `PORT` is the home's receiver port (`receiver.listen` in
-`nomi doctor`). The agent's settings go where the application reads its environment;
+(`NOMI` by default). `PORT` is the home's receiver port: `sdk.listen` in the home's
+`config.json` (`<home>/config.json`), which is what `nomi configure -receiver-listen`
+was given. `nomi doctor` does not print it. The agent's settings go where the application reads its environment;
 the home line (`nomi configure -mode sdk -source <its source> ...`) needs nomi stopped
 (it is refused while nomi runs) and applies to every agent in that home: run it only
 when nomi is on this machine, otherwise give it to the user.
@@ -32,8 +33,9 @@ check reports `certificate: not_trusted`:
   reads it in place of the system bundle, so the CA alone breaks every other https
   call the application makes.
 - Node: `NODE_EXTRA_CA_CERTS` = the CA alone; Node adds it to its built-in roots.
-- A framework's own Python OTLP exporter (Pydantic AI, Google ADK):
-  `OTEL_EXPORTER_OTLP_CERTIFICATE` = the CA. It does not read `SSL_CERT_FILE`.
+- A framework's own Python OTLP exporter (Pydantic AI, Google ADK), also when
+  nomi's one call set it up: `OTEL_EXPORTER_OTLP_CERTIFICATE` = the CA. It does not
+  read `SSL_CERT_FILE`.
 
 Each must be in the environment the process starts with: Node reads
 `NODE_EXTRA_CA_CERTS` at start, so a `.env` the application loads is too late. Give the

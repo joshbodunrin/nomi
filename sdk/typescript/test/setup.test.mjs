@@ -328,7 +328,7 @@ describe("the public surface", () => {
       "STREAM_NOT_OBSERVED", "ToolCall", "VERSION", "allowlistedMetadata", "declaredAction", "declaredContext", "declaredExternalId", "declaredLink",
       "declaredRunLink", "declaredSession", "declaredTrigger", "deliveryKind", "isCancellation", "setNoticeSink", "wireId",
     ]);
-    assert.equal(nomi.VERSION, "1.0.0");
+    assert.equal(nomi.VERSION, "1.0.1");
     assert.equal(nomi.wireId("abc", 8), "ba7816bf8f01cfea");
     assert.deepEqual(nomi.allowlistedMetadata({ a: "ok", b: "not ok!", n: 3, t: true, usage: { input_tokens: 4, other: 9, output_tokens_details: { reasoning_tokens: 1 } }, x: 1 }, { keys: ["a", "b", "n", "t", "usage"] }), { a: "ok", n: 3, t: true, usage: { input_tokens: 4, output_tokens_details: { reasoning_tokens: 1 } } });
   });

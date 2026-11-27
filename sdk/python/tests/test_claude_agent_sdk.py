@@ -506,6 +506,156 @@ def test_the_apps_own_settings_and_other_endpoints_are_left_alone(home_observer,
         "OTEL_EXPORTER_OTLP_ENDPOINT": home.endpoint}
 
 
+# Nothing set at launch: `instrument` switches Claude Code's own export on for this
+# nomi, with the endpoint and write token the observer's client already holds.
+
+EXPORT = ("CLAUDE_CODE_ENABLE_TELEMETRY", "CLAUDE_CODE_ENHANCED_TELEMETRY_BETA", "OTEL_TRACES_EXPORTER",
+          "OTEL_EXPORTER_OTLP_PROTOCOL", "OTEL_EXPORTER_OTLP_ENDPOINT", "OTEL_EXPORTER_OTLP_HEADERS")
+
+
+@pytest.fixture
+def launch_env(monkeypatch):
+    """A launch environment with none of Claude Code's export settings."""
+    for key in (*EXPORT, "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "OTEL_EXPORTER_OTLP_TRACES_PROTOCOL",
+                "OTEL_EXPORTER_OTLP_LOGS_ENDPOINT", adapter.LOGS_EXPORTER, adapter.PROMPTS, adapter.REPLIES,
+                adapter.SHUTDOWN_TIMEOUT):
+        monkeypatch.delenv(key, raising=False)
+
+
+async def test_with_nothing_set_at_launch_model_calls_prompt_and_replies_are_recorded(launch_env, home_observer, home, tmp_path):
+    with FixtureServer(STEPS) as server:
+        opts = instrument(home_observer, options(server, tmp_path))
+        assert {k: opts.env.get(k) for k in EXPORT} == {
+            "CLAUDE_CODE_ENABLE_TELEMETRY": "1", "CLAUDE_CODE_ENHANCED_TELEMETRY_BETA": "1",
+            "OTEL_TRACES_EXPORTER": "otlp", "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": home.endpoint,
+            # A literal space: Claude Code does not decode %20.
+            "OTEL_EXPORTER_OTLP_HEADERS": "Authorization=Bearer " + "x" * 32}
+        assert opts.env[adapter.LOGS_EXPORTER] == "otlp" and opts.env[adapter.SHUTDOWN_TIMEOUT] == "500"
+        # An app that prints its options does not print the token.
+        assert "x" * 32 not in repr(opts) and "x" * 32 not in str(opts.env)
+        with home_observer.observe("turn"):
+            _, results = await run("refund A-1", opts)
+    assert results[-1].result == "Done."
+    home_observer.client.flush(timeout=5)
+    prompts, calls, replies = stored(home)
+    assert prompts == ["refund A-1"]
+    assert len(calls) == 2 and all(calls)
+    assert [r["response"] for r in replies] == ["Done."]
+
+
+def test_export_settings_the_app_set_are_kept(launch_env, home_observer, home, monkeypatch):
+    client = home_observer.client
+    ours = adapter._with_export({}, client)
+    assert set(EXPORT) == set(ours)
+    # The app's own value for a setting stays; the rest is filled in.
+    env = adapter._with_export({"CLAUDE_CODE_ENHANCED_TELEMETRY_BETA": "0"}, client)
+    assert env["CLAUDE_CODE_ENHANCED_TELEMETRY_BETA"] == "0" and env["OTEL_EXPORTER_OTLP_ENDPOINT"] == home.endpoint
+    # Its own endpoint for this nomi (loopback by name) and its own header stay.
+    port = home.endpoint.rsplit(":", 1)[1]
+    app = {"OTEL_EXPORTER_OTLP_ENDPOINT": f"http://localhost:{port}", "OTEL_EXPORTER_OTLP_HEADERS": "Authorization=Bearer app"}
+    env = adapter._with_export(dict(app), client)
+    assert {k: env[k] for k in app} == app and env["CLAUDE_CODE_ENABLE_TELEMETRY"] == "1"
+    # Set in the process environment counts as set by the app.
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_PROTOCOL", "http/protobuf")
+    assert "OTEL_EXPORTER_OTLP_PROTOCOL" not in adapter._with_export({}, client)
+    monkeypatch.delenv("OTEL_EXPORTER_OTLP_PROTOCOL")
+    # Nothing is switched on, and the token goes nowhere, when the app's settings would
+    # not export to this nomi.
+    for app in (
+        {"CLAUDE_CODE_ENABLE_TELEMETRY": "0"},
+        {"OTEL_EXPORTER_OTLP_ENDPOINT": "http://127.0.0.1:1"},
+        {"OTEL_EXPORTER_OTLP_TRACES_ENDPOINT": "https://collector.example/v1/traces"},
+        {"OTEL_EXPORTER_OTLP_PROTOCOL": "grpc"},
+        {"OTEL_TRACES_EXPORTER": "none"},
+        {"OTEL_EXPORTER_OTLP_HEADERS": "x-api-key=app"},
+    ):
+        assert adapter._with_export(dict(app), client) == app, app
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://127.0.0.1:1")
+    assert adapter._with_export({}, client) == {}
+
+
+def _answers(code):
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("content-length") or 0))
+            self.send_response(code)
+            self.send_header("content-length", "0")
+            self.end_headers()
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), H)
+    server.daemon_threads = True
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+# Headers whose values differ between any two runs of Claude Code.
+PER_RUN = {"host", "x-claude-code-session-id", "x-client-request-id", "content-length"}
+
+
+@pytest.mark.parametrize("state", ["up", "down", "hang", "500", "token_refused"])
+async def test_the_export_settings_never_affect_the_agent(state, launch_env, home, tmp_path, monkeypatch, capfd):
+    """With nothing set at launch and nomi in each state, the agent's answer, its
+    messages' shape and its requests to the model provider are those of a run with
+    nomi off."""
+    from test_close_outage import Silent, closed_port
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+    async def once(obs, name):
+        (tmp_path / name).mkdir()
+        with FixtureServer(STEPS) as server:
+            opts = instrument(obs, options(server, tmp_path / name))
+            with obs.observe("turn"):
+                messages, results = await run("refund A-1", opts)
+            return ([type(m).__name__ for m in messages], results[-1].result, results[-1].is_error,
+                    [r["headers"] for r in server.script.requests])
+
+    off = await once(Observer.from_env("test", prefix="APP_INSPECTOR"), "off")
+    capfd.readouterr()
+    silent = failing = None
+    token = home.token
+    if state == "up":
+        endpoint = home.endpoint
+    elif state == "down":
+        endpoint = f"http://127.0.0.1:{closed_port()}"
+    elif state == "hang":
+        silent = Silent()
+        endpoint = f"http://127.0.0.1:{silent.port}"
+    elif state == "500":
+        failing = _answers(500)
+        endpoint = f"http://127.0.0.1:{failing.server_address[1]}"
+    else:
+        endpoint = home.endpoint
+        token = tmp_path / "other-token"
+        token.write_text("y" * 32)
+    monkeypatch.setenv("APP_INSPECTOR_ENABLED", "1")
+    monkeypatch.setenv("APP_INSPECTOR_ENDPOINT", endpoint)
+    monkeypatch.setenv("APP_INSPECTOR_TOKEN_FILE", str(token))
+    obs = Observer.from_env("test", prefix="APP_INSPECTOR")
+    try:
+        assert obs.client is not None
+        on = await once(obs, "on")
+    finally:
+        obs.close()
+        if silent:
+            silent.close()
+        if failing:
+            failing.shutdown()
+    assert on[:3] == off[:3]
+    assert off[3] and len(on[3]) == len(off[3])
+    for a, b in zip(off[3], on[3]):
+        assert set(a) - PER_RUN == set(b) - PER_RUN
+        assert {k: v for k, v in a.items() if k not in PER_RUN} == {k: v for k, v in b.items() if k not in PER_RUN}
+    # Nothing on the app's stderr from Claude Code's exporters; the token is never shown.
+    err = capfd.readouterr().err
+    assert "x" * 32 not in err and "y" * 32 not in err
+    assert not [line for line in err.splitlines() if line.strip() and not line.startswith("nomi: ")], err
+
+
 def test_version_range(monkeypatch):
     from nomi import compatibility
 

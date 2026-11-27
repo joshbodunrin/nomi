@@ -50,9 +50,14 @@ OpenAI Agents SDK application. Hybrid applications may need more than one hook.
 
 Use [integration routes](references/routes.md) to select an evidenced route.
 Record language, package versions, the Node or Python version, runtime owner, intended
-hooks and missing coverage. Run the route's support check (`vercelSupport()`,
-`openai_agents_support()` and so on) in the application's own environment before
-writing anything, and report what it returned.
+hooks and missing coverage. Before the user's yes, read the framework's installed
+version (the lockfile, or the installed package's own metadata) and compare it with
+the route's tested range in [routes](references/routes.md); that needs nothing
+installed. The route's support check (`vercelSupport()`, `openai_agents_support()`
+and so on) needs the SDK in the application's environment, and installing it changes
+that environment: ask first. Put the install line in the one question message, and
+install only after the yes (a dry run that installs nothing is fine before it). Then
+run the support check, before editing any code, and report what it returned.
 Resolve everything the repository shows; only what it cannot show goes into the one
 question message ([below](#where-the-agent-and-nomi-run)).
 
@@ -61,6 +66,9 @@ question message ([below](#where-the-agent-and-nomi-run)).
 Follow [the shared instrumentation and verification contract](references/setup.md).
 Use the language SDK for emission/delivery and the framework adapter for automatic
 capture. Wire hooks to the caller-supplied client; do not configure its transport.
+Where the framework sends its own telemetry (Claude Agent SDK, Pydantic AI, Google
+ADK, Vercel AI SDK), the route's SDK call sets that telemetry up from the observer:
+the attach leaves nothing for the user to set by hand and no launch line.
 This skill does not substitute for a missing adapter. Never silently downgrade dependencies to match a tested range.
 
 For custom loops, read the custom-runtime guidance for the language:
@@ -81,31 +89,35 @@ reconstructed as application machinery.
 
 ### Python applications
 
-- **Installing.** `nomi-sdk` 1.0.0 is not on the Python package index. Install the
+- **Installing.** `nomi-sdk` 1.0.1 is not on the Python package index. Install the
   release's wheel with the application's own package manager, with the extra for its
   framework where the route has one (`openai-agents`, `langchain`, `claude-agent-sdk`):
-  `pip install "nomi-sdk[langchain] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/nomi_sdk-1.0.0-py3-none-any.whl"`,
+  `pip install "nomi-sdk[langchain] @ https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/nomi_sdk-1.0.1-py3-none-any.whl"`,
   or the same `name @ address` line in `requirements.txt` or the project's dependency
   list. Never `pip install nomi-sdk` alone: what the index holds under that name is
   not this release. A nomi download already on the machine holds the same wheel
   (`~/.local/share/nomi/current/`); tell the user that a path to it
   works only on that machine.
+- **Versions.** The SDKs and the program are numbered apart: an SDK 1.0.x works with
+  a nomi 1.0.x, whatever the last number of each. SDK 1.0.1 beside nomi 1.0.2 is
+  right, not a mistake; say so if the user asks.
 
 ### TypeScript and JavaScript applications
 
 The concepts, names and guarantees are the Python SDK's; the forms differ. Everything
 below is in `sdk/typescript/README.md`, which also lists every difference from Python.
 
-- **Installing.** `runnomi-sdk` 1.0.0 is not on npm. In the application:
-  `npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.0/runnomi-sdk-1.0.0.tgz`
+- **Installing.** `runnomi-sdk` 1.0.1 is not on npm (and, as in Python, an SDK 1.0.x
+  works with a nomi 1.0.x). In the application:
+  `npm install https://github.com/joshbodunrin/nomi/releases/download/v1.0.2/runnomi-sdk-1.0.1.tgz`
   (never `npm install runnomi-sdk` or `nomi-sdk`: those names on npm are not nomi's).
   npm records that address in `package.json` and the lockfile, so another machine or
   CI installs the same file. Only when the user works from a checkout of nomi and
   wants its build: `dist/` is not in the
-  repository. A `sdk/typescript/runnomi-sdk-1.0.0.tgz` or `dist/` already in the nomi
+  repository. A `sdk/typescript/runnomi-sdk-1.0.1.tgz` or `dist/` already in the nomi
   checkout is from an earlier build and can be older than `src/`: use the `.tgz` only
-  when `tar -tzf sdk/typescript/runnomi-sdk-1.0.0.tgz package/dist/cjs/check.js` lists the
-  file and `find sdk/typescript/src -newer sdk/typescript/runnomi-sdk-1.0.0.tgz` prints
+  when `tar -tzf sdk/typescript/runnomi-sdk-1.0.1.tgz package/dist/cjs/check.js` lists the
+  file and `find sdk/typescript/src -newer sdk/typescript/runnomi-sdk-1.0.1.tgz` prints
   nothing. Otherwise make it: `cd
   sdk/typescript && npm ci --ignore-scripts && npm run build && npm pack` (the network
   once, for the build's own tools; it writes `dist/` and the `.tgz`). Don't build in a
@@ -113,7 +125,7 @@ below is in `sdk/typescript/README.md`, which also lists every difference from P
   untouched: a build deletes `dist/` first. Then copy `package.json`,
   `package-lock.json`, `tsconfig.json`, `scripts/`, `src/`, `LICENSE`, `NOTICE` and
   `README.md` to a scratch folder and run the same commands there. Then in
-  the application: `npm install /absolute/path/to/sdk/typescript/runnomi-sdk-1.0.0.tgz`.
+  the application: `npm install /absolute/path/to/sdk/typescript/runnomi-sdk-1.0.1.tgz`.
   npm copies the package into the application's `node_modules` and adds a `file:`
   dependency with a relative path to the `.tgz` to `package.json` and the lockfile:
   tell the user, because another machine or CI needs that file at the same relative
@@ -123,7 +135,7 @@ below is in `sdk/typescript/README.md`, which also lists every difference from P
   holds at the moment. Checked with npm only; pnpm, yarn and bun were not. Never add
   it by editing the lockfile by hand, and never downgrade or upgrade the
   application's other packages while doing it.
-- **The support check.** With the SDK installed, from the application's folder:
+- **The support check.** With the SDK installed (after the user's yes), from the application's folder:
   `node -e 'console.log(require("runnomi-sdk/integrations/<name>").<name>Support())'`
   (`vercelSupport`, `openaiAgentsSupport`, `langchainSupport`, `claudeAgentSdkSupport`,
   `mastraSupport`). It reads `package.json` files only and loads no framework. It
@@ -183,7 +195,8 @@ below is in `sdk/typescript/README.md`, which also lists every difference from P
 - **nomi's own lines** go to stderr (`nomi: ...`), or to the function given to
   `setNoticeSink` if the application wants them in its logger. Don't add one unasked.
 - **Type checking and tests.** Run the application's own type check and tests before
-  and after, as they normally run (see [Verify and hand off](#verify-and-hand-off)).
+  and after, as they normally run (see [Verify and hand off](#verify-and-hand-off),
+  which also says what to do when it has neither).
   The package's declarations were checked with TypeScript 5.9.3; if
   the application's compiler rejects them, report the error instead of loosening the
   application's compiler settings. A test runner that sets `NODE_ENV=test` (vitest
@@ -224,8 +237,10 @@ const observer = Observer.fromEnv("<producer>", { project: "<project>", agent: "
   offers it (`tracing.resourceAttributes()`) for the application's `NodeSDK`.
 
 **Which home.** Don't ask. On the same machine, find the home whose receiver answers
-the agent's address (`receiver.listen` in `nomi doctor -home <home>`); ask only if no
-home or more than one matches. For another machine, the address and the token file
+the agent's address. The receiver's address is `sdk.listen` in the home's
+`config.json` (`<home>/config.json`; what `nomi configure -receiver-listen` was
+given). `nomi doctor` does not print it. The default home is `~/.nomi`; read only its
+`config.json`, never its token files. Ask only if no home or more than one matches. For another machine, the address and the token file
 path are enough.
 
 **Attaching to a home that already holds other agents.** Read what it holds first:
@@ -311,7 +326,8 @@ The settings are the same in both languages and need two facts:
 **One question message.** Before asking anything, say in one line what the repository
 shows about where the agent runs (or "found no Dockerfile, Compose, deploy or
 serverless configuration"). Then send one message holding the place questions the
-repository could not answer, and the whole plan for a single yes: the settings and
+repository could not answer, and the whole plan for a single yes: the SDK install
+line (nothing is installed before the yes), the settings and
 where they go, any code change the deploy needs (for example a Dockerfile `COPY` line
 for the SDK package), the content profile line (declarations, point 5), anything
 chosen for declarations the code left open, the debug-path registration, and that it
@@ -329,7 +345,22 @@ After the user's yes:
   `{prefix}_ENABLED=1`, `{prefix}_ENDPOINT`, `{prefix}_TOKEN_FILE` (the path; the SDK
   reads the file), `{prefix}_REMOTE`, and `{prefix}_SPOOL_DIR` with `{prefix}_SOURCE`
   when the user wants durable delivery. Never into a committed file (`git ls-files`,
-  `.gitignore`) unless that file already holds such settings.
+  `.gitignore`) unless that file already holds such settings. These are all the
+  settings there are: on the routes where the framework sends its own telemetry
+  (Claude Agent SDK, Pydantic AI, Google ADK, Vercel AI SDK) the route's SDK call
+  takes the endpoint and the token from the observer, so write no `OTEL_*` or
+  `CLAUDE_CODE_*` variable and give the user no launch line. The token itself is
+  never written anywhere, by you or by the SDK: the SDK reads the token file when the
+  agent starts.
+- **Keep the example file in step.** When the settings go into a `.env` you create or
+  edit and the repository has a committed example of it (`.env.example`,
+  `.env.sample`, `.env.template`), add the same `{prefix}_*` names there with
+  placeholder values (`{prefix}_ENABLED=`, `{prefix}_ENDPOINT=`,
+  `{prefix}_TOKEN_FILE=`, each empty, with a one-line comment saying what it is):
+  names only, no address of this machine, no token. Otherwise the README's
+  `cp .env.example .env` silently removes nomi's settings. Say in the report that
+  you did, and that copying the example over `.env` again needs the three values
+  filled in.
 - **Run the connection check** with that environment: `python -m nomi.check` or
   `npx nomi-check` (`--prefix` for another prefix), from the application's folder with
   the SDK installed; `npx nomi-check` exists only in a package built with the check.
@@ -357,9 +388,12 @@ user to rerun once it is set. Never ask for the CA, its path or the certificate;
 generate, install or work around one, and never switch checking off.
 
 Never run the agent and never deploy: attach nomi in code, write the settings, run the
-check and stop. The hand-off says, in order: the user rebuilds and redeploys; then
+check and stop. For an agent on this machine the hand-off says to run the agent as
+usual, with no extra variable and no launch line (if you find yourself writing one,
+the attach is not finished: the route's SDK call sets it). For an agent that runs
+elsewhere it says, in order: the user rebuilds and redeploys; then
 runs the one-line check where the agent runs, in its environment (the skill's check
-ran here); then what to look for after the first real run: the run appears in nomi,
+ran here). Then, for both, what to look for after the first real run: the run appears in nomi,
 and the agent's log has no `nomi:` warning lines. Say once that agents on several
 machines share one write token.
 
@@ -380,23 +414,28 @@ LangSmith keep working. It records model calls, tool calls (with exact tool-call
 and code locations) and graph nodes as steps; decisions, effects and logical actions
 are still the app's to declare. For a Claude Agent SDK app: model calls
 come from the Claude Code program's own OpenTelemetry export (its log events, with its
-spans joined by request ID; its tracing is beta and can lose the start of a turn),
-switched on in `ClaudeAgentOptions.env` (tell the user which variables to set, with a
-literal space in the token header), and
+spans joined by request ID; its tracing is beta and can lose the start of a turn).
 `options = instrument(observer, ClaudeAgentOptions(...))` from
-`integrations.claude_agent_sdk` where the app builds its options records tool calls
-(exact tool-use IDs, code locations of in-process tools) beside the app's own hooks; the
-usual `observe` scope around each `query()` joins both in one run. `instrument` also
-switches on Claude Code's log export to the home, and with the dev profile its prompt
-and reply text (turn prompt, each call's reply text); don't set those variables
-yourself. Decisions, effects and
+`integrations.claude_agent_sdk` where the app builds its options switches that export
+on for this nomi, with the endpoint and the token the observer already holds, and
+records tool calls (exact tool-use IDs, code locations of in-process tools) beside the
+app's own hooks; the usual `observe` scope around each `query()` joins both in one
+run. `instrument` also switches on Claude Code's log export to the home, and with the
+dev profile its prompt and reply text (turn prompt, each call's reply text). Set none
+of Claude Code's telemetry variables yourself, in the code, in `.env` or in a launch
+line; an app that already set some keeps its values (the route says what then
+happens). Decisions, effects and
 logical actions are still the app's to declare. For a framework that writes OpenTelemetry GenAI spans
-itself (Pydantic AI, Google ADK, Vercel AI SDK), its own OTLP export to the home's
-receiver records model and tool calls with no nomi code; tell the user which
-`OTEL_*` variables to set (endpoint, token header, `vcs.ref.head.revision`, and the
-export timeout, so an unreachable nomi costs under a second) rather than setting them. In Python, add the core SDK with the usual `observe` scope only
-for declarations; the framework's spans join that run, and no `instrument` call or extra
-tracer provider is needed.
+itself (Pydantic AI, Google ADK), its own OTLP export to the home's receiver records
+model and tool calls. Attach the core SDK and the route's one call right after
+`Observer.from_env(...)`: `instrument(observer)` from `integrations.pydantic_ai` or
+from `integrations.google_adk`. It gives the framework's exporter this nomi's
+endpoint, the token from the observer, the export timeout (so an unreachable nomi
+costs under a second) and the commit; set no `OTEL_*` variable. Then the usual
+`observe` scope for declarations; the framework's spans join that run. Spans only,
+with no nomi code in the process, stays a valid shape, but only when the user asks for
+it: the user then sets the `OTEL_*` variables at launch, because that exporter cannot
+read a token file (the route lists them).
 
 TypeScript routes, each with its own section in the route reference; attach an adapter
 only when the framework's installed version is inside the route's tested range:
@@ -406,8 +445,10 @@ only when the framework's installed version is inside the route's tested range:
   `traceExporter: tracing.exporter(OTLPTraceExporter)` on the application's `NodeSDK`,
   `registerTelemetry(new OpenTelemetry())`, the usual `observe` scope around each unit
   of work, and `await sdk.shutdown()` then `await observer.close()` at exit. No `OTEL_*`
-  variable is needed for an exporter nomi constructs. Spans only (no nomi code) is still
-  valid; the section says when to choose which.
+  variable is needed for an exporter nomi constructs, so this is the shape to attach.
+  Spans only (no nomi code) is still valid when the user asks for it, or when the
+  installed `ai` is outside the adapter's range; the user then sets the `OTEL_*`
+  variables at launch. The section says more.
 - OpenAI Agents SDK: `instrument(observer, agents)` with the application's own
   `@openai/agents` module, once at startup; the `observe` scope around each run, given
   the run's `signal`; `runHooks(observer, runner)` where the `Runner` is created (or on
@@ -416,10 +457,11 @@ only when the framework's installed version is inside the route's tested range:
   own `@langchain/core/context` module, once, before anything that later starts runs;
   the `observe` scope around each unit of work; nothing changes at `invoke` or `stream`.
 - Claude Agent SDK: `observeTool(observer, definition)` where each in-process tool is
-  defined, `instrument(observer, options)` where the options are built, the `observe`
-  scope around each `query()`, and Claude Code's own telemetry switched on by the user
-  in the environment the program starts with (`options.env` replaces that environment
-  in this SDK; it is not merged).
+  defined, `instrument(observer, options)` where the options are built, and the
+  `observe` scope around each `query()`. `instrument` switches on Claude Code's own
+  telemetry to this nomi in the `env` it gives the program (endpoint and token from
+  the observer): set none of those variables and give the user no launch line.
+  (`options.env` replaces the program's environment in this SDK; it is not merged.)
 - Mastra: `exporterConfig(observer)` passed to Mastra's own `OtelExporter` (it is
   `null` when nomi is off or Mastra is out of range), the options of each `generate`
   or `stream` through `runOptions(...)` inside the `observe` scope (the app's
@@ -462,7 +504,13 @@ Do not install this skill globally or change unrelated launch configuration as a
 
 Run the application's existing test suite and type check before and after, as they
 normally run, and report both results; they must be unchanged. Write no new tests:
-none in the repository, none in a scratch folder, no probe scripts. Never run the
+none in the repository, none in a scratch folder, no probe scripts. When the
+application has no test suite and no type check, don't make one and don't run the
+agent instead: check only that each file you edited still parses
+(`python -m py_compile <file>`, `node --check <file>`, or the project's own build
+when it has one; none of these runs the application's code), and say plainly in the
+report that there was nothing to run, that the edited code has not been executed, and
+that the user's first run is the first time it is. Never run the
 application's entry points, batch scripts, devserver-driven sample conversations or
 any of the agent's code outside that suite, even against a fake or capture receiver.
 Delivery is checked only by the connection check above.

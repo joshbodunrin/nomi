@@ -26,10 +26,13 @@
  * - `env` (the program's environment) carries the open nomi scope as `TRACEPARENT`,
  *   read when the SDK starts the program, so the program's spans and log events join
  *   the scope's run; the run identity (project, agent, root commits) and the
- *   application's `CLAUDE_CODE_MAX_OUTPUT_TOKENS` as resource attributes; and, when
- *   the program exports its traces to this nomi, `OTEL_LOGS_EXPORTER=otlp`, with
- *   content capture on also `OTEL_LOG_USER_PROMPTS=1` and
- *   `OTEL_LOG_ASSISTANT_RESPONSES=1`, and `CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS=500`.
+ *   application's `CLAUDE_CODE_MAX_OUTPUT_TOKENS` as resource attributes; what
+ *   switches on the program's own export to this nomi (`withExport`: telemetry, the
+ *   OTLP traces exporter, this nomi's receiver and write token), so model calls are
+ *   recorded with nothing set at launch; and, with the program exporting its traces
+ *   to this nomi, `OTEL_LOGS_EXPORTER=otlp`, with content capture on also
+ *   `OTEL_LOG_USER_PROMPTS=1` and `OTEL_LOG_ASSISTANT_RESPONSES=1`, and
+ *   `CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS=500`.
  *   A value the application set is never replaced, and nothing is switched on when
  *   the program's telemetry is off or goes to another endpoint.
  *
@@ -464,6 +467,63 @@ export function exportsTo(client: Receiver, env: Env): boolean {
   }
 }
 
+/** What Claude Code needs at launch to export to an OTLP receiver, beside the endpoint and the header. */
+export const EXPORT_SETTINGS: Readonly<Record<string, string>> = {
+  CLAUDE_CODE_ENABLE_TELEMETRY: "1",
+  CLAUDE_CODE_ENHANCED_TELEMETRY_BETA: "1",
+  OTEL_TRACES_EXPORTER: "otlp",
+  OTEL_EXPORTER_OTLP_PROTOCOL: "http/protobuf",
+};
+const ENDPOINT = "OTEL_EXPORTER_OTLP_ENDPOINT";
+const TRACES_ENDPOINT = "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT";
+const HEADERS = "OTEL_EXPORTER_OTLP_HEADERS";
+const SHOWN = "Authorization=Bearer <nomi write token>";
+
+/** `env` as `console.log` and `JSON.stringify` show it: the write token left out. Its own keys and values, as the program gets them, are unchanged. */
+function tokenNotShown(env: Env): Env {
+  const shown = (): Env => ({ ...env, [HEADERS]: SHOWN });
+  Object.defineProperty(env, Symbol.for("nodejs.util.inspect.custom"), { value: shown, enumerable: false });
+  Object.defineProperty(env, "toJSON", { value: shown, enumerable: false });
+  return env;
+}
+
+/**
+ * `env` plus what switches on Claude Code's own export to this nomi: telemetry and
+ * its beta tracing, the OTLP traces exporter over HTTP protobuf, this nomi's receiver
+ * as the endpoint, and the write token the client already holds as the header (with
+ * a literal space: Claude Code does not decode `%20`). The token is only ever in the
+ * environment handed to the program; nothing is written or logged.
+ *
+ * A value the application set is kept. Nothing is switched on when its settings
+ * would then not export to this nomi: telemetry it turned off, an endpoint that is
+ * another receiver, another protocol, another traces exporter, or headers of its own
+ * beside no endpoint (they would be sent here, and nomi's token cannot be added
+ * without replacing them).
+ */
+export function withExport(env: Env, client: Client): Env {
+  const unset = (key: string): boolean => env[key] === undefined || env[key] === "";
+  const telemetry = env.CLAUDE_CODE_ENABLE_TELEMETRY;
+  if (!unset("CLAUDE_CODE_ENABLE_TELEMETRY") && telemetry !== "1" && telemetry !== "true") return env;
+  if (!unset("OTEL_TRACES_EXPORTER") && env.OTEL_TRACES_EXPORTER !== "otlp") return env;
+  for (const key of ["OTEL_EXPORTER_OTLP_PROTOCOL", "OTEL_EXPORTER_OTLP_TRACES_PROTOCOL"]) {
+    if (!unset(key) && env[key] !== "http/protobuf") return env;
+  }
+  const ownEndpoint = !unset(ENDPOINT) || !unset(TRACES_ENDPOINT);
+  if (ownEndpoint && !exportsTo(client, env)) return env;
+  if (!ownEndpoint && !unset(HEADERS)) return env;
+  const out: Env = { ...env };
+  for (const [key, value] of Object.entries(EXPORT_SETTINGS)) if (unset(key)) out[key] = value;
+  if (!ownEndpoint) {
+    const host = client.host.includes(":") ? `[${client.host}]` : client.host;
+    out[ENDPOINT] = `${client.scheme}://${host}:${client.port}`;
+  }
+  if (unset(HEADERS)) {
+    out[HEADERS] = "Authorization=Bearer " + client.token;
+    return tokenNotShown(out);
+  }
+  return out;
+}
+
 /**
  * `env` plus the Claude Code log settings a run is built from, when the program
  * sends its telemetry to this nomi: OTLP logs (each model call and the turn's
@@ -530,7 +590,8 @@ export function withIdentity(env: Env, identity: Client["identity"] | null | und
 /** Everything but the trace: computed from the program's environment as the app left it. */
 function settings(base: Env, client: Client): Env {
   try {
-    return withContent(withIdentity(withCap({ ...base }), client.identity), client);
+    const env = withContent(withExport(withIdentity(withCap({ ...base }), client.identity), client), client);
+    return env[HEADERS] === "Authorization=Bearer " + client.token ? tokenNotShown(env) : env;
   } catch {
     try {
       client.count("callback_errors");
@@ -640,7 +701,8 @@ export function instrument<T extends object>(target: unknown, options: T, settin
       get(): Env {
         try {
           const base = appEnv !== null ? fixed : settings(inherited(), active);
-          return tracedByApp ? { ...base } : traced({ ...base }, active, appEnv === null);
+          const env = tracedByApp ? { ...base } : traced({ ...base }, active, appEnv === null);
+          return env[HEADERS] === "Authorization=Bearer " + active.token ? tokenNotShown(env) : env;
         } catch {
           return appEnv !== null ? appEnv : { ...process.env };
         }

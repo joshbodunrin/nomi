@@ -111,23 +111,30 @@ It has been run on Node 22.13.0 only, against local test endpoints. Durable deli
 (`MYAGENT_NOMI_SPOOL_DIR` and `MYAGENT_NOMI_SOURCE`) works as in Python, with a spool
 folder per SDK.
 
-**Using Pydantic AI?** It writes OpenTelemetry GenAI spans itself. Point its OTLP
-exporter at nomi and model and tool calls are recorded with no nomi code:
+**Using Pydantic AI or Google ADK?** They write OpenTelemetry GenAI spans themselves.
+One call after `Observer.from_env(...)` sends those spans to nomi, with nothing to set
+where the agent is launched:
 
-```sh
-export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4320
-export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer%20$(cat "$HOME/.nomi/write-token")"
-export OTEL_RESOURCE_ATTRIBUTES="vcs.ref.head.revision=$(git rev-parse HEAD)"
-export OTEL_EXPORTER_OTLP_TRACES_TIMEOUT=0.5   # seconds: an unreachable nomi costs under a second
+```python
+from nomi.integrations.pydantic_ai import instrument   # or: nomi.integrations.google_adk
+
+instrument(observer)
 ```
 
-Keep the timeout: without it the exporter's defaults (10 seconds per export, with
-retries) add 12 to 20 seconds to a run whenever nomi is down or hanging. With the
-Python SDK in the same process, the exporter's failure lines are folded into nomi's one
-`not delivered` line.
+It takes the endpoint and the token from the observer, keeps the export timeout short
+(an unreachable nomi costs under a second) and records the commit. Then use the
+`observe` scope as above, without model or tool helpers, for decisions, issues and
+effects; the framework's spans join that run.
 
-Add the Python SDK's `observe` scope (as above, without model or tool helpers) only for
-decisions, issues and effects; the framework's spans join that run.
+**Using the Claude Agent SDK?** `options = instrument(observer, ClaudeAgentOptions(...))`
+from `nomi.integrations.claude_agent_sdk` records tool calls and switches on the
+Claude Code program's own telemetry to nomi, which is where model calls, tokens,
+prompts and replies come from. Nothing is set at launch here either.
+
+An application that takes no nomi code can still send a framework's spans by setting
+the exporter's `OTEL_*` variables itself; the
+[SDK reference](../sdk/python/README.md#frameworks-that-write-opentelemetry-genai-spans)
+lists them.
 
 **Shortcut:** give your coding agent the `skills/attach-nomi` skill and ask it
 to "attach nomi to this agent". It finds the right places to hook in and asks

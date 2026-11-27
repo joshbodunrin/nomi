@@ -383,11 +383,21 @@ with observer.observe("support_turn", workflow="support", group=conversation.id,
 (`PreToolUse`, `PostToolUse`, `PostToolUseFailure`) and the in-process SDK MCP servers'
 tool calls wrapped (once). With `CLAUDE_CODE_MAX_OUTPUT_TOKENS` set, it adds the cap to
 Claude Code's resource attributes (`OTEL_RESOURCE_ATTRIBUTES`, beside the app's own).
-A disabled observer returns the options unchanged. Claude Code's tracing is switched on through `ClaudeAgentOptions.env`
-(`CLAUDE_CODE_ENABLE_TELEMETRY=1`, `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1`,
-`OTEL_TRACES_EXPORTER=otlp`, `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`) plus the
-endpoint and token header; the token header needs a literal space
-(`Authorization=Bearer <token>`), because Claude Code does not decode `%20`. A
+A disabled observer returns the options unchanged.
+
+That one call also switches on Claude Code's own export to this nomi (1.0.1 or later),
+so nothing is set where the agent is launched: in the `env` it gives the program it
+sets `CLAUDE_CODE_ENABLE_TELEMETRY=1`, `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1`,
+`OTEL_TRACES_EXPORTER=otlp`, `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
+`OTEL_EXPORTER_OTLP_ENDPOINT` (the observer's endpoint) and
+`OTEL_EXPORTER_OTLP_HEADERS` (`Authorization=Bearer <token>` with the token the observer
+read from its token file, and a literal space, because Claude Code does not decode
+`%20`). The token is in the program's environment only: it is not written to a file
+or a log, and printing the options shows a placeholder in its place. A value the app
+set, in `env` or the process environment, is kept. Nothing is switched on, and the
+token goes nowhere, when the app's own settings would not export to this nomi:
+telemetry it turned off, an OTLP endpoint that is another collector, another protocol
+or traces exporter, or its own `OTEL_EXPORTER_OTLP_HEADERS` with no endpoint. A
 `query()` inside an `observe` scope passes the scope's trace into the program
 (`TRACEPARENT`), so its events and spans join the scope's run. A span that arrives
 with no parent, in a trace of its own, joins the run whose events or tool steps name
@@ -457,18 +467,61 @@ actions are still declared by the application.
 ## Frameworks that write OpenTelemetry GenAI spans
 
 Pydantic AI, Google ADK and the Vercel AI SDK write their own OpenTelemetry GenAI spans.
-Their OTLP export to the home's receiver records model and tool calls with no
-nomi code; the collector reads them. Add this SDK only for what the spans don't
-carry (decisions, issues, effects, attempts): the usual `observe` scope around each
-unit of work, and no `instrument` call.
+Their OTLP export to the home's receiver records model and tool calls; the collector
+reads them. For Pydantic AI and Google ADK one call sets that export up for the
+observer's nomi (1.0.1 or later), and the usual `observe` scope adds what the spans
+don't carry (decisions, issues, effects, attempts):
 
 ```python
+from nomi import Observer
+from nomi.integrations.pydantic_ai import instrument      # or: nomi.integrations.google_adk
+
 observer = Observer.from_env("my-agent", project="my-repo", agent="my-agent")
+instrument(observer)                                      # once, at startup
 
 with observer.observe("support_turn", workflow="support", group=conversation.id, step="reply"):
     result = agent.run_sync(message, deps=deps)      # Pydantic AI's spans join this run
     observer.decision("refund_approved", "order A-2001")
 ```
+
+`instrument(observer)` needs `opentelemetry-sdk` and
+`opentelemetry-exporter-otlp-proto-http` beside the framework (1.38 to 1.45). It
+
+- gives the framework's OTLP span exporter this nomi's traces address (`/v1/traces`
+  only, so ADK starts no metrics or logs exporter), the write token the observer read
+  from its token file, the observer's request timeout as the export timeout (0.5 s on
+  this machine: a down or hanging nomi adds under a second, where the exporter's
+  defaults add 12 to 20 seconds) and no compression. The token goes to the exporter
+  object only: not into the process environment, a file or a log;
+- puts the commit (`vcs.ref.head.revision`) and the run identity (`nomi.project`,
+  `nomi.agent`, `nomi.root_commits`) on the tracer provider it creates, beside what
+  `OTEL_RESOURCE_ATTRIBUTES` says, which wins;
+- for Pydantic AI, switches on its instrumentation for every agent
+  (`Agent.instrument_all`), with prompts and replies under the `dev` profile and
+  without them under `metadata`; for ADK, under the `dev` profile, sets
+  `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=SPAN_ONLY` for the process when
+  the app has not set it (ADK records no content without it).
+
+What the app set is kept: its own tracer provider (nomi's exporter is added to it, and
+its resource stays as it is), its own `Agent.instrument_all(...)` settings, its own ADK
+content setting, and an exporter that already sends to this nomi (the `OTEL_*`
+variables below), which gets no second one. `nomi.integrations.genai_spans.export_spans(observer)`
+is the same export setup alone, for another framework that writes GenAI spans through
+the global tracer provider.
+
+The tracer provider is set up whether nomi is on or off. Once a framework's spans are
+recorded, provider clients (anthropic, openai) send a `traceparent` header with their
+requests; with the provider there in both states, the agent's requests to its model
+provider are the same with nomi on, off, down or hanging. With nomi off the spans are
+created and dropped: no exporter is added and nothing is sent.
+
+Without this SDK in the process (spans only), point the framework's own exporter at the
+receiver with the standard variables, set where the process is launched (that exporter
+cannot read a token file):
+`OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS=Authorization=Bearer%20<token>`,
+`OTEL_RESOURCE_ATTRIBUTES=vcs.ref.head.revision=<commit>` and
+`OTEL_EXPORTER_OTLP_TRACES_TIMEOUT=0.5` (seconds, in the Python exporter). Leave
+compression off.
 
 With `opentelemetry-api` importable and a tracer provider that records installed (the
 framework's), a root scope becomes the current OpenTelemetry span while it is open, so
@@ -477,13 +530,7 @@ application's spans from another trace, such as an HTTP request span, are left a
 Without such a provider no scope is made current: nothing could be linked, and provider
 clients (anthropic, openai) send the current span to the model provider as a
 `traceparent` header, so nomi would change what the app sends.
-Point the framework's exporter at the receiver with the standard variables:
-`OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS=Authorization=Bearer%20<token>`
-and `OTEL_RESOURCE_ATTRIBUTES=vcs.ref.head.revision=<commit>`. Leave compression off.
-Set `OTEL_EXPORTER_OTLP_TRACES_TIMEOUT=0.5` (seconds, in the Python exporter): with the
-exporter's defaults (10 seconds per export, retried with backoff) a down or hanging nomi
-adds 12 to 20 seconds to the run; with 0.5 it adds under a second. A healthy local
-receiver answers well within it. When every OTLP span exporter in the process sends to
+When every OTLP span exporter in the process sends to
 this nomi, the SDK keeps the exporter's per-attempt failure lines (`Transient error ...`,
 `Failed to export spans batch ...`) off stderr and counts them into its one closing
 `not delivered` line. An exporter that sends anywhere else keeps its lines.
