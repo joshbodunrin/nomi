@@ -1,8 +1,8 @@
 #!/bin/sh
 # Install nomi from this repository's release downloads.
 #
-# Tested against a local copy of the 1.0.0 release files (the downloads stood in for by
-# a local folder), on macOS amd64. NOMI_REPO and NOMI_VERSION can be set in the
+# Tested against the 1.0.0 release on macOS amd64, Alpine and Debian amd64, and Debian
+# arm64 under emulation; with curl, and on Alpine with only BusyBox wget. NOMI_REPO and NOMI_VERSION can be set in the
 # environment to install another release.
 #
 # What it does: works out your OS (macOS or Linux) and CPU (amd64 or arm64), downloads
@@ -62,7 +62,12 @@ download() {
   if command -v curl >/dev/null 2>&1; then
     curl --proto '=https' --tlsv1.2 -fsSL -o "$2" "$1"
   elif command -v wget >/dev/null 2>&1; then
-    wget --https-only -q -O "$2" "$1"
+    # BusyBox wget (Alpine) has no --https-only; every address here is https already.
+    if wget --help 2>&1 | grep -q -- '--https-only'; then
+      wget --https-only -q -O "$2" "$1"
+    else
+      wget -q -O "$2" "$1"
+    fi
   else
     fail "needs curl or wget"
   fi
