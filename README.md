@@ -15,8 +15,8 @@ release's packed file.
 agent to attach it, run your agent, ask how it's doing. No sound. It replays real output
 from one session with a test app that has a planted bug.
 
-- **An exact record.** Each model call, tool call, retry and side effect, tied to the
-  commit that ran. What it couldn't see is marked unknown, never guessed or shown as zero.
+- **A step-by-step record.** Each model call, tool call, retry and side effect it was
+  set up to record, tied to the commit that ran. What it couldn't see is marked unknown, never guessed or shown as zero.
 - **On your machines.** Your runs stay in a folder on a machine you run (your
   computer, or a server of yours your agents send to), and nomi never changes how your
   agent runs.
