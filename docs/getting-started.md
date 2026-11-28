@@ -304,4 +304,4 @@ the JSON file.
 - [TypeScript SDK reference](../sdk/typescript/README.md)
 - [Operating nomi](operating.md): install, home layout, restart and recovery, upgrade
 - [Codex](codex.md): recording Codex runs and sessions
-- `nomi help`: every command
+- `nomi help`: every command and what it returns, for reading runs yourself
