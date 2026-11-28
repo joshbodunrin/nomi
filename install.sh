@@ -22,7 +22,7 @@ set -eu
 umask 077
 
 NOMI_REPO=${NOMI_REPO:-"https://github.com/joshbodunrin/nomi"}
-NOMI_VERSION=${NOMI_VERSION:-"1.0.4"}
+NOMI_VERSION=${NOMI_VERSION:-"1.0.5"}
 
 fail() {
   echo "nomi install: $*" >&2
