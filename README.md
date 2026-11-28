@@ -1,6 +1,6 @@
 # nomi
 
-[Website](https://runnomi.com) · [Docs](docs/getting-started.md) · [Download](https://github.com/joshbodunrin/nomi/releases) · [Report a problem](https://github.com/joshbodunrin/nomi/issues/new/choose) · [Changelog](CHANGELOG.md)
+[Website](https://runnomi.com) · [Demo](https://runnomi.com/demo/) · [Docs](docs/getting-started.md) · [Download](https://github.com/joshbodunrin/nomi/releases) · [Report a problem](https://github.com/joshbodunrin/nomi/issues/new/choose) · [Changelog](CHANGELOG.md)
 
 nomi records each run of your AI agent: its model calls, tool calls, retries and
 decisions, and which commit ran. It shows where each run spent its time, how one commit
@@ -8,8 +8,12 @@ compares with the last, and how your agent is doing day by day. Your coding agen
 that record beside the code at that commit, and tells you why a run went the way it
 did, or that nothing is wrong. It is one self-hosted program, quick to set up, that
 keeps your runs in a folder on a machine you run. It is for people building agents in
-Python or TypeScript. The TypeScript SDK is new and not yet on npm: it is built and
-installed from this repository.
+Python or TypeScript. The TypeScript SDK is new and not on npm: it is installed from the
+release's packed file.
+
+**[Watch the 85-second demo](https://runnomi.com/demo/)**: install nomi, ask your coding
+agent to attach it, run your agent, ask how it's doing. No sound. It replays real output
+from one session with a test app that has a planted bug.
 
 - **An exact record.** Each model call, tool call, retry and side effect, tied to the
   commit that ran. What it couldn't see is marked unknown, never guessed or shown as zero.
