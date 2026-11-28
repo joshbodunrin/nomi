@@ -278,7 +278,7 @@ applies to every agent in it. Don't change it yourself.
 
 ### What only the application can declare
 
-Find these six things in the code before writing hooks; where the code leaves one
+Find these seven things in the code before writing hooks; where the code leaves one
 open, put your choice in the plan of the question message. Everything else — setup,
 sizing, redaction, fail-safety, grouping mechanics — is the SDK's job.
 
@@ -316,6 +316,20 @@ sizing, redaction, fail-safety, grouping mechanics — is the SDK's job.
    Otherwise a waiting agent and a hung one look the same, and nomi reports the
    state as unknown. This differs from point 4: an expected exception ends a scope
    early as deferred; `idle` declares the process waiting between scopes.
+
+7. **The application's own retries.** Follow each call that changes something outside
+   the agent (a payment, a refund, an email, a write) down to where the request is
+   sent. If the application's own code can send it more than once (a retry loop, a
+   retry decorator, a helper with attempts or backoff), put the `tool(...)` there, one
+   per attempt: the same `action_id` for every attempt of one action, `attempt` counted
+   by the loop, `call.effect("committed", reference)` when the other system confirmed
+   it, and `call.effect("unknown", reference)` before re-raising when the attempt ended
+   without an answer (a timeout, a dropped connection), because the request may have
+   been applied. A helper shared by reads and writes gets this once, with effects on the
+   writes only. Never write a fixed `attempt="1"` around a call that can retry inside
+   it: nomi would then record one attempt that committed once, whatever was sent.
+   Retries inside a library the application doesn't own stay unrecorded; say so in the
+   hand-off.
 
 The same declarations in TypeScript (the meaning of each is as above):
 
