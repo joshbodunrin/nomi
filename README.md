@@ -171,6 +171,25 @@ the SDK is optional; Mastra's route was tested with it.
 
 [Get started](docs/getting-started.md) has every step.
 
+### Read runs yourself
+
+The `nomi` command reads the same record the viewer and your coding agent do. Each of
+these prints JSON:
+
+```sh
+nomi runs                        # recent runs, newest first
+nomi failures                    # runs with error spans, caught issues, lost events or no recorded end
+nomi explain TRACE               # everything one run did, step by step
+nomi compare TRACE_A TRACE_B     # two runs side by side, only what differs
+nomi versions                    # per commit: failure rates, tokens, time and estimated cost per run
+nomi help                        # every command and what it returns
+```
+
+`-project` and `-agent` narrow a command to one agent, and `-home` reads another home.
+The same reads are there as a read-only
+[MCP server](docs/getting-started.md#optional-the-mcp-server), which is optional: the
+quick start does not set one up.
+
 ## Integrations
 
 Python:
