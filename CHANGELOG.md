@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.0.5
+
+The `attach-nomi` skill records your application's own retries. Program 1.0.5; both SDKs
+stay 1.0.1 (no SDK code changed), at the same addresses.
+
+- When your code can send a request more than once (a retry loop, a retry decorator, a
+  helper with attempts or backoff) for a call that changes something outside your agent,
+  the skill now records each attempt where it is sent: one attempt per try, the effect
+  marked unknown when a try ends without an answer, and committed when the other system
+  confirms it. Before, it could wrap such a call from above and record one attempt that
+  committed once, so a request that timed out and was sent again looked like a single
+  success.
+- In a test with a support agent whose client resends a timed-out refund, the runs
+  recorded after the old attach showed no errors, and "How's my agent doing?" found no
+  defect. After the new attach on the same code, the same question found three refunds
+  paid twice.
+- Copy the skill again to get it:
+  `cp -R ~/.local/share/nomi/current/skills/attach-nomi ~/.claude/skills/` (or
+  `~/.codex/skills/`). An agent attached with an earlier version keeps what that attach
+  wrote; ask your coding agent to attach again, or add the attempts by hand.
+
 ## 1.0.4
 
 The `nomi` command and the debug skill, tidied so a coding agent reads runs through the
