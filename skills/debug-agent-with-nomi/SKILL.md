@@ -13,8 +13,9 @@ the code into an explanation the user can trust, and a fix when one is asked for
 ## Tools
 
 Use the `nomi` command. It reads the home at `~/.nomi` unless you give `-home`, and every
-read command prints JSON. If `nomi` is not on PATH, try `~/.local/bin/nomi` (where the
-installer puts it). `nomi help` lists every command.
+read command prints JSON. Run `nomi` as it is; only if the shell says the command is not
+found, use `~/.local/bin/nomi` (where the installer puts it). `nomi help` lists every
+command.
 
 | Question | Command | MCP |
 |---|---|---|
@@ -24,7 +25,7 @@ installer puts it). `nomi help` lists every command.
 | What did one run do, step by step? | `nomi explain TRACE` | `explain_run` |
 | What was a step's full prompt, reply or error? | `nomi step TRACE STEP_ID` | `get_step` |
 | What differs between two runs? | `nomi compare TRACE_A TRACE_B` | `compare_runs` |
-| Did a code change help, across many runs? | `nomi versions -project P -agent A` | `compare_versions` |
+| Per code version: failed-run rate, runs with error spans or issues, average tokens, duration and estimated cost per run, and model responses (how many reached their requested output cap, stop reasons). Did a code change help, across many runs? With every run on one version, it is the summary for the agent. | `nomi versions -project P -agent A` | `compare_versions` |
 | How is a ticket, pull request or conversation going? | `nomi work-items` | `list_work_items` |
 | Is an agent process alive, idle or silent? | `nomi producers` | `list_producers` |
 | Cost, time and runs over time for one agent | `nomi by-model`, `nomi by-step`, `nomi by-day`, each with `-project P -agent A` | `usage_by_model`, `time_by_step`, `runs_by_day` |
@@ -57,6 +58,10 @@ Every result separates three kinds of fact. Keep them separate in your answer.
   good as the instrumentation that made it.
 - **Unknown**: listed in `unknowns`, or simply absent. Never treat it as zero, none or
   success. "No error recorded" with content capture off is not "no error".
+
+Read a result whole before you filter it. `unknowns`, `covers`, timings and the split
+between observed and declared are part of every result, and a filter that keeps only the
+fields you expected drops them.
 
 Other rules:
 
@@ -384,8 +389,9 @@ complete answer: do not pad it with improvements, refactors or hardening.
    decisions. Something listed as unknown in a count (such as
    `attempts_unknown_for_tool_calls`) is not zero; leave it out of the ratio and say so.
    For "how is the agent doing", "what is it costing" or "why is it slow" over time,
-   not about one change, use `nomi by-day` (MCP: `runs_by_day`), `nomi by-model`
-   and `nomi by-step`. They give figures only, the same ones the viewer's agent page shows. Quote each with its window and run count from `covers` ("87% of
+   not about one change, take the rates and the per-run cost from `nomi versions` as
+   well, and use `nomi by-day` (MCP: `runs_by_day`), `nomi by-model` and `nomi by-step`
+   over time. Those three give figures only, the same ones the viewer's agent page shows. Quote each with its window and run count from `covers` ("87% of
    leaf step time over 180 runs since Nov 18"), and say when `retained_since` cuts the
    window. Judging a figure high, slow or a problem is yours to do, against the code or
    other days and commits, and labelled as inference. `nomi by-step` shares count leaf
