@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.4
+
+The `nomi` command and the debug skill give your coding agent the same cues the MCP
+server gives. Program 1.0.4; both SDKs stay 1.0.1 (no SDK code changed), at the same
+addresses.
+
+- `nomi help` gives each read command the MCP tool's own description, word for word
+  with the tool names given as commands, and the MCP server's guidance on where to
+  start. `nomi COMMAND -h` (for example `nomi versions -h`) prints that description and
+  the command's flags.
+- Flags work after the IDs as well as before them: `nomi explain TRACE -home H`,
+  `nomi step TRACE STEP -home H`, `nomi compare A B -home H`.
+- The `debug-agent-with-nomi` skill names the `nomi` command wherever it named an MCP
+  tool, with the MCP tool beside it once per section. What it tells your coding agent to
+  do is unchanged. Copy it again to get it:
+  `cp -R ~/.local/share/nomi/current/skills/debug-agent-with-nomi ~/.claude/skills/`
+  (or `~/.codex/skills/`).
+
 ## 1.0.3
 
 The `nomi` command is the way your coding agent reads runs, and the quick start is
