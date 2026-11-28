@@ -16,28 +16,25 @@ Use the `nomi` command. It reads the home at `~/.nomi` unless you give `-home`, 
 read command prints JSON. If `nomi` is not on PATH, try `~/.local/bin/nomi` (where the
 installer puts it). `nomi help` lists every command.
 
-| Question | Command |
-|---|---|
-| What agents and projects does this home hold? | `nomi agents` |
-| Which recent runs had errors, caught issues, lost events or no end? | `nomi failures -project P -agent A` |
-| What ran recently? | `nomi runs -limit 20` |
-| What did one run do, step by step? | `nomi explain TRACE` |
-| What was a step's full prompt, reply or error? | `nomi step TRACE STEP_ID` |
-| What differs between two runs? | `nomi compare TRACE_A TRACE_B` |
-| Did a code change help, across many runs? | `nomi versions -project P -agent A` |
-| How is a ticket, pull request or conversation going? | `nomi work-items` |
-| Is an agent process alive, idle or silent? | `nomi producers` |
-| Cost, time and runs over time for one agent | `nomi by-model`, `nomi by-step`, `nomi by-day`, each with `-project P -agent A` |
+| Question | Command | MCP |
+|---|---|---|
+| What agents and projects does this home hold? | `nomi agents` | `list_agents` |
+| Which recent runs had errors, caught issues, lost events or no end? | `nomi failures -project P -agent A` | `list_failures` |
+| What ran recently? | `nomi runs -limit 20` | `list_runs` |
+| What did one run do, step by step? | `nomi explain TRACE` | `explain_run` |
+| What was a step's full prompt, reply or error? | `nomi step TRACE STEP_ID` | `get_step` |
+| What differs between two runs? | `nomi compare TRACE_A TRACE_B` | `compare_runs` |
+| Did a code change help, across many runs? | `nomi versions -project P -agent A` | `compare_versions` |
+| How is a ticket, pull request or conversation going? | `nomi work-items` | `list_work_items` |
+| Is an agent process alive, idle or silent? | `nomi producers` | `list_producers` |
+| Cost, time and runs over time for one agent | `nomi by-model`, `nomi by-step`, `nomi by-day`, each with `-project P -agent A` | `usage_by_model`, `time_by_step`, `runs_by_day` |
 
 The list commands take `-project`, `-agent` and `-repository` filters, `-since` and
-`-until` (RFC3339) and `-limit`. Flags go before the IDs. Give `-home /absolute/path`
+`-until` (RFC3339) and `-limit`. Flags go before or after the IDs. Give `-home /absolute/path`
 when the user names another home.
 
-If a nomi MCP server is already connected, its tools are the alternative and return the
-same JSON: `list_agents`, `list_failures`, `list_runs`, `explain_run`, `get_step`,
-`compare_runs`, `compare_versions`, `list_work_items`, `list_producers`,
-`usage_by_model`, `time_by_step`, `runs_by_day`. The rest of this skill names results by
-those tool names; each one is the command in the table above.
+If a nomi MCP server is already connected, its tools (the MCP column) are the alternative
+and return the same JSON.
 
 An MCP server reads one home, named in its instructions and in every result's `home`. If
 the user names a home and the server reads a different one, say so before anything
@@ -77,8 +74,8 @@ Other rules:
   against what the call asked for, and compare the step's duration with similar calls.
   If the output says nothing about the other system's state, how many times the effect
   happened is unknown: say so, and list it as a gap.
-- A run with no end (outcome not observed) is not a failure and not a success. When
-  explain_run's unknowns say "its end was not received: nomi was not receiving ...", nomi
+- A run with no end (outcome not observed) is not a failure and not a success. When the
+  unknowns of `nomi explain` (MCP: `explain_run`) say "its end was not received: nomi was not receiving ...", nomi
   was stopped while the run was open: the agent may well have finished, and its end was
   sent while nobody received it. Say the outcome is unknown; don't call it interrupted.
   Without that line, the steps with no end may have been interrupted or still be running.
@@ -86,7 +83,7 @@ Other rules:
   the TypeScript SDK included), "model calls may be missing: this
   route's telemetry is sent in batches and the process ended first" means calls the
   agent made may not be in the run at all, finished ones included: don't conclude it
-  made none. list_failures
+  made none. `nomi failures` (MCP: `list_failures`)
   includes runs with no end, with `not_finished` saying why; they are not failures. A
   run whose root ended with no outcome reported (every run on a spans-only route) has an
   end: it is listed only for a failed step, an issue or lost events, and
@@ -148,7 +145,7 @@ Other rules:
   Don't name the provider from the endpoint, port or model name.
 - `stop_reason: unknown` with `stop_reason_unknown` means the route does not report it
   (OpenAI Agents' Chat Completions spans): not that the call failed or was cut off.
-- A model call's `response_id` (in explain_run and get_step, under `observed`) is the
+- A model call's `response_id` (in `nomi explain` and `nomi step` (MCP: `get_step`), under `observed`) is the
   ID the provider gave that one reply, as the route recorded it (`msg_...` from
   Anthropic, `resp_...` or `chatcmpl-...` from OpenAI). The field is there only when
   one was recorded: no `response_id` means the route or the framework did not report
@@ -199,10 +196,10 @@ Other rules:
   its stop reason and requested model are unknown (not missing from the call itself)
   and its start time is derived. Model retries the program made are
   `provider_attempts` on one model call. A reply, span or event nomi could not put on a
-  step by ID is listed in explain_run's unknowns; don't place it yourself by time or
+  step by ID is listed in `nomi explain`'s unknowns; don't place it yourself by time or
   order. A run with `model_calls: "unknown"` had no model call from Claude Code reach
   the home (`model_calls_unknown` and its unknowns line say why): no model steps there
-  is not no model calls. list_runs totals, usage_by_model and compare_versions count
+  is not no model calls. `nomi runs` (MCP: `list_runs`) totals, `nomi by-model` (MCP: `usage_by_model`) and `nomi versions` (MCP: `compare_versions`) count
   such runs in `runs_with_model_calls_unknown`, never as runs with 0 calls.
   A Claude Agent SDK run's model-call count is what arrived, and it is a lower bound
   when the run ended under the export limit: nothing stored shows a lost call.
@@ -232,7 +229,7 @@ Other rules:
   A commit, run or work item you were asked about that is missing from a result whose
   `retained_since` is later than when it ran is no longer stored: say its runs were
   deleted, not that it never ran or had no failures.
-- `list_runs` and `list_failures` look at the most recent `limit` runs (default 20) and
+- `nomi runs` and `nomi failures` look at the most recent `limit` runs (default 20) and
   say how many they considered (`runs_considered`). If `more_runs_not_considered` is
   true, older runs in the window were not looked at: raise `limit` or narrow
   `since`/`until` until it is false before saying you checked every run.
@@ -243,13 +240,13 @@ Other rules:
   `tokens_output_limit_requested`, and read `stop_reason` (as the provider reported it,
   e.g. `max_tokens`, `length`, `incomplete`) before saying it was cut off. Equal numbers
   without a stop reason point that way but are not proof; with no requested cap
-  recorded, the limit is unknown. Across many runs, `compare_versions` gives
+  recorded, the limit is unknown. Across many runs, `nomi versions` gives
   `model_responses` per version: replies at their requested cap and stop-reason counts.
   Use those instead of opening runs one by one, and keep `cap_unknown` and
   `with_cap_output_unknown` out of any rate.
 - Token counts, including reasoning tokens, are as the provider reported them; do not
   adjust or estimate them, and do not read patterns in them as nomi behaviour.
-- "Is it stuck?": read `list_producers`. `last_heard_from` is when nomi last
+- "Is it stuck?": read `nomi producers` (MCP: `list_producers`). `last_heard_from` is when nomi last
   received anything from the agent; `declared_idle` is what the application said it was
   waiting for, and `events_after_declaration` shows whether work arrived since. With
   `declared_idle: unknown`, silence is unexplained: neither idle nor hung is evidenced.
@@ -260,14 +257,14 @@ Other rules:
   declaration repeated while waiting (`times_declared`); `first_received_at` to
   `last_received_at` is the stretch it covers.
 - A field recorded as unknown (an output cap, say) can mean the agent's SDK was too old
-  to record it. `list_producers` gives each boot's `sdk_version`; say which SDK the
+  to record it. `nomi producers` gives each boot's `sdk_version`; say which SDK the
   evidence came from, or that it is unknown.
 - Prompts and replies are bounded and redacted at capture; "truncated at capture" means
   the full text was not stored, not that the model's text was cut. Long text keeps its
   start and its end (`retained: start_and_end`) with a "[... N characters not captured
-  ...]" marker between them; read the end with `get_step` when the question is how a
+  ...]" marker between them; read the end with `nomi step` when the question is how a
   reply finished.
-- If a tool says nomi is paused by its supervisor and resumes automatically, it is
+- If a nomi read says nomi is paused by its supervisor and resumes automatically, it is
   a planned pause (maintenance, resource limits): wait a few minutes and retry, without
   investigating or restarting anything. If it is still paused after that, do not keep
   waiting: report what you covered, say which window you could not read and that
@@ -296,8 +293,8 @@ where its evidence comes from:
 - **Expected**: looks odd, but the code means it to happen. Say so in one line.
 - **Gap in what was recorded**: a limit on the evidence, not a bug in the agent.
 
-Before calling anything unusual, compare it with similar runs (`list_runs`,
-`compare_versions`) and give the numbers. "Seems high" without a comparison is not a
+Before calling anything unusual, compare it with similar runs (`nomi runs`,
+`nomi versions`; MCP: `list_runs`, `compare_versions`) and give the numbers. "Seems high" without a comparison is not a
 finding.
 
 Order findings by what the user needs to decide or do now. A defect that a later
@@ -318,7 +315,7 @@ complete answer: do not pad it with improvements, refactors or hardening.
      on a spans-only route, `nomi.project` / `nomi.agent` in
      `OTEL_RESOURCE_ATTRIBUTES`. With no `agent`, the agent is the producer name (the
      first argument of `from_env` or `fromEnv`).
-   - `list_agents`, and find that project and agent. If the code names no project (it
+   - `nomi agents` (MCP: `list_agents`), and find that project and agent. If the code names no project (it
      may be set where the app is launched, or not at all), find the group whose
      `repository.root_commits` include this checkout's root commit, with the agent (or
      producer) name the code gives, and say that you matched it by repository.
@@ -327,9 +324,9 @@ complete answer: do not pad it with improvements, refactors or hardening.
      (`git cat-file -e <commit>^{commit}`). A commit missing while the root matches is
      a commit this clone doesn't have yet (unpushed, or not fetched): say so; it is not
      another codebase.
-   - Then pass `project`, `agent` and `repository` to every list tool and to
-     `compare_versions`, and check each result's `covers`: it should show only your
-     group. Use `compare_runs` only on runs whose `same_project` and `same_agent` are true.
+   - Then pass `project`, `agent` and `repository` to every list command and to
+     `nomi versions` (MCP: `compare_versions`), and check each result's `covers`: it should show only your
+     group. Use `nomi compare` (MCP: `compare_runs`) only on runs whose `same_project` and `same_agent` are true.
    - **No group matches** (by name or by repository): list what the home holds (names,
      repositories, run counts), say that none of it is from this checkout, and stop. Do
      not read another agent's runs as this one's.
@@ -346,16 +343,16 @@ complete answer: do not pad it with improvements, refactors or hardening.
      several codebases. A conflicting run reported two identities: name it and leave it out.
    - Without git in the checkout, you cannot confirm the repository: say so, and match
      on the names only if the user agrees.
-1. **Find the run.** Use `list_failures` for "what went wrong", or `list_runs` and match
+1. **Find the run.** Use `nomi failures` (MCP: `list_failures`) for "what went wrong", or `nomi runs` (MCP: `list_runs`) and match
    the user's description (group, step, time). If several runs fit, ask or say which you
    picked and why. If the user says a run failed, check that it did: a negative result
    is a successful run, and "it worked as designed" can be the answer.
-2. **Read the run.** `explain_run`: start from `first_failure` if there is one (the
+2. **Read the run.** `nomi explain` (MCP: `explain_run`): start from `first_failure` if there is one (the
    deepest step that failed, not the outer step it propagated through), then follow the
    steps in order. Note retries (same action, several attempts), unknown effects, issues
    and the decisions with their reasons. For a tool with side effects, check its output
    against its input as "Rules of evidence" describes.
-3. **Read the details you need.** `get_step` for a step's full prompt, reply or error.
+3. **Read the details you need.** `nomi step` (MCP: `get_step`) for a step's full prompt, reply or error.
    Quote only the parts that matter.
 4. **Read the code at the commit that ran.** The run's `code_version` gives the commit
    (and whether it had uncommitted changes); each step's `code_location` gives file,
@@ -368,35 +365,34 @@ complete answer: do not pad it with improvements, refactors or hardening.
    - Locations that name a module (in TypeScript, a package) instead of a file are
      library code outside the agent's repository.
 5. **Compare when something changed.** For "it used to work" or "after this commit", use
-   `compare_versions` to see failure and issue rates, tokens and cost per commit across
-   many runs (respect its small-sample warnings), then `compare_runs` on a good and a bad
+   `nomi versions` to see failure and issue rates, tokens and cost per commit across
+   many runs (respect its small-sample warnings), then `nomi compare` on a good and a bad
    run to see exactly what differs. To check a fix, compare versions again once the new
    commit has enough runs.
-   Take every count or rate you quote across versions from the `compare_versions` result
-   (or `nomi versions`), with its denominator and its commit ("5 of 60 runs on 2c1ff0a"),
+   Take every count or rate you quote across versions from the `nomi versions` result,
+   with its denominator and its commit ("5 of 60 runs on 2c1ff0a"),
    never from counting the runs you read. If you also count something it doesn't report,
    say you counted it by hand and from which runs.
    The same holds for any total: state one only when a nomi result gave it, or say how
-   you counted it. Don't add up `explain_run` results. `time_by_step` has `counts` over
+   you counted it. Don't add up `nomi explain` results. `nomi by-step` (MCP: `time_by_step`) has `counts` over
    the window: tool calls by name, declared attempts by step and result (with `actions`,
    so retries show), effects by step and state, and decisions run-level and step-level.
-   `usage_by_model` has `totals.model_call_content`: calls by whether their prompt and
-   reply were recorded, and why not. `list_runs` has `totals` for its `runs_considered`.
+   `nomi by-model` (MCP: `usage_by_model`) has `totals.model_call_content`: calls by whether their prompt and
+   reply were recorded, and why not. `nomi runs` has `totals` for its `runs_considered`.
    A ratio names what both numbers count, from the same field: "3 of 40 charges made
    (effects committed)", not "3 of 52 charges" when 52 counts charge tool calls or
    decisions. Something listed as unknown in a count (such as
    `attempts_unknown_for_tool_calls`) is not zero; leave it out of the ratio and say so.
    For "how is the agent doing", "what is it costing" or "why is it slow" over time,
-   not about one change, use `runs_by_day`, `usage_by_model` and `time_by_step` (CLI:
-   `by-day`, `by-model`, `by-step`). They give figures only, the same ones the viewer's
-   agent page shows. Quote each with its window and run count from `covers` ("87% of
+   not about one change, use `nomi by-day` (MCP: `runs_by_day`), `nomi by-model`
+   and `nomi by-step`. They give figures only, the same ones the viewer's agent page shows. Quote each with its window and run count from `covers` ("87% of
    leaf step time over 180 runs since Nov 18"), and say when `retained_since` cuts the
    window. Judging a figure high, slow or a problem is yours to do, against the code or
-   other days and commits, and labelled as inference. `time_by_step` shares count leaf
+   other days and commits, and labelled as inference. `nomi by-step` shares count leaf
    steps only, so a parent's time is never added to its children's. Its `own_ms`
    (a step's time minus the steps inside it) adds up to the runs' time, and `calls`
    shows what ran inside each tool call, with the time between and around those calls.
-   For "which tickets / conversations went badly or cost most", use `list_work_items`.
+   For "which tickets / conversations went badly or cost most", use `nomi work-items` (MCP: `list_work_items`).
    Costs are estimates calculated only from recorded tokens, priced with nomi's
    built-in list (Anthropic, OpenAI and Google models, copied from each provider's
    pricing page on the date it shows) or the user's `pricing.json`, which overrides it
